@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12202c">
-<title>Codex CLI 实战教程 · 30 个案例</title>
+<title>Codex CLI 实战教程 · 五关通关 + 30 个案例</title>
 <style>
 :root{--ink:#111d27;--ink2:#3f4b57;--mut:#7c8a97;--line:#e6eef4;--bg:#f4f8fb;--brand:#2f8fb5;--dark:#12202c;--code:#f8fbfd;--codeln:#cfdde9}
 *{box-sizing:border-box;-webkit-text-size-adjust:100%}
@@ -95,7 +95,103 @@ body.locked{overflow:hidden}
     <div><span class="n">铁律 2</span>永远带 <code>-C 目录</code></div>
     <div><span class="n">铁律 3</span>改完必看 <code>git diff</code></div>
   </div>
+  <div style="margin-top:10px;font-size:13px;color:var(--ink2)">第一次用：从下面<b>零层 · 五关通关</b>开始，约 40 分钟走完；已经会用的直接跳到第一层。</div>
 </div>
+
+<h2>零层 · 五关通关：从打开终端到能审能退（约 40 分钟）</h2>
+
+<section class="case">
+  <span class="tag">前置 · 进门</span>
+  <h3>终端在哪里，怎么进去</h3>
+  <p class="sc">没碰过终端的人，卡在这一步：不知道窗口从哪开。</p>
+  <p class="sc" style="margin-top:6px">① <code>⌘ + 空格</code> → 输入「终端」→ 回车。<br>
+  ② 出来黑底白字，末尾一个 <code>%</code>，意思是<b>在等你打字</b>，不是报错。<br>
+  ③ 先站到项目里：<code>cd ~/Documents/面料资料</code><br>
+  ④ 输入 <code>codex</code> 回车，第一次会问你是否信任这个目录，选 <b>Yes / Trust</b>，只需一次。<br>
+  ⑤ 直接打中文，回车发送；<code>/</code> 看命令，<code>Ctrl+C</code> 中断，<code>Ctrl+D</code> 退出。</p>
+  <div class="key">只记两条就够：<code>pwd</code>（我在哪）、<code>ls</code>（这里有什么）。终端只用来<b>进、开、退</b>。</div>
+</section>
+
+<section class="case">
+  <span class="tag">第 1 关 · 体检</span>
+  <h3>确认它能用（3 分钟）</h3>
+<pre><button class="cp">复制</button><code>codex doctor
+codex login status</code></pre>
+  <p class="out"><b>过关</b>：doctor 各条基本是 ✓（更新提示可以忽略）；login 显示 <code>API key configured</code>。</p>
+  <div class="key">doctor 报错别硬修，先看它是「git 目录」「磁盘」「沙盒」哪一项，再对症。</div>
+</section>
+
+<section class="case">
+  <span class="tag">第 2 关 · 只读对话</span>
+  <h3>先让它读，不给它写（5 分钟）</h3>
+<pre><button class="cp">复制</button><code>cd ~/Documents/面料资料
+codex exec -s read-only -C . "只回答一句：book/ 下有几个 html 文件？不要改任何文件"</code></pre>
+  <p class="sc" style="margin-top:8px">自己核一遍：</p>
+<pre><button class="cp">复制</button><code>ls book/*.html | wc -l</code></pre>
+  <p class="out"><b>过关</b>：两个数一样。</p>
+  <div class="key">这一关的意义是<b>建立信任</b>：<code>-s read-only</code> 时它物理上改不了文件，你才敢放开下一步。</div>
+</section>
+
+<section class="case">
+  <span class="tag">第 3 关 · 第一次改文件</span>
+  <h3>先要方案，再让它落笔（10 分钟）</h3>
+  <p class="sc">第一步只要方案，不动文件：</p>
+<pre><button class="cp">复制</button><code>codex exec -s read-only -C ~/deploy-fabric-book "列出给 ch07.html 的 7.3.6 两个缩聚分别加（PET）（PA66）要改哪几行，先不要改"</code></pre>
+  <p class="sc" style="margin-top:8px">方案对了再放开写：</p>
+<pre><button class="cp">复制</button><code>codex exec -s workspace-write -C ~/deploy-fabric-book "按刚才那几行改，只改 book/ch07.html，其他文件不要动"</code></pre>
+  <p class="out"><b>过关</b>：<code>git diff --stat</code> 只出现 <code>book/ch07.html</code> 一行。多出别的文件＝它越界了。</p>
+  <div class="key">「先方案后落笔」是最省事的一招：方案错了只损失几十秒，不用回退。</div>
+</section>
+
+<section class="case">
+  <span class="tag">第 4 关 · 一次产出</span>
+  <h3>让它交出成品文件（8 分钟）</h3>
+<pre><button class="cp">复制</button><code>cd ~/Documents/面料资料/数字人/quote_five
+codex exec -s workspace-write "读本目录 README.md，按里面的规则生成第 5 期 spec 文件，只新增，不要改代码"</code></pre>
+  <p class="out"><b>过关</b>：<code>ls</code> 看到新文件；<code>git status</code> 只有它一个。</p>
+  <div class="key">要它「产出文件」而不是「告诉你内容」：文件能验，话不能验。</div>
+</section>
+
+<section class="case">
+  <span class="tag">第 5 关 · 审与退</span>
+  <h3>会撤销，就不会搞坏（5 分钟）</h3>
+<pre><button class="cp">复制</button><code>cd ~/deploy-fabric-book
+git diff --stat
+git diff book/ch07.html
+git checkout -- book/ch07.html</code></pre>
+  <p class="out"><b>过关</b>：你能说出「改了哪几个文件」，并且撤得回去。</p>
+  <div class="key">第三方命令 <code>codex review</code> 也能当审查：<code>codex review --base main</code>。</div>
+</section>
+
+<section class="case">
+  <span class="tag">按键表</span>
+  <h3>Mac 上按什么键</h3>
+  <table>
+    <tr><th style="width:36%">要做什么</th><th>按哪个</th></tr>
+    <tr><td>打开搜索框 / 找终端</td><td><code>⌘ + 空格</code></td></tr>
+    <tr><td>复制 / 粘贴</td><td><code>⌘C</code> / <code>⌘V</code></td></tr>
+    <tr><td><b>中断正在跑的任务</b></td><td><code>Ctrl + C</code>（不是复制）</td></tr>
+    <tr><td>退出 codex</td><td><code>⌘D</code> 或输入 <code>/quit</code></td></tr>
+    <tr><td>切中英文输入法</td><td><code>Ctrl + 空格</code></td></tr>
+    <tr><td>终端字太小</td><td><code>⌘ +</code> 放大，<code>⌘ -</code> 缩小，<code>⌘0</code> 复原</td></tr>
+    <tr><td>截图（给它看图）</td><td><code>⌘ + ⇧ + 4</code></td></tr>
+  </table>
+  <div class="key">最容易搞混的一组：<code>⌘C</code> 是复制，<code>Ctrl+C</code> 是中断。跑飞了就按 <code>Ctrl+C</code>。</div>
+</section>
+
+<section class="case">
+  <span class="tag">三条最短路径</span>
+  <h3>全忘了就记这三条</h3>
+<pre><button class="cp">复制</button><code># 看
+codex exec -s read-only -C ~/Documents/面料资料 "问题"
+
+# 改
+codex exec -s workspace-write -C ~/deploy-fabric-book "改什么，只动哪个文件"
+
+# 审
+cd ~/deploy-fabric-book && git diff --stat</code></pre>
+  <div class="key">通关顺序别跳：<b>体检 → 只读 → 改一个文件 → 产出 → 审退</b>。跳过关卡的人，最后都在回退文件。</div>
+</section>
 
 <h2>第一层 · 入门：能对话、能读、能改</h2>
 
