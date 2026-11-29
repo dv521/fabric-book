@@ -163,7 +163,11 @@ codex exec -s workspace-write "读本目录 README.md，按里面的规则生成
 git diff --stat
 git diff book/ch07.html
 git checkout -- book/ch07.html</code></pre>
-  <p class="out"><b>过关</b>：你能说出「改了哪几个文件」，并且撤得回去。</p>
+  <p class="sc" style="margin-top:8px">撤销单个文件，两条命令等价，任选一条（把文件名换成真实路径）：</p>
+<pre><button class="cp">复制</button><code>git checkout -- book/ch07.html
+git restore book/ch07.html</code></pre>
+  <p class="out"><b>过关</b>：你能说出「改了哪几个文件」，并且撤得回去——撤销后 <code>git status</code> 显示 <code>nothing to commit, working tree clean</code>。</p>
+  <div class="key">执行前先 <code>git diff</code> 看一眼，确认不要了再撤；撤销会把该文件的改动全部丢弃，无法找回。<b>文件名别写“文件名”三个字</b>，<code>#</code> 后面的说明也别一起复制——zsh 里 <code>#</code> 不是注释，会被当成参数报错。</div>
   <div class="key">第三方命令 <code>codex review</code> 也能当审查：<code>codex review --base main</code>。</div>
 </section>
 
