@@ -174,5 +174,9 @@ document.querySelectorAll('.cp').forEach(function(b){
   });
 });
 </script>
+
+<style>.tool-share{position:fixed;right:14px;top:calc(10px + env(safe-area-inset-top));z-index:9999;display:inline-block;padding:7px 14px;border-radius:999px;background:#2f8fb5;color:#fff !important;font:600 13.5px/1.2 -apple-system,"PingFang SC",sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(47,143,181,.28)}.share-box{position:fixed;left:16px;right:16px;bottom:24px;z-index:10001;background:#fff;border:1px solid #cfdde9;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(18,32,44,.18);font:14px/1.6 -apple-system,'PingFang SC',sans-serif}.share-box .sb-t{font-weight:700;margin-bottom:6px}.share-box .sb-u{word-break:break-all;color:#12556f;background:#f4f9fc;border-radius:8px;padding:8px 10px;user-select:all}@media print{.tool-share{display:none}}</style>
+<a class="tool-share" href="javascript:void(0)">分享</a>
+<script>(function(){var b=document.querySelector('.tool-share');if(!b)return;b.addEventListener('click',function(){var u=location.href;navigator.clipboard&&navigator.clipboard.writeText(u);var d=document.createElement('div');d.className='share-box';d.innerHTML='<div class="sb-t">复制这个链接发给朋友</div><div class="sb-u">'+u+'</div>';document.body.appendChild(d);d.addEventListener('click',function(){d.remove();});setTimeout(function(){if(d)d.remove();},8000);});})();</script>
 </body>
 </html>
