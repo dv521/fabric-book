@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12202c">
+<title>标准状态速查 · 一键到原文</title>
+<style>
+:root{--ink:#111d27;--ink2:#3f4b57;--mut:#7c8a97;--line:#e6eef4;--bg:#f4f8fb;--brand:#2f8fb5;--red:#A8352B}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+header{background:#12202c;color:#fff;padding:18px 16px 14px;margin:0 0 14px;border-radius:0 0 14px 14px}
+header h1{margin:0;font-size:19px}
+header p{margin:5px 0 0;font-size:12.5px;color:#a9bccb}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:13px;color:var(--mut);letter-spacing:.07em;margin:0 0 10px;font-weight:700}
+input,select{width:100%;border:1px solid #cfdde9;background:#f8fbfd;border-radius:10px;padding:12px 14px;font-size:16px;font-family:inherit;outline:none}
+input:focus,select:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(47,143,181,.12)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{border:0;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:650;font-family:inherit;cursor:pointer}
+.primary{background:var(--brand);color:#fff}
+.ghost{background:#eef6fb;color:#12556f}
+.danger{background:#fdeceb;color:#8f2f27}
+.linkbtn{display:block;text-decoration:none;text-align:center;border-radius:12px;padding:13px 16px;font-weight:650;font-size:15px;margin-top:10px}
+.l1{background:#12556f;color:#fff !important}
+.l2{background:#eef6fb;color:#12556f !important;border:1px solid #cfe6f2}
+.hint{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.65}
+.hit{border:1px solid #cfe6f2;background:#f7fbfd;border-radius:12px;padding:12px;margin-top:12px}
+.hit .t{font-weight:700;font-size:15.5px}
+.hit .s{font-size:13px;color:var(--ink2);margin-top:3px}
+.tag{display:inline-block;font-size:11.5px;border-radius:6px;padding:2px 7px;margin-right:6px;background:#eef6fb;color:#12556f}
+.tag.ok{background:#e9f6ee;color:#1f6b3f}
+.tag.warn{background:#fdeceb;color:#8f2f27}
+.row{border-top:1px solid var(--line);padding:11px 0}
+.row:first-child{border-top:0}
+.row .c{font-weight:700;font-size:15px}
+.row .n{font-size:13px;color:var(--ink2)}
+.row .m{font-size:12px;color:var(--mut);margin-top:3px}
+.row a{color:#2f8fb5;font-size:12.5px;margin-right:10px;text-decoration:none}
+.cm{color:var(--mut);font-size:12px;line-height:1.7}
+.foot{color:var(--mut);font-size:11.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 2px 0}
+.qrrow{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:18px 0 8px}
+.qrcell{margin:0;text-align:center}
+.qrcell img{width:86px;height:86px;border-radius:10px;border:1px solid #e6eef4;object-fit:cover;display:block}
+.qrcell figcaption{font-size:12px;color:#7a8794;margin-top:6px;white-space:nowrap}
+.tool-share{position:fixed;right:14px;top:calc(10px + env(safe-area-inset-top));z-index:9999;display:inline-block;padding:7px 14px;border-radius:999px;background:#2f8fb5;color:#fff !important;font:600 13.5px/1.2 -apple-system,"PingFang SC",sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(47,143,181,.28)}
+.share-box{position:fixed;left:16px;right:16px;bottom:24px;z-index:10001;background:#fff;border:1px solid #cfdde9;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(18,32,44,.18);font:14px/1.6 -apple-system,"PingFang SC",sans-serif}
+.share-box .sb-t{font-weight:700;margin-bottom:6px}.share-box .sb-u{word-break:break-all;color:#12556f;background:#f4f9fc;border-radius:8px;padding:8px 10px;user-select:all}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="tool-share" href="javascript:void(0)">分享</a>
+<div class="wrap">
+<header>
+  <h1>标准状态速查</h1>
+  <p>填标准号 → 直接跳原文；同号只留一条，自动查重</p>
+</header>
+
+<section>
+  <h2>查一个标准</h2>
+  <input id="q" placeholder="GB/T 4745-2012 或 GB/T 4745" autocomplete="off">
+  <div class="btns">
+    <button class="primary" onclick="lookup()">查</button>
+    <button class="ghost" onclick="openList()">直接在国标网检索</button>
+  </div>
+  <div id="res"></div>
+  <p class="hint">「在线阅读」只有非采标标准开放；采标（如 GB/T 4745 采用 ISO）只能看详情页的发布、实施与状态，正文需购买或查纸质版。</p>
+</section>
+
+<section>
+  <h2>标准库 · <span id="cnt">0</span> 条</h2>
+  <input id="filter" placeholder="搜索标准号或名称" oninput="render()" style="margin-bottom:8px">
+  <div id="list"><p class="cm">加载中…</p></div>
+  <div class="btns">
+    <button class="ghost" onclick="exportCSV()">导出 CSV</button>
+    <button class="danger" onclick="clearLocal()">清空我加的</button>
+  </div>
+  <p class="cm" style="margin-top:8px">库里含站内已出现的标准（随站点更新），加上你自己核过的状态。状态与日期只存在这台手机。</p>
+</section>
+
+<div class="qrrow">
+  <figure class="qrcell"><img src="../assets/img/wechat-qr.jpg?v=3" alt="微信二维码：TT纺织 窦金龙"><figcaption>微信 · 窦金龙</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/douyin-qr.jpg?v=3" alt="抖音二维码：dv面料手记 抖音号 90405142813" style="border-radius:50%"><figcaption>抖音</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/xhs-qr.jpg?v=2" alt="小红书二维码：dv面料手记" style="border-radius:6px"><figcaption>小红书</figcaption></figure>
+</div>
+
+<div class="foot">
+  <span>TT纺织 · 窦金龙 · 微信 dv13588355444</span>
+  <span>标准状态以国家标准全文公开系统为准</span>
+</div>
+</div>
+
+<script>
+var BASE=[], KEY='std_local_v1', META='std_meta_v1';
+
+function norm(s){return (s||'').toUpperCase().replace(/\s+/g,'').replace(/[–—]/g,'-');}
+function baseOf(s){return norm(s).replace(/-\d{4}$/,'');}
+function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
+
+function q(text){return encodeURIComponent(text);}
+function listUrl(code){
+  return 'https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p1=0&p.p2='+q(code);
+}
+function readUrl(code){
+  return 'https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p1=0&p.p90=circulation&p.p91=desc&p.p2='+q(code);
+}
+
+function localRows(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
+function localMeta(){try{return JSON.parse(localStorage.getItem(META)||'{}');}catch(e){return {};}}
+function saveLocal(a){localStorage.setItem(KEY,JSON.stringify(a));}
+function saveMeta(m){localStorage.setItem(META,JSON.stringify(m));}
+
+function allRows(){
+  var seen={},out=[];
+  BASE.concat(localRows()).forEach(function(r){
+    var k=baseOf(r.code);
+    if(seen[k]){ if(r.name && !seen[k].name) seen[k].name=r.name; return; }
+    r._k=k; seen[k]=r; out.push(r);
+  });
+  return out;
+}
+
+function lookup(){
+  var v=document.getElementById('q').value.trim();
+  var box=document.getElementById('res');
+  if(!v){box.innerHTML='';return;}
+  var k=baseOf(v);
+  var rows=allRows();
+  var hit=rows.filter(function(r){return r._k===k||norm(r.code)===norm(v);})[0];
+  var meta=localMeta()[k]||{};
+  var name=hit&&hit.name?hit.name:(meta.name||'');
+  var pages=hit&&hit.pages?hit.pages:[];
+  var html='<div class="hit">';
+  html+='<div class="t">'+esc((hit&&hit.code)||v)+'</div>';
+  html+='<div class="s">'+esc(name||'（名称待补）')+'</div>';
+  html+='<div style="margin-top:6px">';
+  html+= hit? '<span class="tag ok">已收录</span>' : '<span class="tag warn">库里没有</span>';
+  if(meta.status) html+='<span class="tag">'+esc(meta.status)+'</span>';
+  if(meta.pub) html+='<span class="tag">发布 '+esc(meta.pub)+'</span>';
+  if(meta.imp) html+='<span class="tag">实施 '+esc(meta.imp)+'</span>';
+  html+='</div>';
+  if(pages.length) html+='<div class="s" style="margin-top:6px">站内出现于：'+esc(pages.join('、'))+'</div>';
+  html+='<a class="linkbtn l1" target="_blank" rel="noopener" href="'+listUrl((hit&&hit.code)||v)+'">查状态 / 看详情 →</a>';
+  html+='<a class="linkbtn l2" target="_blank" rel="noopener" href="'+readUrl((hit&&hit.code)||v)+'">找原文（全文公开）→</a>';
+  html+='<div class="grid" style="margin-top:10px">';
+  html+='<div><label>状态</label><select id="st"><option>待核</option><option>现行</option><option>被代替</option><option>即将实施</option></select></div>';
+  html+='<div><label>发布日期</label><input id="pb" placeholder="2012-12-31"></div>';
+  html+='</div>';
+  html+='<div style="margin-top:8px"><label>实施日期</label><input id="ip" placeholder="2013-06-01"></div>';
+  html+='<div class="btns"><button class="primary" onclick="add(\''+esc((hit&&hit.code)||v)+'\',\''+esc(name)+'\')">'+(hit?'更新状态':'加入标准库')+'</button></div>';
+  html+='</div>';
+  box.innerHTML=html;
+  if(meta.status) document.getElementById('st').value=meta.status;
+  if(meta.pub) document.getElementById('pb').value=meta.pub;
+  if(meta.imp) document.getElementById('ip').value=meta.imp;
+}
+
+function add(code,name){
+  var st=document.getElementById('st').value,pb=document.getElementById('pb').value.trim(),ip=document.getElementById('ip').value.trim();
+  var k=baseOf(code), a=localRows(), m=localMeta();
+  var exists=a.some(function(r){return baseOf(r.code)===k;});
+  if(!exists){a.push({code:code,name:name||'',pages:[]});}
+  else{ a.forEach(function(r){ if(baseOf(r.code)===k && !r.name) r.name=name||''; }); }
+  saveLocal(a);
+  m[k]={status:st,pub:pb,imp:ip,name:name||(m[k]&&m[k].name)||''};
+  saveMeta(m);
+  lookup(); render();
+}
+
+function openList(){
+  var v=document.getElementById('q').value.trim()||'GB/T';
+  window.open(listUrl(v),'_blank');
+}
+
+function render(){
+  var rows=allRows(), f=norm(document.getElementById('filter').value), m=localMeta();
+  document.getElementById('cnt').textContent=rows.length;
+  var show=rows.filter(function(r){return !f || norm(r.code).indexOf(f)>=0 || norm(r.name).indexOf(f)>=0;});
+  if(!show.length){document.getElementById('list').innerHTML='<p class="cm">没有匹配。</p>';return;}
+  document.getElementById('list').innerHTML=show.map(function(r){
+    var mm=m[r._k]||{};
+    return '<div class="row"><div class="c">'+esc(r.code)+
+      (mm.status?' <span class="tag '+(mm.status==='现行'?'ok':(mm.status==='被代替'?'warn':''))+'">'+esc(mm.status)+'</span>':'')+
+      '</div><div class="n">'+esc(r.name||'（名称待补）')+'</div>'+
+      '<div class="m">'+(r.pages&&r.pages.length?'站内：'+esc(r.pages.join('、')):'')+
+      (mm.pub?' ｜ 发布 '+esc(mm.pub):'')+(mm.imp?' ｜ 实施 '+esc(mm.imp):'')+'</div>'+
+      '<div style="margin-top:5px"><a target="_blank" rel="noopener" href="'+listUrl(r.code)+'">详情</a>'+
+      '<a target="_blank" rel="noopener" href="'+readUrl(r.code)+'">原文</a></div></div>';
+  }).join('');
+}
+
+function exportCSV(){
+  var rows=allRows(), m=localMeta();
+  if(!rows.length){alert('库里还没有内容');return;}
+  var head=['标准号','名称','状态','发布日期','实施日期','站内出现'];
+  var lines=[head.join(',')].concat(rows.map(function(r){
+    var mm=m[r._k]||{};
+    return [r.code,r.name||'',mm.status||'',mm.pub||'',mm.imp||'',(r.pages||[]).join(' / ')]
+      .map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(',');
+  }));
+  var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob),a=document.createElement('a');
+  var d=new Date(),p=function(n){return ('0'+n).slice(-2);};
+  a.href=url;a.download='标准状态_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'.csv';a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);},800);
+}
+
+function clearLocal(){
+  if(!confirm('清掉你自己核过的状态？（站内标准库不动）'))return;
+  localStorage.removeItem(KEY);localStorage.removeItem(META);render();
+}
+
+fetch('std-registry.json').then(function(r){return r.json();}).then(function(a){
+  BASE=a.map(function(x){return {code:x.code,name:x.name||'',pages:x.pages||[]};});
+  render();
+}).catch(function(){BASE=[];render();});
+
+document.querySelector('.tool-share').addEventListener('click',function(){
+  var u=location.href;
+  navigator.clipboard&&navigator.clipboard.writeText(u);
+  var d=document.createElement('div');d.className='share-box';
+  d.innerHTML='<div class="sb-t">复制这个链接发给朋友</div><div class="sb-u">'+u+'</div>';
+  document.body.appendChild(d);
+  d.addEventListener('click',function(){d.remove();});
+  setTimeout(function(){if(d)d.remove();},8000);
+});
+</script>
+</body>
+</html>

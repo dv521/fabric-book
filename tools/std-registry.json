@@ -1,0 +1,519 @@
+[
+{
+"code": "AATCC 118",
+"name": "",
+"pages": [
+"ch18.html",
+"ch35.html"
+]
+},
+{
+"code": "AATCC 127",
+"name": "",
+"pages": [
+"ch35.html"
+]
+},
+{
+"code": "AATCC 130",
+"name": "",
+"pages": [
+"ch18.html",
+"ch35.html"
+]
+},
+{
+"code": "FZ/T 01057",
+"name": "纺织纤维鉴别试验方法",
+"pages": [
+"ch03.html",
+"ch13.html"
+]
+},
+{
+"code": "FZ/T 01118-2012",
+"name": "",
+"pages": [
+"ch18.html"
+]
+},
+{
+"code": "GB 18401-2010",
+"name": "国家纺织产品基本安全技术规范",
+"pages": [
+"ch01.html",
+"ch22.html",
+"ch31.html",
+"ch32.html"
+]
+},
+{
+"code": "GB 31701-2015",
+"name": "",
+"pages": [
+"ch34.html",
+"ch35.html"
+]
+},
+{
+"code": "GB 4806",
+"name": "",
+"pages": [
+"ch18.html"
+]
+},
+{
+"code": "GB 5296.4-2012",
+"name": "消费品使用说明第4部分：纺织品和服装",
+"pages": [
+"ch01.html",
+"ch03.html",
+"ch35.html"
+]
+},
+{
+"code": "GB/T 10288",
+"name": "",
+"pages": [
+"ch35.html"
+]
+},
+{
+"code": "GB/T 12703",
+"name": "",
+"pages": [
+"ch19.html"
+]
+},
+{
+"code": "GB/T 12703.1",
+"name": "静电性能的评定第1部分：静电压半衰期",
+"pages": [
+"ch19.html",
+"ch35.html"
+]
+},
+{
+"code": "GB/T 12703.2",
+"name": "",
+"pages": [
+"ch19.html"
+]
+},
+{
+"code": "GB/T 12703.3",
+"name": "",
+"pages": [
+"ch19.html"
+]
+},
+{
+"code": "GB/T 12703.4",
+"name": "",
+"pages": [
+"ch19.html"
+]
+},
+{
+"code": "GB/T 12703.5",
+"name": "",
+"pages": [
+"ch19.html"
+]
+},
+{
+"code": "GB/T 12704",
+"name": "",
+"pages": [
+"ch19.html",
+"ch35.html",
+"d1115.html",
+"index.html"
+]
+},
+{
+"code": "GB/T 12705",
+"name": "纺织品织物防钻绒性试验方法",
+"pages": [
+"a1.html",
+"ch21.html",
+"ch23.html",
+"ch32.html"
+]
+},
+{
+"code": "GB/T 12705.1",
+"name": "",
+"pages": [
+"ch21.html",
+"ch35.html"
+]
+},
+{
+"code": "GB/T 12705.2",
+"name": "",
+"pages": [
+"ch18.html"
+]
+},
+{
+"code": "GB/T 13772",
+"name": "机织物中纱线抗滑移性测定",
+"pages": [
+"ch21.html",
+"ch31.html",
+"ch35.html",
+"d1109.html"
+]
+},
+{
+"code": "GB/T 13772.1",
+"name": "机织物中纱线抗滑移性测定第1部分：缝合法",
+"pages": [
+"ch21.html",
+"d1109.html",
+"d1113.html"
+]
+},
+{
+"code": "GB/T 13772.2",
+"name": "定负荷法",
+"pages": [
+"ch21.html",
+"d1109.html"
+]
+},
+{
+"code": "GB/T 14272-2021",
+"name": "羽绒服装",
+"pages": [
+"ch06.html",
+"ch21.html",
+"ch22.html",
+"ch23.html"
+]
+},
+{
+"code": "GB/T 14344",
+"name": "化学纤维长丝拉伸性能试验方法",
+"pages": [
+"ch04.html",
+"ch08.html",
+"ch09.html",
+"ch11.html"
+]
+},
+{
+"code": "GB/T 14346",
+"name": "",
+"pages": [
+"ch11.html"
+]
+},
+{
+"code": "GB/T 14801",
+"name": "机织物与针织物纬斜和弓纬的测定",
+"pages": [
+"ch17.html"
+]
+},
+{
+"code": "GB/T 17685-2016",
+"name": "羽绒羽毛",
+"pages": [
+"ch06.html",
+"ch35.html",
+"d1102.html",
+"index.html"
+]
+},
+{
+"code": "GB/T 18830",
+"name": "",
+"pages": [
+"ch12.html"
+]
+},
+{
+"code": "GB/T 19977-2014",
+"name": "",
+"pages": [
+"ch18.html",
+"ch35.html"
+]
+},
+{
+"code": "GB/T 20944.3",
+"name": "",
+"pages": [
+"ch19.html"
+]
+},
+{
+"code": "GB/T 250",
+"name": "评定变色用灰色样卡",
+"pages": [
+"ch14.html",
+"ch17.html",
+"ch18.html",
+"ch24.html"
+]
+},
+{
+"code": "GB/T 251",
+"name": "评定沾色用灰色样卡",
+"pages": [
+"ch17.html",
+"ch18.html",
+"ch24.html",
+"d1107.html"
+]
+},
+{
+"code": "GB/T 2828.1",
+"name": "计数抽样检验程序第1部分",
+"pages": [
+"ch30.html",
+"ch31.html"
+]
+},
+{
+"code": "GB/T 2910",
+"name": "纺织品定量化学分析",
+"pages": [
+"ch05.html",
+"ch13.html",
+"ch31.html",
+"ch35.html"
+]
+},
+{
+"code": "GB/T 29862-2013",
+"name": "",
+"pages": [
+"ch31.html",
+"ch35.html"
+]
+},
+{
+"code": "GB/T 30159",
+"name": "",
+"pages": [
+"ch18.html"
+]
+},
+{
+"code": "GB/T 30159.1-2013",
+"name": "纺织品防污性能的检测和评价第1部分：耐沾污性",
+"pages": [
+"ch18.html",
+"ch35.html"
+]
+},
+{
+"code": "GB/T 30159.2",
+"name": "",
+"pages": [
+"ch18.html"
+]
+},
+{
+"code": "GB/T 3917",
+"name": "",
+"pages": [
+"ch12.html",
+"ch31.html",
+"ch35.html",
+"d1113.html"
+]
+},
+{
+"code": "GB/T 3920",
+"name": "耐摩擦色牢度",
+"pages": [
+"ch16.html",
+"ch17.html",
+"ch31.html",
+"ch32.html"
+]
+},
+{
+"code": "GB/T 3921",
+"name": "耐皂洗色牢度",
+"pages": [
+"ch16.html",
+"ch17.html",
+"ch31.html",
+"ch32.html"
+]
+},
+{
+"code": "GB/T 411",
+"name": "棉印染布",
+"pages": [
+"ch30.html"
+]
+},
+{
+"code": "GB/T 4146.1",
+"name": "纺织品化学纤维第1部分：属名",
+"pages": [
+"ch01.html",
+"ch02.html",
+"ch03.html",
+"ch04.html"
+]
+},
+{
+"code": "GB/T 4666",
+"name": "机织物长度的测定",
+"pages": [
+"ch26.html"
+]
+},
+{
+"code": "GB/T 4668",
+"name": "机织物密度的测定",
+"pages": [
+"ch10.html",
+"ch13.html",
+"ch14.html",
+"ch15.html"
+]
+},
+{
+"code": "GB/T 4669",
+"name": "机织物单位长度质量和单位面积质量的测定",
+"pages": [
+"ch10.html",
+"ch13.html",
+"ch14.html",
+"ch15.html"
+]
+},
+{
+"code": "GB/T 4744",
+"name": "防水性能静水压法",
+"pages": [
+"ch12.html",
+"ch18.html",
+"ch21.html",
+"ch35.html"
+]
+},
+{
+"code": "GB/T 4745",
+"name": "防水性能沾水法",
+"pages": [
+"ch07.html",
+"ch12.html",
+"ch18.html",
+"ch21.html"
+]
+},
+{
+"code": "GB/T 5453",
+"name": "",
+"pages": [
+"ch19.html",
+"ch35.html",
+"d1115.html",
+"index.html"
+]
+},
+{
+"code": "GB/T 5713",
+"name": "耐水色牢度",
+"pages": [
+"ch16.html",
+"ch31.html",
+"ch32.html"
+]
+},
+{
+"code": "GB/T 6505",
+"name": "化学纤维长丝热收缩率试验方法",
+"pages": [
+"ch08.html",
+"ch11.html"
+]
+},
+{
+"code": "GB/T 8629",
+"name": "家庭洗涤和干燥程序",
+"pages": [
+"ch16.html",
+"ch17.html",
+"ch18.html"
+]
+},
+{
+"code": "GB/T 9995",
+"name": "纺织材料公定回潮率",
+"pages": [
+"ch02.html",
+"ch05.html"
+]
+},
+{
+"code": "ISO 105",
+"name": "",
+"pages": [
+"ch35.html"
+]
+},
+{
+"code": "ISO 11092",
+"name": "",
+"pages": [
+"ch18.html",
+"ch33.html"
+]
+},
+{
+"code": "ISO 14419",
+"name": "",
+"pages": [
+"ch35.html"
+]
+},
+{
+"code": "ISO 15496",
+"name": "",
+"pages": [
+"ch35.html"
+]
+},
+{
+"code": "ISO 1833",
+"name": "",
+"pages": [
+"ch35.html"
+]
+},
+{
+"code": "ISO 4920",
+"name": "",
+"pages": [
+"ch18.html",
+"ch35.html"
+]
+},
+{
+"code": "ISO 811",
+"name": "",
+"pages": [
+"ch18.html",
+"ch33.html",
+"ch35.html",
+"d1021.html"
+]
+},
+{
+"code": "ISO 9237",
+"name": "",
+"pages": [
+"ch35.html"
+]
+}
+]
