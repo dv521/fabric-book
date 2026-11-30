@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12202c">
+<title>同行调研表 · 面料</title>
+<style>
+:root{--ink:#111d27;--ink2:#3f4b57;--mut:#7c8a97;--line:#e6eef4;--bg:#f4f8fb;--brand:#2f8fb5;--red:#A8352B}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+header{background:#12202c;color:#fff;padding:18px 16px 14px;margin:0 0 14px;border-radius:0 0 14px 14px}
+header h1{margin:0;font-size:19px}
+header p{margin:5px 0 0;font-size:12.5px;color:#a9bccb}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:13px;color:var(--mut);letter-spacing:.07em;margin:0 0 10px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px}
+input,select,textarea{width:100%;border:1px solid #cfdde9;background:#f8fbfd;border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit;outline:none}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(47,143,181,.12)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{border:0;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:650;font-family:inherit;cursor:pointer}
+.primary{background:var(--brand);color:#fff}
+.ghost{background:#eef6fb;color:#12556f}
+.danger{background:#fdeceb;color:#8f2f27}
+.row{border-top:1px solid var(--line);padding:12px 0}
+.row:first-child{border-top:0}
+.row .t{font-size:15px;font-weight:650}
+.row .m{font-size:12.5px;color:var(--mut);margin-top:3px}
+.row .q{font-size:13.5px;color:var(--ink2);margin-top:5px}
+.tag{display:inline-block;font-size:11.5px;border-radius:6px;padding:2px 7px;margin-right:6px;background:#eef6fb;color:#12556f}
+.tag.warn{background:#fdeceb;color:#8f2f27}
+.tag.ok{background:#e9f6ee;color:#1f6b3f}
+.cm{color:var(--mut);font-size:12px;line-height:1.7}
+.foot{color:var(--mut);font-size:11.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 2px 0}
+.qrrow{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:18px 0 8px}
+.qrcell{margin:0;text-align:center}
+.qrcell img{width:86px;height:86px;border-radius:10px;border:1px solid #e6eef4;object-fit:cover;display:block}
+.qrcell figcaption{font-size:12px;color:#7a8794;margin-top:6px;white-space:nowrap}
+.tool-share{position:fixed;right:14px;top:calc(10px + env(safe-area-inset-top));z-index:9999;display:inline-block;padding:7px 14px;border-radius:999px;background:#2f8fb5;color:#fff !important;font:600 13.5px/1.2 -apple-system,"PingFang SC",sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(47,143,181,.28)}
+.share-box{position:fixed;left:16px;right:16px;bottom:24px;z-index:10001;background:#fff;border:1px solid #cfdde9;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(18,32,44,.18);font:14px/1.6 -apple-system,"PingFang SC",sans-serif}
+.share-box .sb-t{font-weight:700;margin-bottom:6px}.share-box .sb-u{word-break:break-all;color:#12556f;background:#f4f9fc;border-radius:8px;padding:8px 10px;user-select:all}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="tool-share" href="javascript:void(0)">分享</a>
+<div class="wrap">
+<header>
+  <h1>同行调研表</h1>
+  <p>一天三条，只记能用的：他讲什么标准、评论区问什么、给没给验证方法</p>
+</header>
+
+<section>
+  <h2>记一条</h2>
+  <div class="grid">
+    <div><label>日期</label><input type="date" id="d"></div>
+    <div><label>同行 / 品牌</label><input type="text" id="who" placeholder="店名或账号名"></div>
+  </div>
+  <div class="grid" style="margin-top:10px">
+    <div><label>平台</label>
+      <select id="plat">
+        <option>抖音</option><option>小红书</option><option>视频号</option>
+        <option>朋友圈</option><option>档口</option><option>展会</option><option>其他</option>
+      </select>
+    </div>
+    <div><label>内容类型</label>
+      <select id="kind">
+        <option>口播视频</option><option>图文</option><option>产品图</option>
+        <option>直播切片</option><option>客户问答</option><option>其他</option>
+      </select>
+    </div>
+  </div>
+  <div style="margin-top:10px"><label>他讲的卖点（原文摘一句）</label><textarea id="say" placeholder="例：这布三防，水一擦就掉"></textarea></div>
+  <div class="grid" style="margin-top:10px">
+    <div><label>有标准号吗</label>
+      <select id="std"><option>有</option><option>没有</option><option>不确定</option></select>
+    </div>
+    <div><label>证据等级</label>
+      <select id="ev"><option>直接看到</option><option>推断</option><option>待核</option></select>
+    </div>
+  </div>
+  <div style="margin-top:10px"><label>评论区高频问题</label><input type="text" id="ask" placeholder="例：洗几次还防吗 / 会不会钻绒"></div>
+  <div style="margin-top:10px"><label>可借鉴点（我下次怎么用）</label><input type="text" id="use" placeholder="例：他先报标准号再讲效果，我照这个顺序"></div>
+
+  <div class="btns">
+    <button class="primary" onclick="save()">保存这一条</button>
+    <button class="ghost" onclick="exportCSV()">导出 CSV</button>
+    <button class="danger" onclick="clearAll()">清空全部</button>
+  </div>
+  <p class="cm" style="margin-top:10px">只存在这台手机的浏览器里，不上传。换手机、清缓存会丢，<strong>每天收工导出一次 CSV</strong>。</p>
+</section>
+
+<section>
+  <h2>已记 <span id="cnt">0</span> 条</h2>
+  <div id="list"><p class="cm">还没有记录。</p></div>
+</section>
+
+<div class="qrrow">
+  <figure class="qrcell"><img src="../assets/img/wechat-qr.jpg?v=3" alt="微信二维码：TT纺织 窦金龙"><figcaption>微信 · 窦金龙</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/douyin-qr.jpg?v=3" alt="抖音二维码：dv面料手记 抖音号 90405142813" style="border-radius:50%"><figcaption>抖音</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/xhs-qr.jpg?v=2" alt="小红书二维码：dv面料手记" style="border-radius:6px"><figcaption>小红书</figcaption></figure>
+</div>
+
+<div class="foot">
+  <span>TT纺织 · 窦金龙 · 微信 dv13588355444</span>
+  <span>同行调研表 · 只记能用的</span>
+</div>
+</div>
+
+<script>
+var KEY='cs_rows_v1';
+function today(){var t=new Date(),m=('0'+(t.getMonth()+1)).slice(-2),d=('0'+t.getDate()).slice(-2);return t.getFullYear()+'-'+m+'-'+d;}
+document.getElementById('d').value=today();
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
+function saveLS(a){localStorage.setItem(KEY,JSON.stringify(a));}
+function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
+
+function render(){
+  var a=load(),box=document.getElementById('list');
+  document.getElementById('cnt').textContent=a.length;
+  if(!a.length){box.innerHTML='<p class="cm">还没有记录。</p>';return;}
+  box.innerHTML=a.map(function(r,i){
+    var evCls=r.ev==='直接看到'?'ok':(r.ev==='待核'?'warn':'');
+    return '<div class="row"><div class="t">'+esc(r.who||'（未填）')+' · '+esc(r.plat)+'</div>'+
+      '<div class="m">'+esc(r.date)+' ｜ '+esc(r.kind)+
+      ' <span class="tag">'+(r.std==='有'?'有标准号':'无标准号')+'</span>'+
+      '<span class="tag '+evCls+'">'+esc(r.ev)+'</span></div>'+
+      (r.say?'<div class="q">他说：'+esc(r.say)+'</div>':'')+
+      (r.ask?'<div class="q">被问：'+esc(r.ask)+'</div>':'')+
+      (r.use?'<div class="q">我用：'+esc(r.use)+'</div>':'')+
+      '<div style="margin-top:6px"><button class="ghost" style="padding:6px 12px;font-size:13px" onclick="del('+i+')">删除</button></div></div>';
+  }).join('');
+}
+
+function save(){
+  var r={date:document.getElementById('d').value,who:document.getElementById('who').value.trim(),
+    plat:document.getElementById('plat').value,kind:document.getElementById('kind').value,
+    say:document.getElementById('say').value.trim(),std:document.getElementById('std').value,
+    ev:document.getElementById('ev').value,ask:document.getElementById('ask').value.trim(),
+    use:document.getElementById('use').value.trim()};
+  if(!r.who){alert('先填同行名称');return;}
+  var a=load();a.unshift(r);saveLS(a);
+  ['who','say','ask','use'].forEach(function(id){document.getElementById(id).value='';});
+  render();
+}
+
+function del(i){if(!confirm('删掉这条？'))return;var a=load();a.splice(i,1);saveLS(a);render();}
+function clearAll(){if(!confirm('清空全部记录？清完没法恢复，先导出 CSV。'))return;localStorage.removeItem(KEY);render();}
+
+function exportCSV(){
+  var a=load();if(!a.length){alert('还没有记录');return;}
+  var head=['日期','同行','平台','类型','卖点原文','有标准号','证据等级','高频问题','可借鉴点'];
+  var lines=[head.join(',')].concat(a.map(function(r){
+    return [r.date,r.who,r.plat,r.kind,r.say,r.std,r.ev,r.ask,r.use].map(function(v){
+      return '"'+String(v||'').replace(/"/g,'""')+'"';}).join(',');
+  }));
+  var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob),a2=document.createElement('a');
+  a2.href=url;a2.download='同行调研_'+today()+'.csv';a2.click();
+  setTimeout(function(){URL.revokeObjectURL(url);},800);
+}
+
+render();
+
+document.querySelector('.tool-share').addEventListener('click',function(){
+  var u=location.href;
+  navigator.clipboard&&navigator.clipboard.writeText(u);
+  var d=document.createElement('div');d.className='share-box';
+  d.innerHTML='<div class="sb-t">复制这个链接发给朋友</div><div class="sb-u">'+u+'</div>';
+  document.body.appendChild(d);
+  d.addEventListener('click',function(){d.remove();});
+  setTimeout(function(){if(d)d.remove();},8000);
+});
+</script>
+</body>
+</html>
