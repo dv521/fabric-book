@@ -69,7 +69,8 @@ button{border:0;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:
     <button class="ghost" onclick="openList()">直接在国标网检索</button>
   </div>
   <div id="res"></div>
-  <p class="hint">「在线阅读」只有非采标标准开放；采标（如 GB/T 4745 采用 ISO）只能看详情页的发布、实施与状态，正文需购买或查纸质版。</p>
+  <p class="hint"><strong>看正文三步</strong>：点「找原文（全文公开）」→ 列表里点 <strong>查看详细</strong> → 详情页左上角 <strong>在线预览 / 下载标准</strong>。<br>
+  只有不采标的标准开放正文；采标（如 GB/T 4745 采用 ISO 4920）只能看状态和日期，正文要买。行业标准（FZ/T）去 <a href="https://hbba.sacinfo.org.cn/" target="_blank" rel="noopener">工信部行业标准平台</a> 查。</p>
 </section>
 
 <section>
@@ -147,6 +148,7 @@ function lookup(){
   if(pages.length) html+='<div class="s" style="margin-top:6px">站内出现于：'+esc(pages.join('、'))+'</div>';
   html+='<a class="linkbtn l1" target="_blank" rel="noopener" href="'+listUrl((hit&&hit.code)||v)+'">查状态 / 看详情 →</a>';
   html+='<a class="linkbtn l2" target="_blank" rel="noopener" href="'+readUrl((hit&&hit.code)||v)+'">找原文（全文公开）→</a>';
+  html+='<div class="hint" style="margin-top:6px">进去后点该项的<strong>查看详细</strong>，详情页左上角有<strong>在线预览 / 下载标准</strong>。采标标准没有正文，只能看状态。</div>';
   html+='<div class="grid" style="margin-top:10px">';
   html+='<div><label>状态</label><select id="st"><option>待核</option><option>现行</option><option>被代替</option><option>即将实施</option></select></div>';
   html+='<div><label>发布日期</label><input id="pb" placeholder="2012-12-31"></div>';
