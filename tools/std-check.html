@@ -141,7 +141,15 @@ function lookup(){
   var k=baseOf(v);
   var rows=allRows();
   var hit=rows.filter(function(r){return r._k===k||norm(r.code)===norm(v);})[0];
-  if(!hit){ hit=rows.filter(function(r){return fuzzyHit(r.code,v)||fuzzyHit(r.name||'',v);})[0]; }
+  if(!hit){
+    var cand=rows.filter(function(r){return fuzzyHit(r.code,v)||fuzzyHit(r.name||'',v);});
+    cand.sort(function(a,b){
+      var sa=LIBMETA[baseOf(a.code)]?0:1, sb=LIBMETA[baseOf(b.code)]?0:1;
+      if(sa!==sb) return sa-sb;                    // 已核的先
+      return (b.code||'').length-(a.code||'').length; // 更具体的先
+    });
+    hit=cand[0];
+  }
   var meta=localMeta()[k]||LIBMETA[k]||{};
   var name=hit&&hit.name?hit.name:(meta.name||'');
   var pages=hit&&hit.pages?hit.pages:[];
