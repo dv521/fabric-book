@@ -63,7 +63,7 @@ button{border:0;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:
 
 <section>
   <h2>查一个标准</h2>
-  <input id="q" placeholder="GB/T 4745-2012 或 GB/T 4745" autocomplete="off">
+  <input id="q" placeholder="输 4745 就够，也可 GB/T 4745-2012" autocomplete="off">
   <div class="btns">
     <button class="primary" onclick="lookup()">查</button>
     <button class="ghost" onclick="openList()">直接在国标网检索</button>
@@ -75,7 +75,7 @@ button{border:0;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:
 
 <section>
   <h2>标准库 · <span id="cnt">0</span> 条</h2>
-  <input id="filter" placeholder="搜索标准号或名称" oninput="render()" style="margin-bottom:8px">
+  <input id="filter" placeholder="搜 4745 / 静电 / 耐沾污" oninput="render()" style="margin-bottom:8px">
   <div id="list"><p class="cm">加载中…</p></div>
   <div class="btns">
     <button class="ghost" onclick="exportCSV()">导出 CSV</button>
@@ -100,6 +100,14 @@ button{border:0;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:
 var BASE=[], LIBMETA={}, KEY='std_local_v1', META='std_meta_v1';
 
 function norm(s){return (s||'').toUpperCase().replace(/\s+/g,'').replace(/[–—]/g,'-');}
+function digits(s){return (s||'').replace(/[^0-9.]/g,'');}
+function fuzzyHit(code, q){
+  var c=digits(code), d=digits(q);
+  if(!d) return false;
+  if(c===d) return true;
+  if(c.indexOf(d)>=0) return true;              // 4745 命中 47452012
+  return c.replace(/\./g,'').indexOf(d.replace(/\./g,''))>=0;
+}
 function baseOf(s){return norm(s).replace(/-\d{4}$/,'');}
 function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
 
@@ -133,6 +141,7 @@ function lookup(){
   var k=baseOf(v);
   var rows=allRows();
   var hit=rows.filter(function(r){return r._k===k||norm(r.code)===norm(v);})[0];
+  if(!hit){ hit=rows.filter(function(r){return fuzzyHit(r.code,v)||fuzzyHit(r.name||'',v);})[0]; }
   var meta=localMeta()[k]||LIBMETA[k]||{};
   var name=hit&&hit.name?hit.name:(meta.name||'');
   var pages=hit&&hit.pages?hit.pages:[];
@@ -182,7 +191,7 @@ function openList(){
 function render(){
   var rows=allRows(), f=norm(document.getElementById('filter').value), m=Object.assign({},LIBMETA,localMeta());
   document.getElementById('cnt').textContent=rows.length;
-  var show=rows.filter(function(r){return !f || norm(r.code).indexOf(f)>=0 || norm(r.name).indexOf(f)>=0;});
+  var show=rows.filter(function(r){return !f || norm(r.code).indexOf(f)>=0 || norm(r.name).indexOf(f)>=0 || fuzzyHit(r.code, document.getElementById('filter').value);});
   if(!show.length){document.getElementById('list').innerHTML='<p class="cm">没有匹配。</p>';return;}
   document.getElementById('list').innerHTML=show.map(function(r){
     var mm=m[r._k]||{};
