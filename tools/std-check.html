@@ -97,7 +97,7 @@ button{border:0;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:
 </div>
 
 <script>
-var BASE=[], KEY='std_local_v1', META='std_meta_v1';
+var BASE=[], LIBMETA={}, KEY='std_local_v1', META='std_meta_v1';
 
 function norm(s){return (s||'').toUpperCase().replace(/\s+/g,'').replace(/[–—]/g,'-');}
 function baseOf(s){return norm(s).replace(/-\d{4}$/,'');}
@@ -133,7 +133,7 @@ function lookup(){
   var k=baseOf(v);
   var rows=allRows();
   var hit=rows.filter(function(r){return r._k===k||norm(r.code)===norm(v);})[0];
-  var meta=localMeta()[k]||{};
+  var meta=localMeta()[k]||LIBMETA[k]||{};
   var name=hit&&hit.name?hit.name:(meta.name||'');
   var pages=hit&&hit.pages?hit.pages:[];
   var html='<div class="hit">';
@@ -180,7 +180,7 @@ function openList(){
 }
 
 function render(){
-  var rows=allRows(), f=norm(document.getElementById('filter').value), m=localMeta();
+  var rows=allRows(), f=norm(document.getElementById('filter').value), m=Object.assign({},LIBMETA,localMeta());
   document.getElementById('cnt').textContent=rows.length;
   var show=rows.filter(function(r){return !f || norm(r.code).indexOf(f)>=0 || norm(r.name).indexOf(f)>=0;});
   if(!show.length){document.getElementById('list').innerHTML='<p class="cm">没有匹配。</p>';return;}
@@ -217,8 +217,21 @@ function clearLocal(){
   localStorage.removeItem(KEY);localStorage.removeItem(META);render();
 }
 
-fetch('std-registry.json').then(function(r){return r.json();}).then(function(a){
-  BASE=a.map(function(x){return {code:x.code,name:x.name||'',pages:x.pages||[]};});
+Promise.all([
+  fetch('std-registry.json').then(function(r){return r.json();}).catch(function(){return [];}),
+  fetch('std-library.json').then(function(r){return r.json();}).catch(function(){return [];})
+]).then(function(res){
+  var reg=res[0], lib=res[1], byBase={};
+  (reg||[]).forEach(function(x){ byBase[baseOf(x.code)]={code:x.code,name:x.name||'',pages:x.pages||[]}; });
+  (lib||[]).forEach(function(x){
+    var k=baseOf(x.code);
+    byBase[k]={code:x.code,name:x.name||(byBase[k]&&byBase[k].name)||'',
+               pages:(byBase[k]&&byBase[k].pages)||[],
+               status:x.status||'', pub:x.pub||'', imp:x.imp||'', checked:x.checked||''};
+  });
+  BASE=Object.keys(byBase).map(function(k){return byBase[k];});
+  LIBMETA={};
+  (lib||[]).forEach(function(x){ LIBMETA[baseOf(x.code)]={status:x.status,pub:x.pub,imp:x.imp,name:x.name}; });
   render();
 }).catch(function(){BASE=[];render();});
 
