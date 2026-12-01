@@ -142,7 +142,10 @@ function lookup(){
   var rows=allRows();
   var hit=rows.filter(function(r){return r._k===k||norm(r.code)===norm(v);})[0];
   if(!hit){
-    var cand=rows.filter(function(r){return fuzzyHit(r.code,v)||fuzzyHit(r.name||'',v);});
+    var vn=norm(v);
+    var cand=rows.filter(function(r){
+      return fuzzyHit(r.code,v) || norm(r.name||'').indexOf(vn)>=0;
+    });
     cand.sort(function(a,b){
       var sa=LIBMETA[baseOf(a.code)]?0:1, sb=LIBMETA[baseOf(b.code)]?0:1;
       if(sa!==sb) return sa-sb;                    // 已核的先
