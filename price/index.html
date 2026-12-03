@@ -68,7 +68,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:18px 14px 26px;
 <div id="lock" class="lock">
   <h2>价格查询</h2>
   <p>内部资料，需要口令</p>
-  <input id="pw" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" placeholder="手机号 11 位">
+  <input id="pw" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" placeholder="">
   <button id="go">进入</button>
   <div class="err" id="err"></div>
 </div>
@@ -105,7 +105,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:18px 14px 26px;
 </div>
 
 <script>
-const SALT="8PQxA8rlCYGXeGlZJyOhRA==", IV="q6T9FliaqYltJhK8tcvVmQ==", CT="XlQ8wLcq4lJ29/QDyIySxH7Z5TyOLFFBpNp/0nRl4TcdYggA179IeJ2UrnZi8n4rn/MiNALrk4g2IPz9UH4qGE603d9NcTWXOEud13IpA1qRuvAAG1OcFnKPrBjA5f8g9Zk2FvdroTT6TedNB2VwUKTbWEXX3Y+PLJ7lXF7ppfJzzjkdxNvkt/zyvqZdgUShQIKdc0C4v60FgPSiyqzpB5BjrLwn2+er2X+ScK9ljJSxWZqxV9UETCtxyLJeF7ov8P3Dvo0bazrU6S9BJglBxdfZNSKTYI6XX1s+M1ozemQ73jmkmD/7vN8q+h9AkqSzbHPczEn4oiIChaSKUQf4V76xEc0Nw7jO4ntUdMcUdyT98RfShJak27d9s8uWyhiY0gtlfp96hoBCgP1R4iLsZjboGrDYh3uJ6stvZQs/D7WPwVj81aLdRpjOR7TQbdLBKs599IUAP+IP2otrjTva4LnhheT20KI+j+pgLyG2zaA5UyH45ML/GaDO3Ui9sXDow2jcoKDSAq7m95cdPHG2x1/ZECH1mr6UHSmhwRDqjq/KruXemqYhHkw5HR1vMSdU/C5kW96h6qwjTQKDWSbNDPPjmdZ2P8CH1yd1gnT4uoDxycJUE2WISyO5BmitVWjy2khi9QH9Kt+YISDYpIyGgBYMRGjV/iKQ6tVT1Fc/xpusKJ2X2rs7TWxUcg3C9v0sa9uxI1FRVz7JB5hTXt5qEWABnTCDOidz5YH+QS2T9qae6OasVhKkGuCBcWyuuzAf";
+const SALT="vw/UCo20BOIX8vjGWgJzZQ==", IV="AVmMPTMYDmDwxjcJFUEwMA==", CT="9ETls0/86ErDsUCkAypd/rAY0l9fDVoekBYVMB4Qyafo6N/D75nvVvgfHlgQoqP72TJjSjk95FOahh15oH+mEATrKTmIgMfQOjrigCEfmht2lTdBhxjfKH51TqvMw4YZBbP1DJyYfxLK0QKDhyDV+fW6Tg/i+K/dcyl+g0NViE8rPzJPJvgYo0WKtAZBHc/PkiETlAeyoLJ16v8DBIfQkOchITl/d50R7No1vXHDhBd+gVdrYRAk45GUFgrytm53cWe46RV7FWEQqxVErBcsyNT6rOCSjoWiA2IEwrM71naKzftdNbKl8rF2e8ntIjTF2WRkNuwQ3DWO5MnB5KNQ/3J1wssnUvs+K9OcObQ3U5IUy/uuEjJJkoMIVowtZ5QT+U0uhbXrRR6YDZnPP66jvGMFrbORmZnjihq4Nd4EU6YjFAgLN9AMK2vcsGe39iSP5rZabvYnIdNXxv5ps/rIj/POGO178pySXJOE9uB0hfXeNeuA8AV4eGQKX1PlGGn+spiXMn04AxSf8Onn/fBja/PHSWcljlUxUYNjUH11Ey+G7W9ccWVqBLP6iNlnHQj8tQwdf96nKcIqHv3OKMDBGDWGwhEi4Hhw2ukdR3bbgXgWPEI+c0+M+CPU1y2SDhv/aY3J7Lx2FQHFiap38H9jIvYFesmqUpNfeoe/g7RXR+5lWhzq+LYHhXhQey0KWmksipeRIvM6Rp8yPod5lq0vln8Y7HUYpECJ06yRECI9KRCNw7XgWTrXqO0Pc6F2BrWJ";
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function unlock(pw){
   const enc=new TextEncoder();
