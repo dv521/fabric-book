@@ -1,15 +1,71 @@
 {
-  "updated": "2026-12-03",
-  "source": "羽绒金网 cn-down.com/market（羽绒服装 GB/T 14272-2021 报价，元/kg）",
-  "prices": [
-    {"kind": "白鸭绒", "spec": "95%", "rate": 2.87, "price": 546.21},
-    {"kind": "白鸭绒", "spec": "90%", "rate": 2.69, "price": 483.48},
-    {"kind": "灰鸭绒", "spec": "95%", "rate": 2.79, "price": 530.15},
-    {"kind": "灰鸭绒", "spec": "90%", "rate": 2.61, "price": 469.26},
-    {"kind": "白鹅绒", "spec": "95%", "rate": 5.20, "price": 987.11},
-    {"kind": "白鹅绒", "spec": "90%", "rate": 4.85, "price": 873.74},
-    {"kind": "灰鹅绒", "spec": "95%", "rate": 4.70, "price": 892.50},
-    {"kind": "灰鹅绒", "spec": "90%", "rate": 4.39, "price": 790.00}
-  ],
-  "news": []
+ "updated": "2026-12-04",
+ "source": "羽绒金网 cn-down.com/market（羽绒服装 GB/T 14272-2021 报价，元/kg）",
+ "prices": [
+  {
+   "kind": "白鸭绒",
+   "spec": "95%",
+   "rate": 2.87,
+   "price": 546.21
+  },
+  {
+   "kind": "白鸭绒",
+   "spec": "90%",
+   "rate": 2.69,
+   "price": 483.48
+  },
+  {
+   "kind": "灰鸭绒",
+   "spec": "95%",
+   "rate": 2.79,
+   "price": 530.15
+  },
+  {
+   "kind": "灰鸭绒",
+   "spec": "90%",
+   "rate": 2.61,
+   "price": 469.26
+  },
+  {
+   "kind": "白鹅绒",
+   "spec": "95%",
+   "rate": 5.2,
+   "price": 987.11
+  },
+  {
+   "kind": "白鹅绒",
+   "spec": "90%",
+   "rate": 4.85,
+   "price": 873.74
+  },
+  {
+   "kind": "灰鹅绒",
+   "spec": "95%",
+   "rate": 4.7,
+   "price": 892.5
+  },
+  {
+   "kind": "灰鹅绒",
+   "spec": "90%",
+   "rate": 4.39,
+   "price": 790.0
+  }
+ ],
+ "news": [
+  {
+   "title": "GB/T 17685-2026《羽绒羽毛》9月1日实施，替代2016版",
+   "summary": "2026-02-27 发布、2026-09-01 实施；核心品质参数上调，检测判定更严。",
+   "url": "https://www.cti-cert.com/serviceslist/43083.html"
+  },
+  {
+   "title": "GB/T 14272-2021《羽绒服装》现行版本（国标全文公开）",
+   "summary": "羽绒服主标准，现行；报价与检测引用以此版为准。",
+   "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=4C8640CD45AB3F46C5D9A990D4E8DC2F"
+  },
+  {
+   "title": "化纤原料行情（隆众资讯）",
+   "summary": "涤纶、锦纶、PTA 等实时行情，报价与锁价前先看这里。",
+   "url": "https://fiber.oilchem.net/"
+  }
+ ]
 }
