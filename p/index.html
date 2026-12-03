@@ -94,7 +94,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:18px 14px 26px;
   <h3>新增 / 修改品种</h3>
   <div class="row"><label>色号<input id="f_c" placeholder="如 2699"></label><label>名称<input id="f_n" placeholder="如 云丝锦，可空"></label></div>
   <div class="row"><label>别名（红字）<input id="f_a" placeholder="如 2501，可不填"></label><label></label></div>
-  <div class="row"><label>单染<input id="f_s" inputmode="decimal" placeholder="11.5"></label><label>贴膜<input id="f_f" inputmode="decimal" placeholder="白膜写：8.5 白膜"></label></div>
+  <div class="row"><label>单染<input id="f_s" inputmode="decimal" placeholder="11.5"></label><label>售价（括号内）<input id="f_sell" inputmode="decimal" placeholder="10.5"></label><label>贴膜<input id="f_f" inputmode="decimal" placeholder="白膜写：8.5 白膜"></label></div>
   <div class="row"><label>三合一飘纱<input id="f_t1" inputmode="decimal"></label><label>三合一可特<input id="f_t2" inputmode="decimal"></label></div>
   <div class="row"><label>特殊工艺（另起一行）<input id="f_sp" placeholder="如 压无胆 11.8 / 无胆 OPP 13"></label></div>
   <div class="actions"><button id="cancel">取消</button><button class="pri" id="save">保存</button></div>
@@ -105,7 +105,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:18px 14px 26px;
 </div>
 
 <script>
-const SALT="VK+UX5Wfsvff4rlENIqIEw==", IV="UoijPvv+L4Lg+n+hD0MIJg==", CT="BCq+uzUJog6kE5qL6QtUXHk7HXdispIYYojdbcaxzwoGaB2+H+dDWkISAB/mWqAFmQJwm4FdZUb40XDbkNVvLnFZ9eQ/+lTiqJdqdRSalGOfwIKNhDD8/L87SmTwP99SQ28XojIyZwldAjjb9lF/bdLByOlEtkZWfieb0U3Xx/9MKUaUi/B+6+Ztcc0y5M9He52CaRQ3+FCFKZPQpSCa2OV13V7RVgfq55Zw/RIsTxDgHvBTHh6R5eQPIhMq8Yl6suGQ9pXG8LNop2UEOiiueGz/LGt85ucfvrArJLFQHdIvkFfnOXDPdKa5iBoDeugsvrHBgT16T+KD1AV0IWUesaHQouAJoLgAt8OcpoqkB80rA3NRhkU87nSF9i0zB4/gbVUdsrV0u00PKlN31+/IAsdj3d4igzVWn9I3yXUzmpXCruFJbfqC6iNCGdTpbch369PY7bwdTBjtp4/6c53F1qF4OoCK9rXGq7yfZP5Yoy+enzVfzqs8bGJEhMAQzWNZntvF0vkO6L8+3uhaCpUg1ZeNPJAn/vjyoiJeDmJOyRRjf+F83ZIOa5cjz3HaXHVDQQf7bfILpiDkTzwqWMiHZk52vkCQ0mAf4BB/1f2QcTCIG/q+3PULDoKnVR9S1upJdcfGanZcxyJQmdonOHdxcf0zj0Kmv05vqKp6omTKzm+Mrthz1n6W5lyPxerMTccY+JKoKzFiO6MUMlxOuMdRmLfgs7nOmALc7B5q2lrE95vDTTV+sHNUsqQ9xDvA00KxAVMmErUZbh8W3IkKJt8K/CHzPEeSR2Sf5fXC6bjvDB5XMVfovljGDF3NIB2b3Ne834CHyt0Rz5TNjff8GYZugBYI2fg7pBcPOwI2M07YnRu/Axb+gW5T7GUQxNDnhEYpwpAYCEnP2TMxqtIx3JlrP0vzpKiUSuIGlWT+2YtVTIJMtxUhdya6UNW391yMjMZudxb3czFuzl94o6hMJ+UnQQ==";
+const SALT="mFf3ozfxe0pjCN+h9QeUWw==", IV="Yq2wrFbwrggQCAFG0A8n0g==", CT="Cb5ldpjQa+qnj/b8Xm3X2TR5k9ocy3Lcp89csI1dho8HxVHnKfrYlAO7fjQEEW+lDMppM2JjGYL/VESg9TBIH9FXmNGl/WlX+l32mHWMnJ32gtqSeJv2jOIQDtRCRgjGhc15ELY2a91wvNtbVmn26s/1YoixUrZiRpwNg6TIuTttXCfhOQVW8s0p+p7AsnNE/baDcR4szOgVWQcbAyJP7+pHeogair3iWvt0GepSQRS+WsY6vcoPTekotGfmcpTysHlJ4Dg9W45Q04e7+KlVKVMH8gylWWctvKzEXHFJkd2Ga0As1Nrv7SdktqL+5vvhb/ULRXJhzCCGmi1/pQJS+jSh70uPL3bcmI9kjTOvSUIM59d5/qTstGKGQ2pZAfns+zJ6hu8H0qN+ITKW3oJD7+Jlh06O5k5zNp5TQC7wp7za8fcEnfZ3IlNCTwnlYnkKqu0Q6pEFuscG8XzDsNvbCyHbyITiDen5IINX8nGHGyuVx2iB42vIocmuyiBYV+DqIVO1bJxbS98qn6aQqFb5ORQzblzp1JXvw5tFSWwDdDaN/CrlnjxMycJuOyQkM/cVdehJaghkrO6foBF+J6hyaklOi3MjH8Bo2Ux+H3zM7rfvQxt22GamXPu0evrmtAH40580gfuBrZKBrDCzbYKYacbnaKrtYSFOVRknqCIhYX9IWbRDsVZIYWpYCQU38vn7VVfebOQs3m6nxAale5D7xTXjMxipWAIXPte/eV0ulILrTdQAFDFDw1MHW3cc5+DCxF4NBmwvjmpegcgRCu9M4i0zSbu8NdrZ5o4jiYetiJUVZeG6j6CaZHiVn+FpPJ8VyR9Q4ICWbzoV2d2kJw0nS8nzV/Dt8MPVt+2kZWoC95QT41JD/dlUfkYpbrJqn4FhaBHxj9V3Zr2XM4M4BeAlxAjtLzjxAdI8qIdF3JPM8q7sepCWy35diAZnzkOyAB7QAKnKLlydaj23NbjW/NJeGQ==";
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function unlock(pw){
   const enc=new TextEncoder();
@@ -136,7 +136,7 @@ function render(){
   if(!rows.length){L.innerHTML='<div class="card">没找到，换个色号或名字试试</div>';return}
   L.innerHTML=rows.map(d=>{
     const ps=[];
-    if(d.s!==undefined)ps.push(`<span class="p single">${d.tag||"单染"}<b>${money(d.s)}</b></span>`);
+    if(d.s!==undefined)ps.push(`<span class="p single">${d.tag||"单染"}<b>${money(d.s)}</b>${d.sell!==undefined?`<i style="font-style:normal;color:#ce2e20">（${money(d.sell)}）</i>`:""}</span>`);
     if(d.f!==undefined)ps.push(`<span class="p film">贴膜<b>${money(d.f)}</b></span>`);
     if(d.t1!==undefined)ps.push(`<span class="p tri">三合一飘纱<b>${money(d.t1)}</b></span>`);
     if(d.t2!==undefined)ps.push(`<span class="p tri">三合一可特<b>${money(d.t2)}</b></span>`);
@@ -169,13 +169,14 @@ document.getElementById("save").addEventListener("click",()=>{
   const nm=document.getElementById("f_n").value.trim(); if(nm) rec.n=nm;
   const a=document.getElementById("f_a").value.trim(); if(a) rec.a=a;
   const s=num(document.getElementById("f_s").value); if(s!==undefined) rec.s=s;
+  const sell=num(document.getElementById("f_sell").value); if(sell!==undefined) rec.sell=sell;
   const f=num(document.getElementById("f_f").value); if(f!==undefined) rec.f=f;
   const t1=num(document.getElementById("f_t1").value); if(t1!==undefined) rec.t1=t1;
   const t2=num(document.getElementById("f_t2").value); if(t2!==undefined) rec.t2=t2;
   const sp=document.getElementById("f_sp").value.trim(); if(sp){rec.sp=sp;rec.cat="special"}
   const ex=loadExtra(); const i=ex.findIndex(x=>x.c===rec.c); if(i>=0)ex[i]=rec; else ex.push(rec);
   saveExtra(ex); document.getElementById("sheet").classList.remove("on"); render();
-  ["f_c","f_n","f_a","f_s","f_f","f_t1","f_t2","f_sp"].forEach(id=>document.getElementById(id).value="");
+  ["f_c","f_n","f_a","f_s","f_sell","f_f","f_t1","f_t2","f_sp"].forEach(id=>document.getElementById(id).value="");
 });
 document.getElementById("export").addEventListener("click",async()=>{
   const ex=loadExtra(); if(!ex.length){alert("还没有新增记录");return}
