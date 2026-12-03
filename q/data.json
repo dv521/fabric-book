@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-03",
+  "source": "羽绒金网 cn-down.com/market（羽绒服装 GB/T 14272-2021 报价，元/kg）",
+  "prices": [
+    {"kind": "白鸭绒", "spec": "95%", "rate": 2.87, "price": 546.21},
+    {"kind": "白鸭绒", "spec": "90%", "rate": 2.69, "price": 483.48},
+    {"kind": "灰鸭绒", "spec": "95%", "rate": 2.79, "price": 530.15},
+    {"kind": "灰鸭绒", "spec": "90%", "rate": 2.61, "price": 469.26},
+    {"kind": "白鹅绒", "spec": "95%", "rate": 5.20, "price": 987.11},
+    {"kind": "白鹅绒", "spec": "90%", "rate": 4.85, "price": 873.74},
+    {"kind": "灰鹅绒", "spec": "95%", "rate": 4.70, "price": 892.50},
+    {"kind": "灰鹅绒", "spec": "90%", "rate": 4.39, "price": 790.00}
+  ],
+  "news": []
+}
