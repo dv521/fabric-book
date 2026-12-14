@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f1e7">
+<title>撞色自测：下单前 60 秒判合格｜dv面料手记</title>
+<style>
+:root{--ink:#1a1714;--paper:#f6f1e7;--red:#ce2e20;--blue:#144a6c;--grey:#6c655a;--line:#ded5c4;--ok:#1a6b3c;--warn:#a15c00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0 auto;max-width:680px;padding:14px 14px 48px;background:var(--paper);color:var(--ink);
+font:15.5px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+h1{font-size:21px;margin:8px 0 2px}
+.sub{color:var(--grey);font-size:13px;margin-bottom:14px}
+h2{font-size:15.5px;margin:18px 0 8px;padding-left:9px;border-left:4px solid var(--red)}
+.card{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:1fr 108px 44px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #eee3d2;font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row label{color:#2b2620}
+.row select{width:100%;padding:8px 6px;border:1px solid #cfc3ad;border-radius:8px;background:#fff;font:inherit;font-size:14.5px}
+.row .u{color:var(--grey);font-size:12.5px}
+.hint{font-size:12.5px;color:var(--grey);margin:-4px 0 10px}
+.checks{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
+.checks label{display:flex;gap:8px;align-items:flex-start;padding:6px 0}
+.checks input{width:18px;height:18px;margin-top:3px;accent-color:#144a6c}
+button.primary{display:block;width:100%;margin:14px 0 8px;padding:14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:600 16px/1.2 inherit}
+button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid #cfc3ad;border-radius:12px;background:#fff;color:#2b2620;font:600 14px/1.2 inherit}
+#out{display:none;background:#fff;border:2px solid var(--blue);border-radius:14px;padding:14px;margin-top:14px}
+#verdict{font-size:22px;font-weight:700;margin:0 0 4px}
+#verdict.ok{color:var(--ok)}#verdict.bad{color:var(--red)}#verdict.mid{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:13.8px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:#f0e9db}
+td.n{text-align:center;font-variant-numeric:tabular-nums}
+.fail{color:var(--red);font-weight:600}.pass{color:var(--ok);font-weight:600}.miss{color:var(--warn)}
+ul.reason{padding-left:20px;margin:6px 0;font-size:13.8px}
+.src{font-size:12.2px;color:var(--grey);line-height:1.65;margin-top:12px}
+.foot{margin-top:22px;font-size:11.5px;color:#9a9184;text-align:center}
+a{color:var(--blue)}
+@media(max-width:380px){.row{grid-template-columns:1fr 92px 38px}}
+</style>
+</head>
+<body>
+
+<h1>撞色自测：下单前 60 秒</h1>
+<div class="sub">把检测报告上的级数填进来，立刻判「能不能下单」 · 依据 GB 18401-2010、GB/T 31127-2014、GB/T 3921-2008、GB/T 250/251-2008</div>
+
+<h2>一、强制三项（GB 18401-2010 B 类，≥3 级）</h2>
+<div class="card">
+  <div class="row"><label>耐水色牢度（洗前）</label>
+    <select id="w_color"><option value="">未测</option><option>1</option><option>2</option><option>2-3</option><option>3</option><option selected>3</option><option>3-4</option><option>4</option><option>4-5</option><option>5</option></select><span class="u">变色</span></div>
+  <div class="row"><label>耐水色牢度（洗前）</label>
+    <select id="w_stain"><option value="">未测</option><option>1</option><option>2</option><option>2-3</option><option>3</option><option selected>3</option><option>3-4</option><option>4</option><option>4-5</option><option>5</option></select><span class="u">沾色</span></div>
+  <div class="row"><label>耐汗渍色牢度</label>
+    <select id="s_color"><option value="">未测</option><option>1</option><option>2</option><option>2-3</option><option>3</option><option selected>3</option><option>3-4</option><option>4</option><option>4-5</option><option>5</option></select><span class="u">变色</span></div>
+  <div class="row"><label>耐汗渍色牢度</label>
+    <select id="s_stain"><option value="">未测</option><option>1</option><option>2</option><option>2-3</option><option>3</option><option selected>3</option><option>3-4</option><option>4</option><option>4-5</option><option>5</option></select><span class="u">沾色</span></div>
+  <div class="row"><label>耐干摩擦色牢度</label>
+    <select id="f_color"><option value="">未测</option><option>1</option><option>2</option><option>2-3</option><option>3</option><option selected>3</option><option>3-4</option><option>4</option><option>4-5</option><option>5</option></select><span class="u">变色</span></div>
+  <div class="row"><label>耐干摩擦色牢度</label>
+    <select id="f_stain"><option value="">未测</option><option>1</option><option>2</option><option>2-3</option><option>3</option><option selected>3</option><option>3-4</option><option>4</option><option>4-5</option><option>5</option></select><span class="u">沾色</span></div>
+</div>
+
+<h2>二、撞色专项（客户要求，默认 ≥4 级）</h2>
+<div class="card">
+  <div class="row"><label>拼接互染 · 洗涤法（GB/T 31127）</label>
+    <select id="j_wash"><option value="">未测</option><option>1</option><option>2</option><option>2-3</option><option>3</option><option>3-4</option><option selected>4</option><option>4-5</option><option>5</option></select><span class="u">沾色</span></div>
+  <div class="row"><label>拼接互染 · 浸泡法（GB/T 31127）</label>
+    <select id="j_soak"><option value="">未测</option><option>1</option><option>2</option><option>2-3</option><option>3</option><option>3-4</option><option>4</option><option>4-5</option><option>5</option></select><span class="u">沾色</span></div>
+  <div class="row"><label>耐皂洗（GB/T 3921）</label>
+    <select id="soap"><option value="">未测</option><option>1</option><option>2</option><option>2-3</option><option>3</option><option>3-4</option><option selected>4</option><option>4-5</option><option>5</option></select><span class="u">沾色</span></div>
+  <div class="row"><label>缸差（同色号不同缸，目测）</label>
+    <select id="lot"><option value="">未测</option><option>1</option><option>2</option><option>2-3</option><option>3</option><option selected>3-4</option><option>4</option><option>4-5</option><option>5</option></select><span class="u">级</span></div>
+  <div class="hint">国标强制只有前三项；拼接互染、耐皂洗、缸差 ≥4 级是<b>客户/行业要求</b>，不是国标条文。</div>
+</div>
+
+<h2>三、口径与工艺确认</h2>
+<div class="card">
+  <div class="row"><label>客户要求（沾色类）</label>
+    <select id="req"><option value="3">3 级</option><option value="3.5">3-4 级</option><option value="4" selected>4 级</option><option value="4.5">4-5 级</option><option value="5">5 级</option></select><span class="u">级</span></div>
+  <div class="row"><label>合同/工艺单写了「用哪个方法」</label>
+    <select id="method"><option value="1" selected>写了</option><option value="0">没写</option></select><span class="u">是/否</span></div>
+</div>
+<div class="checks">
+  <label><input type="checkbox" id="p1">两色同缸，或不同缸已比缸差 ≥4 级</label>
+  <label><input type="checkbox" id="p2">深浅两色都留了封样，标签写色号/缸号/日期/编号</label>
+  <label><input type="checkbox" id="p3">拼样已按洗涤法洗过，浅色没被染</label>
+  <label><input type="checkbox" id="p4">对色光源约定 D65（或 D65＋A）</label>
+  <label><input type="checkbox" id="p5">报告洗前、洗后两行都在</label>
+</div>
+
+<button class="primary" id="run">开始判定</button>
+<button class="ghost" id="reset">清空重填</button>
+
+<div id="out">
+  <p id="verdict"></p>
+  <div id="summary" class="hint" style="margin:0 0 8px"></div>
+  <table id="tbl"><thead><tr><th>项目</th><th>实测</th><th>要求</th><th class="n">判定</th></tr></thead><tbody></tbody></table>
+  <div id="reasons"></div>
+  <div id="steps"></div>
+  <button class="ghost" id="copy">复制结论（发客户）</button>
+  <button class="ghost" id="again">改一改再测</button>
+</div>
+
+<p class="src"><b>判定口径</b>：① 强制项（GB 18401-2010 B 类）耐水、耐汗渍、耐干摩擦的变色与沾色均须 ≥3 级；② 撞色专项按「客户要求」判定：拼接互染取洗涤法、浸泡法<b>更严</b>的那一个（GB/T 31127-2014 未规定用哪个方法，两个都做取最差），耐皂洗沾色、缸差不得低于客户要求；③ 关键项没测＝资料不全，不给「合格」结论。<br>
+<b>依据</b>：GB 18401-2010、GB/T 31127-2014（2015-03-01 实施）、GB/T 3921-2008、GB/T 250-2008、GB/T 251-2008；详见 <a href="../p/zhuangse.html">撞色专章</a>。<br>
+<b>说明</b>：本工具按你填入的级数做逻辑判定，不替代检测报告；级数须来自有资质的检测机构报告。</p>
+
+<div class="foot">dv面料手记 · TT纺织 窦金龙 · 微信 dv13588355444</div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var sels=['w_color','w_stain','s_color','s_stain','f_color','f_stain','j_wash','j_soak','soap','lot'];
+  function num(id){var v=$(id).value; if(!v) return null; return v.indexOf('-')>0 ? parseFloat(v.split('-')[0])+0.5 : parseFloat(v);}
+  function lvl(n){ if(n===null) return '未测'; return (n%1===0? String(n): (Math.floor(n)+'-'+(Math.floor(n)+1))); }
+  function run(){
+    var req=parseFloat($('req').value), rows=[], miss=[], fails=[], warns=[];
+    function add(name,id,need,kind){
+      var v=num(id);
+      if(v===null){ rows.push([name,'未测',lvl(need),'<span class="miss">缺</span>']); miss.push(name); return null; }
+      var ok=v>=need;
+      rows.push([name, lvl(v), lvl(need), ok?'<span class="pass">过</span>':'<span class="fail">不过</span>']);
+      if(!ok) fails.push(name+'（实测 '+lvl(v)+'，要求 ≥'+lvl(need)+'）');
+      return v;
+    }
+    // 强制三项：变色、沾色各 ≥3
+    [['耐水·变色','w_color'],['耐水·沾色','w_stain'],['耐汗渍·变色','s_color'],['耐汗渍·沾色','s_stain'],['耐干摩擦·变色','f_color'],['耐干摩擦·沾色','f_stain']]
+      .forEach(function(p){ add(p[0], p[1], 3, 'mand'); });
+    // 撞色专项：客户要求
+    var w1=num('j_wash'), w2=num('j_soak');
+    if(w1===null && w2===null){ rows.push(['拼接互染（洗涤法/浸泡法）','未测',lvl(req),'<span class="miss">缺</span>']); miss.push('拼接互染'); }
+    else {
+      var worst=null; if(w1!==null) worst=w1; if(w2!==null) worst=(worst===null? w2 : Math.min(worst,w2));
+      var ok=worst>=req;
+      rows.push(['拼接互染（取最严：'+ (w1!==null&&w2!==null? '两法取低':'仅一法') +'）', lvl(worst), lvl(req), ok?'<span class="pass">过</span>':'<span class="fail">不过</span>']);
+      if(!ok) fails.push('拼接互染（实测 '+lvl(worst)+'，要求 ≥'+lvl(req)+'）');
+      if(w1===null||w2===null) warns.push('拼接互染只做了一个方法；GB/T 31127 未规定用哪个，建议两法都做取最差');
+    }
+    add('耐皂洗·沾色（GB/T 3921）','soap',req,'cust');
+    add('缸差（目测）','lot',req,'cust');
+
+    // 工艺确认
+    var done=['p1','p2','p3','p4','p5'].filter(function(i){return $(i).checked;}).length;
+    if(done<5) warns.push('工艺确认只勾了 '+done+'/5 项，剩下的下单前补上');
+    if($('method').value==='0') warns.push('合同/工艺单没写用哪个方法（洗涤法还是浸泡法），日后扯皮');
+
+    // 结论
+    var v=$('verdict'), out=$('out');
+    out.style.display='block';
+    if(fails.length){ v.textContent='不合格，不要下单'; v.className='bad'; }
+    else if(miss.length){ v.textContent='资料不全，不能判合格'; v.className='mid'; }
+    else { v.textContent='合格，可以下单'; v.className='ok'; }
+
+    $('summary').textContent='强制项 3 级（GB 18401 B 类）／客户要求 '+lvl(req)+' 级；工艺确认 '+done+'/5；缺测 '+miss.length+' 项，不合格 '+fails.length+' 项。';
+    var tb=$('tbl').querySelector('tbody'); tb.innerHTML='';
+    rows.forEach(function(r){ var tr=document.createElement('tr'); r.forEach(function(c,i){ var td=document.createElement('td'); if(i===3) td.className='n'; td.innerHTML=c; tr.appendChild(td); }); tb.appendChild(tr); });
+
+    var html='';
+    if(fails.length) html+='<b>不过的项：</b><ul class="reason"><li>'+fails.join('</li><li>')+'</li></ul>';
+    if(miss.length) html+='<b>缺测的项：</b><ul class="reason"><li>'+miss.join('</li><li>')+'</li></ul>';
+    if(warns.length) html+='<b>要补的手续：</b><ul class="reason"><li>'+warns.join('</li><li>')+'</li></ul>';
+    $('reasons').innerHTML=html;
+
+    var steps='<b>下一步：</b><ul class="reason">';
+    if(fails.length) steps+='<li>先别裁：不合格项要么换布，要么重新固色/复测；拼色按 ≥'+lvl(req)+' 级重做。</li>';
+    if(miss.length) steps+='<li>把缺测项送检：拼接互染做 GB/T 31127（洗涤法＋浸泡法）、耐皂洗做 GB/T 3921。</li>';
+    if(done<5) steps+='<li>补工艺确认：同缸/缸差、留样标签、拼样洗过、D65 光源、报告洗前洗后两行。</li>';
+    if(!fails.length && !miss.length) steps+='<li>可下单；把封样编号、缸号、判定依据写进合同。</li>';
+    steps+='</ul>';
+    $('steps').innerHTML=steps;
+
+    window.__text = v.textContent+'。强制项按 GB 18401-2010 B 类 ≥3 级判定；客户要求 '+lvl(req)+' 级。'
+      + (fails.length? '不合格：'+fails.join('；')+'。' : '')
+      + (miss.length? '缺测：'+miss.join('、')+'。' : '')
+      + (warns.length? '待补：'+warns.join('；')+'。' : '')
+      + '依据 GB/T 31127-2014、GB/T 3921-2008、GB/T 250/251-2008。';
+  }
+  $('run').addEventListener('click', run);
+  $('again').addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  $('reset').addEventListener('click', function(){
+    sels.forEach(function(i){ $(i).value=''; }); $('req').value='4'; $('method').value='1';
+    ['p1','p2','p3','p4','p5'].forEach(function(i){$(i).checked=false;});
+    $('out').style.display='none'; window.scrollTo({top:0,behavior:'smooth'});
+  });
+  $('copy').addEventListener('click', function(){
+    var t=window.__text||''; if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ $('copy').textContent='已复制，去粘贴'; setTimeout(function(){$('copy').textContent='复制结论（发客户）';},1600); });
+    else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); $('copy').textContent='已复制'; }
+  });
+})();
+</script>
+</body>
+</html>
