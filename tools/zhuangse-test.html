@@ -7,24 +7,24 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#f4f8fb">
 <title>撞色自测：下单前 60 秒判合格｜dv面料手记</title>
 <style>
-:root{--ink:#1a1714;--paper:#f6f1e7;--red:#ce2e20;--blue:#144a6c;--grey:#6c655a;--line:#ded5c4;--ok:#1a6b3c;--warn:#a15c00}
+:root{--ink:#111d27;--paper:#f4f8fb;--red:#c62828;--blue:#2f8fb5;--grey:#7c8a97;--line:#e3ebf2;--ok:#1a6b3c;--warn:#a15c00}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0 auto;max-width:680px;padding:14px 14px 48px;background:var(--paper);color:var(--ink);
 font:15.5px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
 h1{font-size:21px;margin:8px 0 2px}
 .sub{color:var(--grey);font-size:13px;margin-bottom:14px}
 h2{font-size:15.5px;margin:18px 0 8px;padding-left:9px;border-left:4px solid var(--red)}
-.card{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin-bottom:12px}
-.row{display:grid;grid-template-columns:1fr 108px 44px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #eee3d2;font-size:14.5px}
+(.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:1fr 108px 44px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #eef3f8;font-size:14.5px}
 .row:last-child{border-bottom:0}
 .row label{color:#2b2620}
-.row select{width:100%;padding:8px 6px;border:1px solid #cfc3ad;border-radius:8px;background:#fff;font:inherit;font-size:14.5px}
+.row select{width:100%;padding:8px 6px;border:1px solid #cfdde9;border-radius:8px;background:#fff;font:inherit;font-size:14.5px}
 .row .u{color:var(--grey);font-size:12.5px}
 .hint{font-size:12.5px;color:var(--grey);margin:-4px 0 10px}
-.checks{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
+.checks{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
 .checks label{display:flex;gap:8px;align-items:flex-start;padding:6px 0}
 .checks input{width:18px;height:18px;margin-top:3px;accent-color:#144a6c}
 button.primary{display:block;width:100%;margin:14px 0 8px;padding:14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:600 16px/1.2 inherit}
@@ -34,12 +34,19 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
 #verdict.ok{color:var(--ok)}#verdict.bad{color:var(--red)}#verdict.mid{color:var(--warn)}
 table{width:100%;border-collapse:collapse;font-size:13.8px;margin:8px 0}
 th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
-th{background:#f0e9db}
+th{background:#eef4f9}
 td.n{text-align:center;font-variant-numeric:tabular-nums}
 .fail{color:var(--red);font-weight:600}.pass{color:var(--ok);font-weight:600}.miss{color:var(--warn)}
 ul.reason{padding-left:20px;margin:6px 0;font-size:13.8px}
 .src{font-size:12.2px;color:var(--grey);line-height:1.65;margin-top:12px}
-.foot{margin-top:22px;font-size:11.5px;color:#9a9184;text-align:center}
+.foot{margin-top:22px;font-size:11.5px;color:#93a1ad;text-align:center}
+.qrrow{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:18px 0 8px}
+.qrcell{margin:0;text-align:center}
+.qrcell img{width:86px;height:86px;border-radius:10px;border:1px solid #e6eef4;object-fit:cover;display:block}
+.qrcell figcaption{font-size:12px;color:#7a8794;margin-top:6px;white-space:nowrap}
+@media print{.qrrow{gap:3mm;justify-content:flex-start;margin:1.4mm 0 0}
+  .qrcell img{width:10mm;height:10mm;border-radius:0;border:.4pt solid #999}
+  .qrcell figcaption{font-size:6.5px;margin-top:1mm}}
 a{color:var(--blue)}
 @media(max-width:380px){.row{grid-template-columns:1fr 92px 38px}}
 </style>
@@ -109,6 +116,12 @@ a{color:var(--blue)}
 <p class="src"><b>判定口径</b>：① 强制项（GB 18401-2010 B 类）耐水、耐汗渍、耐干摩擦的变色与沾色均须 ≥3 级；② 撞色专项按「客户要求」判定：拼接互染取洗涤法、浸泡法<b>更严</b>的那一个（GB/T 31127-2014 未规定用哪个方法，两个都做取最差），耐皂洗沾色、缸差不得低于客户要求；③ 关键项没测＝资料不全，不给「合格」结论。<br>
 <b>依据</b>：GB 18401-2010、GB/T 31127-2014（2015-03-01 实施）、GB/T 3921-2008、GB/T 250-2008、GB/T 251-2008；详见 <a href="../p/zhuangse.html">撞色专章</a>。<br>
 <b>说明</b>：本工具按你填入的级数做逻辑判定，不替代检测报告；级数须来自有资质的检测机构报告。</p>
+
+<div class="qrrow">
+  <figure class="qrcell"><img src="../assets/img/wechat-qr.jpg?v=3" alt="微信二维码：TT纺织 窦金龙"><figcaption>微信 · 窦金龙</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/douyin-qr.jpg?v=3" alt="抖音二维码：dv面料手记 抖音号 90405142813" style="border-radius:50%"><figcaption>抖音</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/xhs-qr.jpg?v=2" alt="小红书二维码：dv面料手记" style="border-radius:6px"><figcaption>小红书</figcaption></figure>
+</div>
 
 <div class="foot">dv面料手记 · TT纺织 窦金龙 · 微信 dv13588355444</div>
 
