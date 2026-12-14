@@ -41,6 +41,9 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
 .q .say{color:#111d27;font-weight:600}
 .q .why{color:var(--grey);font-size:12.8px;margin-top:3px}
 .q .no{color:#a0522d;font-size:12.8px;margin-top:2px}
+h3.st{font-size:14px;color:#12556f;margin:16px 0 6px;font-weight:700}
+ol.tk,ul.tk{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.7}
+ol.tk b,ul.tk b{color:#12556f}
 .recs{font-size:13.5px;color:#3f4b57}
 .recs .r{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed #e6eef4}
 .recs .r b{font-weight:600}
@@ -90,6 +93,11 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
   <div class="row"><label>门幅</label><input type="number" id="f_width" inputmode="numeric"><span class="u">cm</span></div>
   <div class="row"><label>现拿货价</label><input type="number" id="f_cost" inputmode="decimal"><span class="u">元/米</span></div>
   <div class="row"><label>现在几家供应商</label><select id="f_supp"><option value="">选</option><option>1 家（独家）</option><option>2–3 家</option><option>3 家以上</option><option>不知道</option></select></div>
+  <div class="row"><label>店内 SKU／款数</label><select id="s_sku"><option value="">选</option><option>10 款以内</option><option>10–30 款</option><option>30 款以上</option><option>看不到</option></select></div>
+  <div class="row"><label>主色系</label><input type="text" id="s_color" placeholder="黑/米白/雾蓝…"></div>
+  <div class="row"><label>做不做出口</label><select id="s_exp"><option value="">选</option><option>做出口</option><option>只做内销</option><option>不知道</option></select></div>
+  <div class="row"><label>账期／付款</label><select id="s_pay"><option value="">选</option><option>现款</option><option>月结 30 天</option><option>月结 60 天以上</option><option>不清楚</option></select></div>
+  <div class="row"><label>打样周期</label><input type="number" id="s_make" inputmode="numeric"><span class="u">天</span></div>
 </div>
 <p class="how"><b>怎么聊出来：</b>「你们这一季轻薄款卖得怎么样？大概什么价位带？」→ 价位一问，成分和克重基本能猜；不要直接问"你们用什么布"，改成「我手上有一块 15D 的，你看看跟你们现在用的像不像」——把布递过去，他自己会说。</p>
 
@@ -152,7 +160,105 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
   <button class="ghost" id="copy" style="margin-top:10px">复制简报</button>
 </div>
 
-<h2>七、怎么问出「最该关注的项目」（陌拜话术卡）</h2>
+<h2>七、聊天怎么展开：八步打法（照着走，不冷场）</h2>
+
+<h3 class="st">0｜进店前 30 秒（准备）</h3>
+<div class="card">
+  <div class="q"><div class="say">手上只拿两样：两块有差异的布（例如 15D 30 g 与 20D 40 g）＋一张名片。</div><div class="why">拿布进店＝给东西，不是要东西；不用先介绍自己。</div></div>
+  <div class="q"><div class="say">先看门口三样：模特／挂样是什么款、价签价位、主打色。看完再开口。</div><div class="why">一开口就说到她店里的款，比任何开场白都有效。</div></div>
+  <div class="q"><div class="say">目标只定一个：拿到对方微信，或约到下一次。</div><div class="why">第一次陌拜不求解单。想卖货，十分钟就出局。</div></div>
+</div>
+
+<h3 class="st">1｜开场 15 秒（按身份选一句）</h3>
+<div class="card">
+  <div class="q"><div class="say">对设计师：「我看你们橱窗那件是 15D 的轻薄款吧？我带了块同规格的，你摸一下手感。」</div><div class="why">先证明你懂行（说出规格），再给样。</div><div class="no">别说：「你好，我是做面料的，要不要看看？」（等于推销，直接被拒）</div></div>
+  <div class="q"><div class="say">对老板／老板娘：「你们这一季轻薄款走得怎么样？我这边做羽绒服面料的，晋江自己染整。」</div><div class="why">先问他的生意，再报自己；「自己染整」是记忆点。</div></div>
+  <div class="q"><div class="say">对店员：「你帮我看看，你们店哪个款卖得最好？我不找老板，就想问问顾客都在意什么。」</div><div class="why">店员最知道顾客抱怨什么；低打扰，也最容易拿到一手信息。</div></div>
+</div>
+
+<h3 class="st">2｜破冰：三个安全话题（从她店里的东西说起）</h3>
+<div class="card">
+  <div class="q"><div class="say">① 陈列：「这排是今年新款吧？这个浅灰蓝卖得好吗？」</div><div class="why">聊她花心思的东西，人愿意讲。</div></div>
+  <div class="q"><div class="say">② 天气：「今年冷得晚，轻薄款是不是压到十一月才动？」</div><div class="why">天气是天然话题，也自然带出售卖节奏与补货时间。</div></div>
+  <div class="q"><div class="say">③ 上新：「你们多久上一次新？上新的样是谁定？」</div><div class="why">自然过渡到决策链。</div></div>
+</div>
+
+<h3 class="st">3｜给样：把布递出去的四个动作</h3>
+<div class="card">
+  <div class="q"><div class="say">动作一：摊在手上，不递名片先递布——「你先摸一下这块。」</div><div class="why">手感自己会说话；她摸了就会比较。</div></div>
+  <div class="q"><div class="say">动作二：主动说缺点——「这块偏薄，如果做无胆的，得看你的充绒量。」</div><div class="why">敢说缺点的人才可信；也逼出她的真实标准。</div></div>
+  <div class="q"><div class="say">动作三：要她的标准——「你们现在用的那款，克重多少、门幅多少？」</div><div class="why">她回答的同时，你的记录表就填掉了三格。</div></div>
+  <div class="q"><div class="say">动作四：留钩——「这块你要不要留一块？回去跟你们现在用的比一比。」</div><div class="why">留样是她欠你的一次回话；下次跟进有理由。</div></div>
+</div>
+
+<h3 class="st">4｜探需 5 问：从生意问到规格</h3>
+<div class="card">
+  <div class="q"><div class="say">问 1（价位）：「你们轻薄款主要卖给哪一档？三百多，还是六百以上？」</div><div class="why">价位 → 面料档次，一问就框定。</div></div>
+  <div class="q"><div class="say">问 2（用量）：「一款大概做多少件？一个月大概用多少米？」</div><div class="why">用量＝你在她心里的分量；也判断是否值得跟进。</div></div>
+  <div class="q"><div class="say">问 3（频率）：「是每月翻，还是一季一次？」</div><div class="why">翻单频率高＝现金流快、交付要求高。</div></div>
+  <div class="q"><div class="say">问 4（来源）：「你们现在在哪拿？平湖还是盛泽？」</div><div class="why">产地决定竞争方式：平湖近、盛泽便宜。</div></div>
+  <div class="q"><div class="say">问 5（标准）：「你们验货看哪几项？防绒几根、色牢度几级？」</div><div class="why">把她的技术门槛问到数字，后面才好对报告。</div></div>
+</div>
+
+<h3 class="st">5｜追问痛点：四把钩子（只能从具体事件问出来）</h3>
+<div class="card">
+  <div class="q"><div class="say">钩子一（最近一次）：「上一次退货或返工，是因为什么？」</div><div class="why">人只会讲具体的事，不会主动说缺点。</div></div>
+  <div class="q"><div class="say">钩子二（谁反馈）：「是你们的客户回来找，还是下面门店反映？」</div><div class="why">分清是品质问题还是销售问题。</div></div>
+  <div class="q"><div class="say">钩子三（损失）：「那一批后来怎么处理的？补货还是折价？」</div><div class="why">量出痛点值多少钱，就是你方案的价格锚。</div></div>
+  <div class="q"><div class="say">钩子四（洗后）：「洗完之后有没有来找过？掉色、跑绒、不防水？」</div><div class="why">把三防、色牢度、防绒三项全勾出来。</div></div>
+</div>
+
+<h3 class="st">6｜决策链与竞争（别问"为什么不用我"）</h3>
+<div class="card">
+  <div class="q"><div class="say">「样是谁定？色卡谁签字？价格最后谁拍板？」</div><div class="why">设计师定样、老板定色定价——下次知道找谁。</div></div>
+  <div class="q"><div class="say">「你们现在这块布是谁家在供？合作多久了？」</div><div class="why">拿到竞争信息，不评论。</div></div>
+  <div class="q"><div class="say">「换供应商，你最担心什么？」</div><div class="why">比「为什么不用我」好答十倍；答案就是你的切入话术。</div></div>
+</div>
+
+<h3 class="st">7｜收尾：离店前必做三件事</h3>
+<div class="card">
+  <div class="q"><div class="say">① 加微信（先扫她，别只给名片）：「我回去把那两个色的色卡发你。」</div><div class="why">给一个"为什么加"的理由。</div></div>
+  <div class="q"><div class="say">② 定下一次：「我周三把样寄到，你看完我们再聊。」</div><div class="why">把模糊的"以后联系"变成一个具体日期。</div></div>
+  <div class="q"><div class="say">③ 门口回看：把店名、位置、她说的三个数字记进本页。</div><div class="why">走出十步就忘；当场记 60 秒，胜过回公司回忆。</div></div>
+</div>
+
+<h3 class="st">8｜说话技巧 8 条（决定她愿不愿意说）</h3>
+<div class="card">
+  <ol class="tk">
+    <li><b>留白 3 秒</b>：问完别抢话。沉默三秒，对方会自己补细节。</li>
+    <li><b>复述确认</b>：「你是说现在用的是 20D、36 克的？」——她纠正你，你就得到准数。</li>
+    <li><b>二选一</b>：「你们是做轻薄，还是也做马甲？」比"你们做什么"好答。</li>
+    <li><b>先给样，后问价</b>：空手问价＝被防；手里有布＝同行聊天。</li>
+    <li><b>不当场报价</b>：「价格我回去按你的用量算，今天先对规格。」</li>
+    <li><b>叫姓氏 + 称呼</b>： designers 叫「X 老师」，老板叫「X 总」。</li>
+    <li><b>控制时长</b>：首次 10–15 分钟，她忙就走；留样比说服有用。</li>
+    <li><b>说一个具体数</b>：「15D34F，36 克，143 门幅」——报得出数字的才像行家。</li>
+  </ol>
+</div>
+
+<h3 class="st">9｜冷场与被拒，六种接法</h3>
+<div class="card">
+  <div class="q"><div class="say">「我现在很忙」→「不耽误，就一块布，你摸一下，我留个样就走。」</div></div>
+  <div class="q"><div class="say">「我们有固定供应商」→「理解，大部分都固定。我就留一块样，哪天要对比一下手感，你能想到我。」</div></div>
+  <div class="q"><div class="say">「你留个资料就行」→「好，我放一张名片和一块样，上面写了色号；加个微信，我回去发色卡。」</div></div>
+  <div class="q"><div class="say">「你们价格高」→「看跟谁比。同样 15D，有的按 10 块卖，有的按 14 块；你现用的是哪一档？」</div></div>
+  <div class="q"><div class="say">对方沉默／只点头 → 停下推销，改问：「你们今年遇到最头疼的是哪一批货？」</div></div>
+  <div class="q"><div class="say">被赶走 → 「不好意思打扰，这块样留给你；我下周再来。」留下样，下次不陌生。</div></div>
+</div>
+
+<h3 class="st">10｜六个禁忌</h3>
+<div class="card">
+  <ul class="tk">
+    <li>不贬低同行（说别家不好＝她自己选错了）。</li>
+    <li>不追问她供应商名字之外的事（客户名、价格、订单）。</li>
+    <li>不在门口大声报价格（有同行和顾客）。</li>
+    <li>不空手进店、不塞传单、不留一堆资料。</li>
+    <li>不承诺做不到的交期与价格。</li>
+    <li>不加微信后当天群发广告（先发她留的样、再发色卡）。</li>
+  </ul>
+</div>
+
+<h2>八、本机记录（最近 10 条）</h2>
 <div class="q"><div class="say">「我手上有一块 15D 的布，你摸摸看，跟你们现在用的像不像？」</div><div class="why">先给样、不推销；对方一摸就会说出他现用的是什么。</div><div class="no">别说：你们现在用什么布？多少钱一米？</div></div>
 <div class="q"><div class="say">「你们这一季轻薄款卖得怎么样？大概在什么价位带？」</div><div class="why">价位带 → 推成分、克重、门幅；比直接问规格好答。</div></div>
 <div class="q"><div class="say">「上一次退货／返工，是因为什么？」</div><div class="why">痛点只能从具体事件里问出来，不能从"有什么问题"问出来。</div></div>
@@ -183,7 +289,7 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
 <script>
 (function(){
   var $=function(i){return document.getElementById(i);};
-  var ids=['d_date','d_shop','d_loc','d_name','d_role','d_wx','p_type','p_who','p_price','p_season','f_comp','f_spec','f_gsm','f_width','f_cost','f_supp','b_qty','b_rep','b_sample','b_lead','b_moq','k_sample','k_color','k_price','k_who','k_why','n_note'];
+  var ids=['d_date','d_shop','d_loc','d_name','d_role','d_wx','p_type','p_who','p_price','p_season','f_comp','f_spec','f_gsm','f_width','f_cost','f_supp','b_qty','b_rep','b_sample','b_lead','b_moq','k_sample','k_color','k_price','k_who','k_why','n_note','s_sku','s_color','s_exp','s_pay','s_make'];
   function today(){var d=new Date();var m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);return d.getFullYear()+'-'+m+'-'+dd;}
   $('d_date').value=today();
   function v(id){return ($(id).value||'').trim();}
@@ -196,7 +302,8 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
     L.push('');
     L.push('做什么款：'+(v('p_type')||'—')+'／'+(v('p_who')||'—')+'／价位 '+(v('p_price')||'—')+'／上市 '+(v('p_season')||'—'));
     L.push('现用布：'+(v('f_comp')||'—')+' '+(v('f_spec')||'—')+(v('f_gsm')?(' · '+v('f_gsm')+' g/㎡'):'')+(v('f_width')?(' · '+v('f_width')+' cm'):'')+(v('f_cost')?(' · '+v('f_cost')+' 元/米'):''));
-    L.push('供应商：'+(v('f_supp')||'—'));
+    L.push('供应商：'+(v('f_supp')||'—')+'｜SKU '+(v('s_sku')||'—')+'｜主色 '+(v('s_color')||'—'));
+    L.push('出口：'+(v('s_exp')||'—')+'｜账期 '+(v('s_pay')||'—')+'｜打样周期 '+(v('s_make')?('约 '+v('s_make')+' 天'):'—'));
     L.push('');
     L.push('采购：月用量 '+(v('b_qty')?('约 '+v('b_qty')+' 米'):'—')+'／翻单 '+(v('b_rep')||'—')+'／'+(v('b_sample')||'—')+'／交期 '+(v('b_lead')?('约 '+v('b_lead')+' 天'):'—')+'／起订 '+(v('b_moq')||'—'));
     L.push('痛点：'+(checked('pain').join('、')||'—'));
