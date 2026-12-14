@@ -1,0 +1,22 @@
+{
+ "name": "dv面料手记 · 羽绒服面料销售知识",
+ "short_name": "dv面料手记",
+ "start_url": "/fabric-book/",
+ "scope": "/fabric-book/",
+ "display": "standalone",
+ "background_color": "#f4f8fb",
+ "theme_color": "#12202c",
+ "icons": [
+  {
+   "src": "assets/img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
