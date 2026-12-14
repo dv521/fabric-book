@@ -115,6 +115,7 @@ b.addEventListener('click',copyLink);
   <div class="preset">
     <button type="button" id="btn-case">载入：工厂实拍案例（296.1 元）</button>
     <button type="button" id="btn-reset">回到默认（15D34F 常规定价）</button>
+    <button type="button" id="btn-dao">用今日绒价（90% 白鸭绒）</button>
   </div>
   <h2>一、面料与里料</h2>
   <p class="note" style="margin:0 0 6px">默认按我们 <b>15D34F 尼龙 11 元/米</b> 填；换别的布改米价即可（涤塔夫常见 6–9 元，20D 尼龙 9–12 元）。</p>
@@ -130,7 +131,7 @@ b.addEventListener('click',copyLink);
   <h2>二、羽绒（最大变量）</h2>
   <div class="row"><label>充绒量</label><input id="dw" type="number" step="1" value="150"><span class="u">克</span></div>
   <div class="row"><label>绒价</label><input id="dp" type="number" step="1" value="528"><span class="u">元/kg</span></div>
-  <p class="note">参考：2026-11-15~21 羽绒金网周度行情，90% 白鸭绒 <strong>491.3 元/kg</strong>（同比 −12.89%，20 多天跌超 15%）；2026-10-30 中国羽绒信息网 528.3 元/kg 已是旧价。案例里的 500 元/kg 是 2026-12 工厂口播口径。下单前按当日报价改。</p>
+  <p class="note" id="dao-note">参考：正在读取羽绒金网今日行情…</p>
 </section>
 
 <section>
@@ -186,13 +187,30 @@ b.addEventListener('click',copyLink);
     document.getElementById('o-down').textContent = fmt(down);
   }
   ids.forEach(function(id){ document.getElementById(id).addEventListener('input', calc); });
-  var DEF={fl:2.0,fp:11,ll:1.2,lp:6,gl:0,gp:3,dw:120,dp:528.3,zx:10,fl2:5,lab:85,pk:5,loss:3,mg:8,gm:25,mr:3.5,tax:13};
+  var DEF={fl:2.0,fp:11,ll:1.2,lp:6,gl:0,gp:3,dw:120,dp:475.58,zx:10,fl2:5,lab:85,pk:5,loss:3,mg:8,gm:25,mr:3.5,tax:13};
   // 案例：2026-12 抖音工厂实拍拆解，合计 296.1 元（损耗与管理已含在她报的分项里，故填 0%）
   var CASE={fl:2.8,fp:14.5,ll:1.5,lp:5,gl:3,gp:3,dw:142,dp:500,zx:10,fl2:5,lab:130,pk:0,loss:0,mg:0,gm:25,mr:3.5,tax:13};
   function load(o){ ids.forEach(function(id){ if(o[id]!==undefined) document.getElementById(id).value=o[id]; }); calc(); }
   document.getElementById('btn-case').addEventListener('click', function(){ load(CASE); });
   document.getElementById('btn-reset').addEventListener('click', function(){ load(DEF); });
   calc();
+  // 绒价：动态读取 tools/dao-price.json（由 scripts/dao_price.py 每日抓羽绒金网写入）
+  var DAO=null;
+  fetch('dao-price.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+    DAO=d;
+    var m={}; (d.items||[]).forEach(function(x){ m[x.name+' '+x.spec+'%']=x.price; });
+    var key=['白鸭绒 90%','白鸭绒 95%','白鹅绒 90%','灰鸭绒 90%'].filter(function(k){return m[k];})
+      .map(function(k){ return k+' '+m[k]+' 元/kg'; }).join('；');
+    document.getElementById('dao-note').innerHTML='<strong>今日绒价（'+d.date+'）</strong>：'+key
+      +'。来源：'+d.source+'，每日自动更新；下单前仍以当日报价为准。';
+  }).catch(function(){
+    document.getElementById('dao-note').textContent='参考：2026-12-14 羽绒金网 90% 白鸭绒 475.58 元/kg、90% 白鹅绒 873.74 元/kg（动态读取失败，显示的是 12-14 快照）。';
+  });
+  document.getElementById('btn-dao').addEventListener('click', function(){
+    if(!DAO) return;
+    (DAO.items||[]).forEach(function(x){ if(x.name==='白鸭绒' && x.spec===90) document.getElementById('dp').value=x.price; });
+    calc();
+  });
 })();
 </script>
 
