@@ -12,7 +12,12 @@
 <style>
 :root{--ink:#111d27;--paper:#f4f8fb;--red:#c62828;--blue:#2f8fb5;--grey:#7c8a97;--line:#e3ebf2;--ok:#1a6b3c;--warn:#a15c00}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0 auto;max-width:680px;padding:14px 14px 48px;background:var(--paper);color:var(--ink);
+.wrap{max-width:680px;margin:0 auto;padding:0 14px 44px}
+header{background:#12202c;color:#fff;padding:18px 16px calc(14px + env(safe-area-inset-top));margin:0 -14px 14px}
+header h1{margin:0;font-size:19px}
+header p{margin:5px 0 0;font-size:12.5px;color:#a9bccb}
+.tool-share{position:fixed;right:14px;top:calc(10px + env(safe-area-inset-top));z-index:9999;padding:7px 14px;border-radius:999px;background:#2f8fb5;color:#fff;text-decoration:none;font:600 13.5px/1.2 inherit;box-shadow:0 2px 10px rgba(47,143,181,.28)}
+body{padding-top:0;margin:0;background:var(--paper);color:var(--ink);
 font:15.5px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
 h1{font-size:21px;margin:8px 0 2px}
 .sub{color:var(--grey);font-size:13px;margin-bottom:14px}
@@ -40,6 +45,10 @@ td.n{text-align:center;font-variant-numeric:tabular-nums}
 ul.reason{padding-left:20px;margin:6px 0;font-size:13.8px}
 .src{font-size:12.2px;color:var(--grey);line-height:1.65;margin-top:12px}
 .foot{margin-top:22px;font-size:11.5px;color:#93a1ad;text-align:center}
+.share-box{position:fixed;left:16px;right:16px;bottom:24px;z-index:10001;background:#fff;border:1px solid #cfdde9;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(18,32,44,.18);font:14px/1.6 inherit;display:none}
+.share-box.on{display:block}
+.share-box .u{word-break:break-all;color:#12556f;background:#f4f9fc;border-radius:8px;padding:8px 10px}
+.share-box .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:18px;color:#7c8a97}
 .qrrow{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:18px 0 8px}
 .qrcell{margin:0;text-align:center}
 .qrcell img{width:86px;height:86px;border-radius:10px;border:1px solid #e6eef4;object-fit:cover;display:block}
@@ -52,9 +61,12 @@ a{color:var(--blue)}
 </style>
 </head>
 <body>
-
-<h1>撞色自测：下单前 60 秒</h1>
-<div class="sub">把检测报告上的级数填进来，立刻判「能不能下单」 · 依据 GB 18401-2010、GB/T 31127-2014、GB/T 3921-2008、GB/T 250/251-2008</div>
+<a class="tool-share" href="javascript:void(0)" id="btnShare">分享</a>
+<div class="wrap">
+<header>
+  <h1>撞色自测 · 下单前 60 秒</h1>
+  <p>把检测报告上的级数填进来，立刻判「能不能下单」 · 依据 GB 18401-2010、GB/T 31127-2014、GB/T 3921-2008、GB/T 250/251-2008</p>
+</header>
 
 <h2>一、强制三项（GB 18401-2010 B 类，≥3 级）</h2>
 <div class="card">
@@ -124,6 +136,7 @@ a{color:var(--blue)}
 </div>
 
 <div class="foot">dv面料手记 · TT纺织 窦金龙 · 微信 dv13588355444</div>
+</div>
 
 <script>
 (function(){
@@ -203,6 +216,25 @@ a{color:var(--blue)}
   $('copy').addEventListener('click', function(){
     var t=window.__text||''; if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ $('copy').textContent='已复制，去粘贴'; setTimeout(function(){$('copy').textContent='复制结论（发客户）';},1600); });
     else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); $('copy').textContent='已复制'; }
+  });
+})();
+</script>
+<div class="share-box" id="sbox"><button class="x" id="sx">×</button>
+  <div style="font-weight:700;margin-bottom:6px">分享这个工具</div>
+  <div class="u" id="surl"></div>
+  <div style="color:#7c8a97;font-size:12.5px;margin-top:8px">长按上面的链接复制，或点下面按钮</div>
+  <button class="ghost" id="scopy" style="margin:8px 0 0">复制链接</button>
+</div>
+<script>
+(function(){
+  var url=location.href.split('#')[0];
+  document.getElementById('surl').textContent=url;
+  document.getElementById('btnShare').addEventListener('click',function(){document.getElementById('sbox').classList.add('on');});
+  document.getElementById('sx').addEventListener('click',function(){document.getElementById('sbox').classList.remove('on');});
+  document.getElementById('scopy').addEventListener('click',function(){
+    var t=document.getElementById('scopy');
+    if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){t.textContent='已复制';setTimeout(function(){t.textContent='复制链接';},1500);});}
+    else{var i=document.getElementById('surl');var r=document.createRange();r.selectNodeContents(i);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');t.textContent='已复制';setTimeout(function(){t.textContent='复制链接';},1500);}
   });
 })();
 </script>
