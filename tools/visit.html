@@ -87,10 +87,15 @@ textarea.io{min-height:120px;font-size:12.5px}
     <input type="text" id="q" placeholder="搜客户名 / 负责人 / 电话">
     <button id="btnNew">＋ 新增</button>
   </div>
-  <div style="display:flex;gap:8px;margin-bottom:12px">
+  <div style="display:flex;gap:8px;margin-bottom:8px">
     <button class="ghost" id="btnCSV" style="margin:0">导出 CSV</button>
     <button class="ghost" id="btnJSON" style="margin:0">备份 / 导入</button>
   </div>
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <button class="ghost" id="btnSync" style="margin:0">云同步</button>
+    <button class="ghost" id="btnPull" style="margin:0">从云端恢复</button>
+  </div>
+  <div id="cloudBar" style="font-size:12.5px;color:#7c8a97;margin:-4px 0 12px">云端：未检查</div>
   <div class="list" id="list"></div>
   <div id="importBox" style="display:none" class="card">
     <div class="qh">备份 / 导入（粘贴 JSON 后点导入）</div>
@@ -268,7 +273,7 @@ textarea.io{min-height:120px;font-size:12.5px}
     var b=e.target.closest('button'); if(!b) return;
     var i=parseInt(b.getAttribute('data-i'),10), a=load(), act=b.getAttribute('data-a');
     if(act==='del'){
-      if(confirm('删除「'+(a[i].cust||'')+'」的全部档案和拜访记录？不可恢复')){ a.splice(i,1); save(a); renderList(); }
+      if(confirm('删除「'+(a[i].cust||'')+'」的全部档案和拜访记录？不可恢复')){ var nm=a[i].cust; a.splice(i,1); save(a); renderList(); cloudDel(nm).catch(function(){}); }
       return;
     }
     openForm(a[i], act==='open');
@@ -334,8 +339,10 @@ textarea.io{min-height:120px;font-size:12.5px}
     r.visits = prev&&prev.visits ? prev.visits.slice() : [];
     if(r.vtext){ r.visits.push({date:r.vdate||today(), which:r.visit||'', text:r.vtext, next:r.next||''}); }
     r.lastNext = r.next||'';
+    r._at = new Date().toISOString();
     if(idx>=0) a[idx]=r; else a.unshift(r);
     save(a);
+    cloudUp(r).then(function(){ bar2('已上云 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}),'ok'); }).catch(function(e){ bar2('上云失败：'+e.message+'（已存本地）','bad'); });
     $('txt').textContent=brief(r); $('out').classList.add('on');
     window.scrollTo({top:$('out').offsetTop-60,behavior:'smooth'});
     $('btnSave').textContent='已保存'; setTimeout(function(){$('btnSave').textContent='保存到档案';},1500);
@@ -384,6 +391,58 @@ textarea.io{min-height:120px;font-size:12.5px}
     }catch(e){ alert('导入失败：'+e.message); }
   });
 
+
+  // ---------- 云同步（Supabase · archive 表） ----------
+  var CLOUD={url:'https://ekzfvxlqaoylkfpcungh.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVremZ2eGxxYW95bGtmcGN1bmdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxOTczNTEsImV4cCI6MjEwODc3MzM1MX0.I2KdsLNSNWloF-vOppMyRLaid6PMTO_cLtEuaWlQnq0',table:'archive'};
+  function hdr(extra){ var h={'Content-Type':'application/json','apikey':CLOUD.key,'Authorization':'Bearer '+CLOUD.key}; if(extra) for(var k in extra) h[k]=extra[k]; return h; }
+  function bar2(t,c){ var b=$('cloudBar'); if(!b) return; b.textContent=t; b.style.color=(c==='ok'?'#1a6b3c':(c==='bad'?'#a83232':'#7c8a97')); }
+  function rowOf(r){ return {client_id:r.cust, cust:r.cust, owner:r.owner||'', tel:r.tel||'', updated_at:(r._at||new Date().toISOString()), data:r}; }
+  function cloudUp(r){
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?on_conflict=client_id',{method:'POST',
+      headers:hdr({'Prefer':'resolution=merge-duplicates,return=minimal'}), body:JSON.stringify(rowOf(r))})
+      .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,80)); }); return true; });
+  }
+  function cloudDel(cust){
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?client_id=eq.'+encodeURIComponent(cust),{method:'DELETE',headers:hdr()})
+      .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,80)); }); return true; });
+  }
+  function cloudPing(){
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?select=client_id&limit=1',{headers:hdr()})
+      .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,60)); }); return res.json(); })
+      .then(function(j){ bar2('云端已连接（'+j.length+' 条可读）；保存后自动上云','ok'); return true; })
+      .catch(function(e){ bar2('云端未连上：'+e.message+'（先在 Supabase 建 archive 表）','bad'); return false; });
+  }
+  function syncAll(){
+    var a=load(); if(!a.length){ bar2('没有档案可同步','warn'); return Promise.resolve(0); }
+    bar2('正在上传 '+a.length+' 户…','warn');
+    var n=0, chain=Promise.resolve();
+    a.forEach(function(r){ chain=chain.then(function(){ return cloudUp(r).then(function(){ n++; }); }); });
+    return chain.then(function(){ bar2('已上云 '+n+' 户 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}),'ok'); return n; })
+      .catch(function(e){ bar2('上云失败：'+e.message+'；数据已存本地','bad'); return n; });
+  }
+  function cloudPull(){
+    bar2('正在读云端…','warn');
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?select=*',{headers:hdr()})
+      .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,60)); }); return res.json(); })
+      .then(function(rows){
+        var local=load(), map={};
+        local.forEach(function(r){ map[r.cust]=r; });
+        var add=0, upd=0;
+        rows.forEach(function(x){
+          var r=x.data||{}; if(!r.cust) return;
+          var cur=map[r.cust];
+          if(!cur){ map[r.cust]=r; add++; }
+          else if((r._at||'')>(cur._at||'')){ map[r.cust]=r; upd++; }
+        });
+        var merged=Object.keys(map).map(function(k){return map[k];});
+        save(merged); renderList();
+        bar2('云端 '+rows.length+' 户：新增 '+add+'、更新 '+upd+'、本地共 '+merged.length+' 户','ok');
+      })
+      .catch(function(e){ bar2('读取失败：'+e.message,'bad'); });
+  }
+  $('btnSync').addEventListener('click', function(){ syncAll(); });
+  $('btnPull').addEventListener('click', function(){ if(confirm('从云端读取并合并到本机档案？')) cloudPull(); });
+
   // ---------- 定位 ----------
   $('btnGeo').addEventListener('click', function(){
     if(!navigator.geolocation){ $('geo').value='此浏览器不支持定位'; return; }
@@ -415,6 +474,7 @@ textarea.io{min-height:120px;font-size:12.5px}
     else{var i=$('surl');var r=document.createRange();r.selectNodeContents(i);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');b.textContent='已复制';setTimeout(function(){b.textContent='复制链接';},1500);}
   });
   renderList();
+  cloudPing();
 })();
 </script>
 </body>
