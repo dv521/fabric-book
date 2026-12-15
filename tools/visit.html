@@ -101,7 +101,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216z</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1217a</span></p>
 </header>
 
 <div id="viewList">
@@ -408,14 +408,15 @@ grant select, insert, update, delete on public.archive to anon;
    +'.bar2{position:fixed;left:0;right:0;top:0;background:#2f8fb5;color:#fff;font:600 14px/1.4 inherit;padding:10px 14px;text-align:center}'
    +'@media print{.bar2{display:none}body{padding:0}}#pad{height:46px}@media print{#pad{display:none}}';
   function openPrint(html){
+    var fit='<script>(function(){function fit(){var p=document.getElementById("paper");if(!p)return;var w=document.documentElement.clientWidth-10;var z=Math.min(1,w/794);p.style.zoom=z;}fit();window.addEventListener("resize",fit);})();<\/script>';
     var doc='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
       +'<title>客户拜访记录表</title><style>'+PRINTCSS+'</style></head><body>'
-      +'<div class="bar2">预览　<button onclick="window.print()" style="border:0;border-radius:8px;padding:4px 10px;font:700 13px inherit;background:#fff;color:#12556f;margin:0 4px">打印 / 存为 PDF</button>　或右上角菜单→打印</div><div id="pad"></div>'
-      +html+'</body></html>';
+      +'<div class="bar2">A4 预览　<button onclick="window.print()" style="border:0;border-radius:8px;padding:4px 10px;font:700 13px inherit;background:#fff;color:#12556f;margin:0 4px">打印 / 存为 PDF</button>　或右上角菜单→打印</div><div id="pad"></div>'
+      +'<div class="paper" id="paper">'+html+'</div>'+fit+'</body></html>';
     var w=null;
     try{ w=window.open('','_blank'); }catch(e){}
     if(w){ try{ w.document.open(); w.document.write(doc); w.document.close(); return; }catch(e){} }
-    try{ $('printArea').innerHTML=html; window.print(); }catch(e){ alert('此浏览器不支持直接打印，请改用手机 Chrome/Safari 打开'); }
+    try{ $('printArea').innerHTML='<div class="paper">'+html+'</div>'; window.print(); }catch(e){ alert('此浏览器不支持直接打印，请改用手机 Chrome/Safari 打开'); }
   }
   function printCard(r){
     openPrint('<div class="pg">'+buildPrint(r)+'</div>');
