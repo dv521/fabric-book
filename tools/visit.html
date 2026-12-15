@@ -89,7 +89,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218j</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218k</span></p>
 </header>
 
 <div id="viewList">
@@ -434,6 +434,19 @@ grant select, insert, update, delete on public.archive to anon;
     $('btnSave').textContent='已保存'; setTimeout(function(){$('btnSave').textContent='保存到档案';},1500);
   }
   $('btnSave').addEventListener('click', doSave);
+  // 评级：点选即写库（该客户已存在时）
+  document.querySelectorAll('input[name="rate"]').forEach(function(el){
+    el.addEventListener('change', function(){
+      var nm=window.__editing; if(!nm) return;
+      var a=load(), hit=null;
+      a.forEach(function(r){ if(r.cust===nm) hit=r; });
+      if(!hit) return;
+      hit.rate=el.value; hit._at=new Date().toISOString(); save(a);
+      cloudUp(hit).then(function(){ bar2('评级「'+el.value+'」已写入数据库','ok'); })
+        .catch(function(e){ bar2('评级上云失败：'+e.message,'bad'); });
+      renderList();
+    });
+  });
   $('btnSave2').addEventListener('click', doSave);
   $('q').addEventListener('input', renderList);
 
