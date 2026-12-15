@@ -83,14 +83,14 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
   </div>
   <div class="row"><label>客户户籍</label><input type="text" id="hukou" placeholder="籍贯（拉近关系用）"></div>
   <div class="row"><label>出生年月</label><input type="text" id="birth" placeholder="如 1988.06（属龙）"></div>
-  <div class="qh">爱好（可多选）</div>
+  <div class="qh">爱好（选一个）</div>
   <div class="chips">
-    <label class="chip"><input type="checkbox" class="hob" value="喝茶"><span>喝茶</span></label>
-    <label class="chip"><input type="checkbox" class="hob" value="钓鱼"><span>钓鱼</span></label>
-    <label class="chip"><input type="checkbox" class="hob" value="健身"><span>健身</span></label>
-    <label class="chip"><input type="checkbox" class="hob" value="麻将"><span>麻将</span></label>
-    <label class="chip"><input type="checkbox" class="hob" value="咖啡"><span>咖啡</span></label>
-    <label class="chip"><input type="checkbox" class="hob" value="旅游"><span>旅游</span></label>
+    <label class="chip"><input type="radio" name="hobby" value="喝茶"><span>喝茶</span></label>
+    <label class="chip"><input type="radio" name="hobby" value="钓鱼"><span>钓鱼</span></label>
+    <label class="chip"><input type="radio" name="hobby" value="健身"><span>健身</span></label>
+    <label class="chip"><input type="radio" name="hobby" value="麻将"><span>麻将</span></label>
+    <label class="chip"><input type="radio" name="hobby" value="咖啡"><span>咖啡</span></label>
+    <label class="chip"><input type="radio" name="hobby" value="旅游"><span>旅游</span></label>
   </div>
   <div class="row"><label>客户车辆</label><input type="text" id="car" placeholder="车型（看实力）"></div>
   <div class="row"><label>业务员</label><input type="text" id="me" placeholder="填表人"></div>
@@ -196,7 +196,6 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
   function pick(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
   function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
   $('vdate').value=today();
-  function hobbies(){return [].map.call(document.querySelectorAll('.hob:checked'),function(x){return x.value;});}
   function vol(a,b){var x=v(a),y=v(b);return (x||'—')+' 万／'+(y||'—')+' 米';}
   function brief(){
     var L=[];
@@ -205,7 +204,7 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
     L.push('公司地址 '+(v('addr1')||'—'));
     L.push('档口地址 '+(v('addr2')||'—'));
     L.push('风格 '+(pick('style')||'—')+'｜户籍 '+(v('hukou')||'—')+'｜出生 '+(v('birth')||'—'));
-    L.push('爱好 '+(hobbies().join('、')||'—')+'｜车辆 '+(v('car')||'—'));
+    L.push('爱好 '+(pick('hobby')||'—')+'｜车辆 '+(v('car')||'—'));
     L.push('原供应商 '+(pick('old')||'—')+'｜异业 '+(v('other')||'—'));
     L.push('相似同行 '+(v('peer')||'—')+'｜同行朋友 '+(v('friend')||'—'));
     L.push('合作工作室 '+(v('studio')||'—')+'｜调样情况 '+(pick('sample')||'—'));
