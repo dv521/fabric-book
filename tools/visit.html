@@ -26,6 +26,7 @@ h2{font-size:13px;color:var(--grey);letter-spacing:.07em;margin:0 0 10px;font-we
 .row label{flex:0 0 92px;color:#2b2620}
 .row input{flex:1 1 auto;min-width:0;padding:8px 10px;border:1px solid #cfdde9;border-radius:8px;font:inherit;font-size:14.5px;background:#fff}
 .row.num span{flex:0 0 56px;color:var(--grey);font-size:12.5px;text-align:right}
+.row.num label{white-space:nowrap}
 .row.num input.small{flex:0 0 68px;width:68px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0}
 .chip{position:relative;display:inline-block}
@@ -75,7 +76,7 @@ body.editing .tool-share{display:none}
 .share-box .u{word-break:break-all;color:#12556f;background:#f4f9fc;border-radius:8px;padding:8px 10px}
 .share-box .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:18px;color:#7c8a97}
 textarea.io{min-height:120px;font-size:12.5px}
-@media(max-width:400px){.row label{flex:0 0 80px}.row.num input.small{flex:0 0 58px;width:58px}}
+@media(max-width:400px){.row label{flex:0 0 84px}.row.num input.small{flex:0 0 58px;width:58px}}
 @media print{.tool-share,.share-box,.bar,.search{display:none!important}body{background:#fff}}
 
 #printArea{display:none}
@@ -100,7 +101,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216x</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216y</span></p>
 </header>
 
 <div id="viewList">
@@ -227,7 +228,7 @@ grant select, insert, update, delete on public.archive to anon;
     <div class="qh">体量（万件／年）</div>
     <div class="row num"><label>24年</label><input type="number" id="v24" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
     <div class="row num"><label>25年</label><input type="number" id="v25" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
-    <div class="row num"><label>26年（预计）</label><input type="number" id="v26" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
+    <div class="row num"><label>26年预计</label><input type="number" id="v26" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
   </div>
 
   <h2>四、本次拜访</h2>
