@@ -100,7 +100,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216v</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216w</span></p>
 </header>
 
 <div id="viewList">
@@ -397,7 +397,13 @@ grant select, insert, update, delete on public.archive to anon;
    +'.vbox{height:120px;min-height:120px;vertical-align:top}.lbfull{text-align:left;height:36px;vertical-align:middle}'
    +'.hdrow{display:flex;align-items:flex-end;gap:10px;margin:0 0 3mm}.hdrow h1{flex:1;text-align:center;margin:0}.rt{flex:0 0 auto;font-size:12pt;font-weight:700;white-space:nowrap;padding-bottom:2mm}'
    +'@media screen{body{background:#fff;padding:14px}.pg{max-width:190mm;margin:0 auto 18px;overflow-x:auto}}'
-   +'@media screen and (max-width:720px){body{padding:6px}.pg{margin:0 auto 14px;padding:0;overflow-x:visible}colgroup{display:none}table{font-size:15px;width:100%;min-width:0;table-layout:auto}td{padding:5px 6px}.lb{white-space:normal;line-height:1.35}.vt{width:18px;font-size:14px;letter-spacing:1px;padding:4px 2px}.vbox{height:84px;min-height:84px}h1{font-size:18pt}.rt{font-size:11pt}.hdrow{gap:6px}.bar2{font-size:12.5px;padding:8px;line-height:1.6}#pad{height:58px}}'
+   +'@media screen and (max-width:720px){body{padding:6px}.pg{margin:0 auto 14px;padding:0;overflow:visible}'
+   +'colgroup{display:none}table,tbody,tr,td{display:block;width:auto !important;font-size:15px}'
+   +'tr{margin:0}td{border:1px solid #000;border-top:0;padding:5px 7px;line-height:1.5}'
+   +'td.lb{background:#f3f3f3;font-weight:700;border-bottom:0}'
+   +'td.vt{writing-mode:horizontal-tb;width:auto !important;background:#f3f3f3;font-weight:700;border-bottom:0;letter-spacing:0;padding:5px 7px}'
+   +'td.vbox{height:auto;min-height:56px}tbody tr:first-child td:first-child{border-top:1px solid #000}td.lbfull{border-top:1px solid #000}'
+   +'h1{font-size:18pt}.rt{font-size:11pt}.hdrow{gap:6px}.bar2{font-size:12.5px;padding:8px;line-height:1.6}#pad{height:58px}}'
    +'.bar2{position:fixed;left:0;right:0;top:0;background:#2f8fb5;color:#fff;font:600 14px/1.4 inherit;padding:10px 14px;text-align:center}'
    +'@media print{.bar2{display:none}body{padding:0}}#pad{height:46px}@media print{#pad{display:none}}';
   function openPrint(html){
