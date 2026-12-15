@@ -390,23 +390,17 @@ grant select, insert, update, delete on public.archive to anon;
     h+='</table>';
     return h;
   }
-  var PRINTCSS='@page{size:A4 portrait;margin:12mm 10mm}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
-   +'table{width:100%;border-collapse:collapse;font-size:11pt;color:#000}td{border:1px solid #000;padding:7px 9px;vertical-align:top;line-height:1.7}'
-   +'.lb{font-weight:700;text-align:center;background:#f3f3f3;white-space:nowrap}h1{text-align:center;font-size:21pt;letter-spacing:3px;margin:0 0 4mm;font-weight:700}'
-   +'.sub{text-align:center;font-size:10pt;margin-bottom:3mm}.pg{page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}'
-   +'.vt{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:3px;text-align:center;vertical-align:middle;width:26px;background:#f3f3f3;font-weight:700;padding:6px 3px}'
-   +'.vbox{height:120px;min-height:120px;vertical-align:top}.lbfull{text-align:left;height:36px;vertical-align:middle}'
-   +'.hdrow{display:flex;align-items:flex-end;gap:10px;margin:0 0 3mm}.hdrow h1{flex:1;text-align:center;margin:0}.rt{flex:0 0 auto;font-size:12pt;font-weight:700;white-space:nowrap;padding-bottom:2mm}'
-   +'@media screen{body{background:#fff;padding:14px}.pg{max-width:190mm;margin:0 auto 18px;overflow-x:auto}}'
-   +'@media screen and (max-width:720px){body{padding:6px}.pg{margin:0 auto 14px;padding:0;overflow:visible}'
-   +'colgroup{display:none}table,tbody,tr,td{display:block;width:auto !important;font-size:15px}'
-   +'tr{margin:0}td{border:1px solid #000;border-top:0;padding:5px 7px;line-height:1.5}'
-   +'td.lb{background:#f3f3f3;font-weight:700;border-bottom:0}'
-   +'td.vt{writing-mode:horizontal-tb;width:auto !important;background:#f3f3f3;font-weight:700;border-bottom:0;letter-spacing:0;padding:5px 7px}'
-   +'td.vbox{height:auto;min-height:56px}tbody tr:first-child td:first-child{border-top:1px solid #000}td.lbfull{border-top:1px solid #000}'
-   +'h1{font-size:18pt}.rt{font-size:11pt}.hdrow{gap:6px}.bar2{font-size:12.5px;padding:8px;line-height:1.6}#pad{height:58px}}'
-   +'.bar2{position:fixed;left:0;right:0;top:0;background:#2f8fb5;color:#fff;font:600 14px/1.4 inherit;padding:10px 14px;text-align:center}'
-   +'@media print{.bar2{display:none}body{padding:0}}#pad{height:46px}@media print{#pad{display:none}}';
+  var PRINTCSS='@page{size:A4 portrait;margin:10mm}'
+   +'*{box-sizing:border-box}body{margin:0;background:#e9eef2;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+   +'.paper{width:794px;min-height:1123px;margin:0 auto;background:#fff;padding:34px 30px;box-shadow:0 2px 12px rgba(0,0,0,.12)}'
+   +'table{width:100%;border-collapse:collapse;font-size:11pt;color:#000}td{border:1px solid #000;padding:6px 8px;vertical-align:top;line-height:1.6}'
+   +'.lb{font-weight:700;text-align:center;background:#f3f3f3}h1{text-align:center;font-size:22pt;letter-spacing:4px;margin:0 0 5mm;font-weight:700}'
+   +'.pg{page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}'
+   +'.vt{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:3px;text-align:center;vertical-align:middle;width:28px;background:#f3f3f3;font-weight:700;padding:6px 3px}'
+   +'.vbox{height:150px;min-height:150px;vertical-align:top}.lbfull{text-align:left;height:36px;vertical-align:middle}'
+   +'.bar2{position:fixed;left:0;right:0;top:0;background:#2f8fb5;color:#fff;font:600 14px/1.4 inherit;padding:10px 14px;text-align:center;z-index:9}'
+   +'#pad{height:48px}'
+   +'@media print{body{background:#fff}.bar2,#pad{display:none}.paper{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}}';
   function openPrint(html){
     var fit='<script>(function(){function fit(){var p=document.getElementById("paper");if(!p)return;var w=document.documentElement.clientWidth-10;var z=Math.min(1,w/794);p.style.zoom=z;}fit();window.addEventListener("resize",fit);})();<\/script>';
     var doc='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
