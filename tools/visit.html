@@ -89,7 +89,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218i</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218j</span></p>
 </header>
 
 <div id="viewList">
@@ -193,6 +193,17 @@ grant select, insert, update, delete on public.archive to anon;
     <textarea id="vtext3" placeholder="第三次……"></textarea>
   </div>
 
+  <h2>三、评级</h2>
+  <div class="card">
+    <div class="chips">
+      <label class="chip"><input type="radio" name="rate" value="待跟进"><span>待跟进</span></label>
+      <label class="chip"><input type="radio" name="rate" value="无戏"><span>无戏</span></label>
+      <label class="chip"><input type="radio" name="rate" value="有戏"><span>有戏</span></label>
+      <label class="chip"><input type="radio" name="rate" value="上升"><span>上升</span></label>
+      <label class="chip"><input type="radio" name="rate" value="优质"><span>优质</span></label>
+    </div>
+  </div>
+
   <button class="primary" id="btnSave2">保存到档案</button>
   <div class="out" id="out">
     <pre id="txt"></pre>
@@ -221,7 +232,7 @@ grant select, insert, update, delete on public.archive to anon;
   var $=function(i){return document.getElementById(i);};
   var KEY='visit_archive_v1';
   var TEXT=['cust','owner','tel','addr1','addr2','style','sample','has','stock','hukou','birth','hobby2','car','me','oldtxt','other','peer','friend','studio','v24','v25','v26','vtext1','vtext2','vtext3'];
-  var CHIP=[];
+  var CHIP=['rate'];
   function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
   function save(a){localStorage.setItem(KEY,JSON.stringify(a));}
