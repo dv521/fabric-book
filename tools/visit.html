@@ -86,6 +86,10 @@ textarea.io{min-height:120px;font-size:12.5px}
 #printArea{display:none}
 @media print{body>*{display:none!important}#printArea{display:block!important}body{background:#fff!important}}
 @page{size:A4 portrait;margin:12mm 10mm}
+.qrIds{font-size:12.5px;color:#7c8a97;text-align:center;margin:-2px 0 12px;line-height:1.9}.qrIds b{color:#12556f}.qrIds .copywx{border:1px solid #cfdde9;background:#fff;border-radius:8px;padding:3px 10px;font:inherit;font-size:12.5px;color:#12556f;margin-left:4px}
+.qrIds{font-size:12.5px;color:#7a8794;text-align:center;margin:-2px 0 12px;line-height:1.9}
+.qrIds b{color:#12556f}
+.qrIds button{border:1px solid #cfdde9;background:#fff;border-radius:8px;padding:3px 10px;font:inherit;font-size:12.5px;color:#12556f;margin-left:4px}
 </style>
 </head>
 <body>
@@ -93,7 +97,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1218s</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1218t</span></p>
 </header>
 
 <div id="viewList">
@@ -217,6 +221,7 @@ grant select, insert, update, delete on public.archive to anon;
   <figure class="qrcell"><img src="../assets/img/douyin-qr.jpg?v=3" alt="抖音二维码"><figcaption>抖音</figcaption></figure>
   <figure class="qrcell"><img src="../assets/img/xhs-qr.jpg?v=3" alt="小红书二维码"><figcaption>小红书</figcaption></figure>
 </div>
+<p class="qrIds">长按识别不了就直接搜：<b>微信 dv13588355444</b>　｜　抖音号 90405142813　｜　小红书号 dv13588355444 <button type="button" id="copyWx">复制微信号</button></p>
 <div class="foot">dv面料手记 · TT纺织 窦金龙 · 微信 dv13588355444</div>
 </div>
 
@@ -603,6 +608,11 @@ grant select, insert, update, delete on public.archive to anon;
     im.addEventListener('click', function(){ document.getElementById('qrZoomImg').src=im.src; document.getElementById('qrZoom').classList.add('on'); });
   });
   document.getElementById('qrZoom').addEventListener('click', function(e){ if(e.target.id!=='qrZoomImg') this.classList.remove('on'); });
+  document.getElementById('copyWx').addEventListener('click', function(){
+    var b=this;
+    if(navigator.clipboard){ navigator.clipboard.writeText('dv13588355444').then(function(){ b.textContent='已复制'; setTimeout(function(){b.textContent='复制微信号';},1500); }); }
+    else { b.textContent='dv13588355444'; }
+  });
   // 分享
   var url=location.href.split('#')[0];
   $('surl').textContent=url;

@@ -79,6 +79,7 @@ ul.plain b{color:var(--ink)}
 #qrZoom img{width:min(78vw,320px);height:min(78vw,320px);background:#fff;border-radius:8px;padding:10px;object-fit:contain}
 #qrZoom p{color:#fff;margin:14px 0 0;font-size:14px;font-family:inherit}
 @media print{#qrZoom{display:none!important}.qrcell{border:0!important;padding:0!important;background:none!important}}
+.qrIds{font-size:12.5px;color:#7c8a97;text-align:center;margin:-2px 0 12px;line-height:1.9}.qrIds b{color:#12556f}.qrIds .copywx{border:1px solid #cfdde9;background:#fff;border-radius:8px;padding:3px 10px;font:inherit;font-size:12.5px;color:#12556f;margin-left:4px}
 </style>
 </head>
 <body>
@@ -178,6 +179,7 @@ ul.plain b{color:var(--ink)}
 (function(){
   if(window.__qrZoomBound) return; window.__qrZoomBound=true;
   function bind(){
+    addQrIds();
     var z=document.getElementById('qrZoom'), zi=document.getElementById('qrZoomImg');
     if(!z) return;
     document.querySelectorAll('.qrcell img').forEach(function(im){
@@ -185,6 +187,18 @@ ul.plain b{color:var(--ink)}
       im.addEventListener('click', function(){ zi.src=im.src; z.classList.add('on'); });
     });
     z.addEventListener('click', function(e){ if(e.target.id!=='qrZoomImg') z.classList.remove('on'); });
+  }
+  function addQrIds(){
+    var row=document.querySelector('.qrrow'); if(!row) return;
+    if(row.nextElementSibling && row.nextElementSibling.className==='qrIds') return;
+    var d=document.createElement('div'); d.className='qrIds';
+    d.innerHTML='长按识别不了就直接搜：<b>微信 dv13588355444</b>　｜　抖音号 90405142813　｜　小红书号 dv13588355444 <button type="button" class="copywx">复制微信号</button>';
+    row.parentNode.insertBefore(d, row.nextSibling);
+    d.querySelector('.copywx').addEventListener('click', function(){
+      var b=this, id='dv13588355444';
+      if(navigator.clipboard){ navigator.clipboard.writeText(id).then(function(){ b.textContent='已复制'; setTimeout(function(){b.textContent='复制微信号';},1500); }); }
+      else { b.textContent=id; }
+    });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bind); else bind();
 })();
