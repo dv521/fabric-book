@@ -62,9 +62,9 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
 .out{display:none;background:#0f1c26;color:#e9f2f8;border-radius:14px;padding:14px;margin:12px 0}
 .out.on{display:block}
 .out pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.65 inherit;margin:0}
-.qrrow{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:18px 0 8px}
-.qrcell{margin:0;text-align:center}
-.qrcell img{width:92px;height:92px;border-radius:4px;border:1px solid #e6eef4;object-fit:contain;display:block;cursor:zoom-in}
+.qrrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px auto 8px;max-width:340px}
+.qrcell{margin:0;text-align:center;background:#fff;border:1px solid #e6eef4;border-radius:12px;padding:10px 4px 8px}
+.qrcell img{width:84px;height:84px;margin:0 auto;border-radius:6px;border:0;object-fit:contain;display:block;cursor:zoom-in}
 #qrZoom{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:10002;padding:20px}
 #qrZoom.on{display:flex}
 #qrZoom img{width:min(78vw,320px);height:min(78vw,320px);background:#fff;border-radius:8px;padding:10px;object-fit:contain}
@@ -93,7 +93,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218q</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218r</span></p>
 </header>
 
 <div id="viewList">
@@ -214,8 +214,8 @@ grant select, insert, update, delete on public.archive to anon;
 
 <div class="qrrow" id="qr">
   <figure class="qrcell"><img src="../assets/img/wechat-qr.jpg?v=3" alt="微信二维码：TT纺织 窦金龙"><figcaption>微信 · 窦金龙</figcaption></figure>
-  <figure class="qrcell"><img src="../assets/img/douyin-qr.jpg?v=3" alt="抖音二维码" style="border-radius:50%"><figcaption>抖音</figcaption></figure>
-  <figure class="qrcell"><img src="../assets/img/xhs-qr.jpg?v=3" alt="小红书二维码" style="border-radius:6px"><figcaption>小红书</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/douyin-qr.jpg?v=3" alt="抖音二维码"><figcaption>抖音</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/xhs-qr.jpg?v=3" alt="小红书二维码"><figcaption>小红书</figcaption></figure>
 </div>
 <div class="foot">dv面料手记 · TT纺织 窦金龙 · 微信 dv13588355444</div>
 </div>
