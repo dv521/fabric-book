@@ -228,7 +228,7 @@ grant select, insert, update, delete on public.archive to anon;
     <div class="qh">体量（万件／年）</div>
     <div class="row num"><label>前年</label><input type="number" id="v24" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
     <div class="row num"><label>去年</label><input type="number" id="v25" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
-    <div class="row num"><label>预计今年</label><input type="number" id="v26" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
+    <div class="row num"><label>今年预计</label><input type="number" id="v26" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
   </div>
 
   <h2>四、本次拜访</h2>
@@ -462,7 +462,7 @@ grant select, insert, update, delete on public.archive to anon;
     L.push('相似同行 '+v('peer')+'｜同行朋友 '+v('friend'));
     L.push('合作工作室 '+v('studio')+'｜调样 '+v('sample')+(r.sampleno?('（样布编号 '+r.sampleno+'）'):''));
     L.push('合作 '+v('has')+(r.bulkno?('（大货布编 '+r.bulkno+'）'):'')+'｜库存 '+v('stock'));
-    L.push('体量 前年 '+(r.v24||'—')+' 万件/年｜去年 '+(r.v25||'—')+' 万件/年｜预计今年 '+(r.v26||'—')+' 万件/年');
+    L.push('体量 前年 '+(r.v24||'—')+' 万件/年｜去年 '+(r.v25||'—')+' 万件/年｜今年预计 '+(r.v26||'—')+' 万件/年');
     if(r.visits&&r.visits.length){
       r.visits.forEach(function(x,i){
         L.push('拜访'+(i+1)+(x.which?('·'+x.which):'')+(x.date?(' '+x.date):'')+'：'+(x.text||'—')+(x.acts&&x.acts.length?('　动作 '+x.acts.join('/')):'')+(x.next?('　下一步 '+x.next):''));
@@ -496,7 +496,7 @@ grant select, insert, update, delete on public.archive to anon;
 
   // ---------- 导出 / 导入 ----------
   function csv(){
-    var a=load(), head=['客户','负责人','电话','公司地址','档口地址','风格','户籍','出生','爱好','（旧）爱好补充','车辆','原供应商','异业','相似同行','同行朋友','合作工作室','调样情况','样布编号','有无合作','大货布编','库存','前年(万件/年)','去年(万件/年)','预计今年(万件/年)','拜访次数','最后一次日期','最后一次内容','下一步','业务员','评级'];
+    var a=load(), head=['客户','负责人','电话','公司地址','档口地址','风格','户籍','出生','爱好','（旧）爱好补充','车辆','原供应商','异业','相似同行','同行朋友','合作工作室','调样情况','样布编号','有无合作','大货布编','库存','前年(万件/年)','去年(万件/年)','今年预计(万件/年)','拜访次数','最后一次日期','最后一次内容','下一步','业务员','评级'];
     var lines=[head.join(',')];
     a.forEach(function(r){
       var n=(r.visits||[]).length, last=(r.visits||[])[n-1]||{};
