@@ -36,13 +36,18 @@ th{background:#f7fafc;color:#5a6b78;font-weight:600;white-space:nowrap;width:98p
 
 
 @media print{}
-.qrrow{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:18px 0 8px}
-.qrcell{margin:0;text-align:center}
-.qrcell img{width:86px;height:86px;border-radius:10px;border:1px solid #e6eef4;object-fit:cover;display:block}
+.qrrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px auto 8px;max-width:340px}
+.qrcell{margin:0;text-align:center;background:#fff;border:1px solid #e6eef4;border-radius:12px;padding:10px 4px 8px}
+.qrcell img{width:84px;height:84px;margin:0 auto;border-radius:6px;border:0;object-fit:contain;display:block;cursor:zoom-in}
 .qrcell figcaption{font-size:12px;color:#7a8794;margin-top:6px;white-space:nowrap}
 @media print{.qrrow{gap:3mm;justify-content:flex-start;margin:1.4mm 0 0}
   .qrcell img{width:10mm;height:10mm;border-radius:0;border:.4pt solid #999}
   .qrcell figcaption{font-size:6.6pt;margin-top:.5mm;color:#444}}
+#qrZoom{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:10002;padding:20px}
+#qrZoom.on{display:flex}
+#qrZoom img{width:min(78vw,320px);height:min(78vw,320px);background:#fff;border-radius:8px;padding:10px;object-fit:contain}
+#qrZoom p{color:#fff;margin:14px 0 0;font-size:14px;font-family:inherit}
+@media print{#qrZoom{display:none!important}.qrcell{border:0!important;padding:0!important;background:none!important}}
 </style>
 </head>
 <body>
@@ -123,10 +128,11 @@ b.addEventListener('click',copyLink);
   <p class="cm">填卡原则：能查的写数字（克重、门幅、检测项目），不能查的写“经验值”。这张卡会跟着主播上镜，写错比不写更麻烦。</p>
 
   
+<div id="qrZoom"><img id="qrZoomImg" alt="二维码"><p>长按二维码识别 · 点空白处关闭</p></div>
 <div class="qrrow">
   <figure class="qrcell"><img src="../assets/img/wechat-qr.jpg?v=3" alt="微信二维码：TT纺织 窦金龙"><figcaption>微信 · 窦金龙</figcaption></figure>
-  <figure class="qrcell"><img src="../assets/img/douyin-qr.jpg?v=3" alt="抖音二维码：dv面料手记 抖音号 90405142813" style="border-radius:50%"><figcaption>抖音</figcaption></figure>
-  <figure class="qrcell"><img src="../assets/img/xhs-qr.jpg?v=2" alt="小红书二维码：dv面料手记" style="border-radius:6px"><figcaption>小红书</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/douyin-qr.jpg?v=3" alt="抖音二维码：dv面料手记 抖音号 90405142813"><figcaption>抖音</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/xhs-qr.jpg?v=2" alt="小红书二维码：dv面料手记"><figcaption>小红书</figcaption></figure>
 </div>
 
 <div class="foot">
@@ -142,5 +148,20 @@ b.addEventListener('click',copyLink);
 </div>
 
 
+<script>
+(function(){
+  if(window.__qrZoomBound) return; window.__qrZoomBound=true;
+  function bind(){
+    var z=document.getElementById('qrZoom'), zi=document.getElementById('qrZoomImg');
+    if(!z) return;
+    document.querySelectorAll('.qrcell img').forEach(function(im){
+      im.style.cursor='zoom-in';
+      im.addEventListener('click', function(){ zi.src=im.src; z.classList.add('on'); });
+    });
+    z.addEventListener('click', function(e){ if(e.target.id!=='qrZoomImg') z.classList.remove('on'); });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bind); else bind();
+})();
+</script>
 </body>
 </html>
