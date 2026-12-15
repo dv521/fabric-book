@@ -84,17 +84,17 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216d</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216e</span></p>
 </header>
 
 <div id="viewList">
-  <details class="tips" style="padding:0"><summary style="cursor:pointer;padding:10px 14px;font-weight:700;list-style:none">怎么用（点开看）</summary><div style="padding:0 14px 10px">① 新客户 → 点「＋ 新客户」填表保存；② 同一客户再来 → 在列表找到他，点「<b>拜访+</b>」（资料自动回填，只填本次内容，自动累积第 N 次）；要改资料本身点「<b>修改资料</b>」；③ 每天或每周点「导出 CSV」发自己微信存档，换手机用「备份 / 导入」或「从云端恢复」。</div></details>
+  <details class="tips" style="padding:0"><summary style="cursor:pointer;padding:10px 14px;font-weight:700;list-style:none">怎么用（点开看）</summary><div style="padding:0 14px 10px">① 新客户 → 点「客户+」填表保存；② 同一客户再来 → 在列表找到他，点「<b>拜访+</b>」（资料自动回填，只填本次内容，自动累积第 N 次）；要改资料本身点「<b>修改资料</b>」；③ 每天或每周点「导出 CSV」发自己微信存档，换手机用「备份 / 导入」或「从云端恢复」。</div></details>
   <div class="search">
     <input type="text" id="q" placeholder="搜客户名 / 负责人 / 电话">
     <button id="btnSearch">搜索</button>
   </div>
   <div style="display:flex;gap:8px;margin-bottom:10px">
-    <button class="ghost" id="btnNew" style="margin:0">＋ 新客户</button>
+    <button class="ghost" id="btnNew" style="margin:0">客户+</button>
     <button class="ghost" id="btnClearQ" style="margin:0">清空搜索</button>
   </div>
   <div style="display:flex;gap:8px;margin-bottom:8px">
@@ -295,7 +295,7 @@ grant select, insert, update, delete on public.archive to anon;
   // ---------- 列表 ----------
   function renderList(){
     var a=load(), kw=($('q').value||'').trim().toLowerCase(), box=$('list');
-    if(!a.length){ box.innerHTML='<div class="empty">还没有客户档案。点上面「＋ 新客户」建第一户；若云端已有，点「从云端恢复」。</div>'; return; }
+    if(!a.length){ box.innerHTML='<div class="empty">还没有客户档案。点上面「客户+」建第一户；若云端已有，点「从云端恢复」。</div>'; return; }
     function subseq(text,q){ var i=0; for(var k=0;k<text.length&&i<q.length;k++){ if(text[k]===q[i]) i++; } return i===q.length; }
     function hit(r){
       // 全字段模糊：拆词，每个词要么是子串，要么是顺序子序列（如「五德9」命中「五德1幢9层」）
