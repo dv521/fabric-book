@@ -276,11 +276,23 @@ grant select, insert, update, delete on public.archive to anon;
   function renderList(){
     var a=load(), kw=($('q').value||'').trim().toLowerCase(), box=$('list');
     if(!a.length){ box.innerHTML='<div class="empty">还没有客户档案。点右上「＋ 新增」建第一户。</div>'; return; }
-    var rows=a.filter(function(r){
-      if(!kw) return true;
-      return [r.cust,r.owner,r.tel,r.addr2].join(' ').toLowerCase().indexOf(kw)>=0;
-    });
+    function subseq(text,q){ var i=0; for(var k=0;k<text.length&&i<q.length;k++){ if(text[k]===q[i]) i++; } return i===q.length; }
+    function hit(r){
+      // 全字段模糊：拆词，每个词要么是子串，要么是顺序子序列（如「五德9」命中「五德1幢9层」）
+      var bag=[r.cust,r.owner,r.tel,r.addr1,r.addr2,r.style,r.has,r.old,r.hobby,r.hobby2,r.sampleno,r.bulkno,r.studio,r.note,r.peer,r.friend,r.other,r.me]
+        .concat((r.visits||[]).map(function(v){return v.text||'';})).join(' ').toLowerCase();
+      var toks=kw.split(/\s+/).filter(Boolean);
+      for(var i=0;i<toks.length;i++){
+        var t=toks[i];
+        if(bag.indexOf(t)>=0) continue;
+        if(subseq(bag,t)) continue;
+        return false;
+      }
+      return true;
+    }
+    var rows=a.filter(function(r){ return !kw || hit(r); });
     if(!rows.length){ box.innerHTML='<div class="empty">没有匹配「'+esc(kw)+'」的客户。</div>'; return; }
+    if(kw){ var tip=document.createElement("div"); tip.className="empty"; tip.textContent="模糊匹配：找到 "+rows.length+" 户（共 "+a.length+" 户）"; box.appendChild(tip); }
     box.innerHTML='';
     rows.forEach(function(r){
       var n=(r.visits||[]).length, last=(r.visits||[])[n-1]||{};
