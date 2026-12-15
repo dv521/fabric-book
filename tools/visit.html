@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f4f8fb">
+<meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="0">
+<title>客户电子档案库 · 手机版｜dv面料手记</title>
+<style>
+:root{--ink:#111d27;--paper:#f4f8fb;--blue:#2f8fb5;--grey:#7c8a97;--line:#e3ebf2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.wrap{max-width:700px;margin:0 auto;padding:0 14px 44px}
+header{background:#12202c;color:#fff;padding:18px 16px calc(14px + env(safe-area-inset-top));margin:0 -14px 14px}
+header h1{margin:0;font-size:19px}
+header p{margin:5px 0 0;font-size:12.5px;color:#a9bccb}
+.tool-share{position:fixed;right:14px;top:calc(10px + env(safe-area-inset-top));z-index:9999;padding:7px 14px;border-radius:999px;background:#2f8fb5;color:#fff;text-decoration:none;font:600 13.5px/1.2 inherit;box-shadow:0 2px 10px rgba(47,143,181,.28)}
+h2{font-size:13px;color:var(--grey);letter-spacing:.07em;margin:0 0 10px;font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin-bottom:12px}
+.row{display:flex;align-items:center;padding:8px 0;border-bottom:1px dashed #eef3f8;font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row label{flex:0 0 92px;color:#2b2620}
+.row input{flex:1 1 auto;min-width:0;padding:8px 10px;border:1px solid #cfdde9;border-radius:8px;font:inherit;font-size:14.5px;background:#fff}
+.row.num span{flex:0 0 56px;color:var(--grey);font-size:12.5px;text-align:right}
+.row.num input.small{flex:0 0 68px;width:68px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0}
+.chip{position:relative;display:inline-block}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;padding:11px 17px;border-radius:999px;border:1px solid #dbe9f3;background:#f4f9fc;color:#2b3d4a;font-size:14.5px;line-height:1.2;min-height:44px;min-width:64px;text-align:center}
+.chip input:checked + span{background:#2f8fb5;border-color:#2f8fb5;color:#fff;font-weight:600}
+.chip input:active + span{opacity:.8}
+.qh{font-size:13px;color:#12556f;margin:12px 0 6px;font-weight:700}
+textarea{width:100%;min-height:92px;padding:10px;border:1px solid #cfdde9;border-radius:10px;font:inherit;font-size:14.5px;background:#fff;resize:vertical}
+button.primary{display:block;width:100%;margin:12px 0 8px;padding:14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:600 16px/1.2 inherit}
+button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid #cfdde9;border-radius:12px;background:#fff;color:#2b2620;font:600 14px/1.2 inherit}
+.tips{background:#fff8ee;border:1px solid #f0dfc4;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:13.6px;color:#7a5b23}
+.search{display:flex;gap:8px;margin-bottom:12px}
+.search input{flex:1 1 auto;min-width:0;padding:12px 14px;border:1px solid #cfdde9;border-radius:12px;font:inherit;font-size:15px;background:#fff}
+.search button{flex:0 0 auto;border:0;border-radius:12px;padding:12px 16px;background:var(--blue);color:#fff;font:600 14px/1.2 inherit}
+.list .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.list .item .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.list .item .nm{font-weight:700;font-size:15.5px}
+.list .item .tag{font-size:12px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.agg{background:#e6f4ec;color:#1a6b3c}
+.tag.talk{background:#fff3e0;color:#a15c00}
+.tag.no{background:#f0f3f6;color:#6c7a88}
+.list .item .meta{font-size:13px;color:#54636f;margin-top:4px;line-height:1.6}
+.list .item .act{display:flex;gap:8px;margin-top:8px}
+.list .item .act button{flex:1;border:1px solid #cfdde9;background:#fff;border-radius:9px;padding:9px;font:inherit;font-size:13.5px;color:#12556f}
+.list .item .act button.del{color:#a83232;border-color:#f0d6d6}
+.empty{color:var(--grey);font-size:13.5px;padding:10px 2px}
+.formwrap{display:none}
+.formwrap.on{display:block}
+.bar{position:sticky;top:0;z-index:50;background:rgba(244,248,251,.96);padding:8px 0;backdrop-filter:blur(6px);display:flex;gap:8px}
+.bar button{flex:1;border:1px solid #cfdde9;border-radius:10px;padding:11px;background:#fff;font:600 14px/1.2 inherit;color:#2b2620}
+.bar button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.out{display:none;background:#0f1c26;color:#e9f2f8;border-radius:14px;padding:14px;margin:12px 0}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.65 inherit;margin:0}
+.qrrow{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:18px 0 8px}
+.qrcell{margin:0;text-align:center}
+.qrcell img{width:86px;height:86px;border-radius:10px;border:1px solid #e6eef4;object-fit:cover;display:block}
+.qrcell figcaption{font-size:12px;color:#7a8794;margin-top:6px;white-space:nowrap}
+.foot{margin-top:22px;font-size:11.5px;color:#93a1ad;text-align:center}
+.note{font-size:12.5px;color:var(--grey);line-height:1.7;margin-top:12px}
+body.editing .tool-share{display:none}
+.qh+.chips{margin-bottom:2px}
+.share-box{position:fixed;left:16px;right:16px;bottom:24px;z-index:10001;background:#fff;border:1px solid #cfdde9;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(18,32,44,.18);font:14px/1.6 inherit;display:none}
+.share-box.on{display:block}
+.share-box .u{word-break:break-all;color:#12556f;background:#f4f9fc;border-radius:8px;padding:8px 10px}
+.share-box .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:18px;color:#7c8a97}
+textarea.io{min-height:120px;font-size:12.5px}
+@media(max-width:400px){.row label{flex:0 0 80px}.row.num input.small{flex:0 0 58px;width:58px}}
+@media print{.tool-share,.share-box,.bar,.search{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<a class="tool-share" href="javascript:void(0)" id="btnShare">分享</a>
+<div class="wrap">
+<header>
+  <h1>客户电子档案库</h1>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1215i</span></p>
+</header>
+
+<div id="viewList">
+  <div class="tips"><b>怎么用：</b>① 新客户 → 点「＋ 新客户」填表保存；② 以后同一客户 → 在列表找到他，点「<b>＋ 加一次拜访</b>」（资料自动回填，只填本次内容，自动累积第 N 次）；要改客户资料本身点「<b>改客户资料</b>」；③ 每天或每周点「导出 CSV」发自己微信存档，换手机用「备份 / 导入」或「从云端恢复」。</div>
+  <div class="search">
+    <input type="text" id="q" placeholder="搜客户名 / 负责人 / 电话">
+    <button id="btnSearch">搜索</button>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:10px">
+    <button class="ghost" id="btnNew" style="margin:0">＋ 新客户</button>
+    <button class="ghost" id="btnClearQ" style="margin:0">清空搜索</button>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:8px">
+    <button class="ghost" id="btnCSV" style="margin:0">导出 CSV</button>
+    <button class="ghost" id="btnJSON" style="margin:0">备份 / 导入</button>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <button class="ghost" id="btnSync" style="margin:0">云同步</button>
+    <button class="ghost" id="btnPull" style="margin:0">从云端恢复</button>
+  </div>
+  <div id="cloudBar" style="font-size:12.5px;color:#7c8a97;margin:-4px 0 8px">云端：未检查</div>
+  <textarea id="sqlText" style="display:none" readonly>-- 客户电子档案库：新建 archive 表（在 Supabase → SQL Editor 里粘贴后点 Run）
+create table if not exists public.archive (
+  client_id   text primary key,
+  cust        text,
+  owner       text,
+  tel         text,
+  updated_at  timestamptz default now(),
+  data        jsonb not null
+);
+
+alter table public.archive enable row level security;
+
+drop policy if exists "archive anon all" on public.archive;
+create policy "archive anon all"
+  on public.archive
+  for all
+  to anon
+  using (true)
+  with check (true);
+
+grant select, insert, update, delete on public.archive to anon;
+</textarea>
+  <div class="list" id="list"></div>
+  <div id="importBox" style="display:none" class="card">
+    <div class="qh">备份 / 导入（粘贴 JSON 后点导入）</div>
+    <textarea class="io" id="ioText" placeholder="导出的 JSON 会显示在这里，也可以粘贴进来恢复"></textarea>
+    <button class="ghost" id="btnImport">导入这段 JSON</button>
+    <button class="ghost" id="btnCloseIO">收起</button>
+  </div>
+  <p class="note">数据只存这台手机的浏览器（localStorage），不上传服务器——和扫楼表一样；换手机、清缓存会丢，所以每天导出一次 CSV / JSON 发到微信收藏。微信内置浏览器与手机浏览器存储不互通，别在微信里填。</p>
+</div>
+
+<div class="formwrap" id="viewForm">
+  <div class="bar">
+    <button id="btnBack">← 返回档案库</button>
+    <button class="go" id="btnSave">保存到档案</button>
+  </div>
+
+  <h2>一、客户档案</h2>
+  <div class="card">
+    <div class="row"><label>客户</label><input type="text" id="cust" placeholder="档口／公司名（档案标题）"></div>
+    <div class="row"><label>负责人</label><input type="text" id="owner" placeholder="姓名"></div>
+    <div class="row"><label>电话</label><input type="tel" id="tel" inputmode="tel" placeholder="手机／微信"></div>
+    <div class="row"><label>公司地址</label><input type="text" id="addr1" placeholder="公司／工作室地址"></div>
+    <div class="row"><label>档口地址</label><input type="text" id="addr2" placeholder="市场＋楼层＋铺号"></div>
+    <div class="qh">风格（选一个）</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="style" value="通勤"><span>通勤</span></label>
+      <label class="chip"><input type="radio" name="style" value="街头／潮牌"><span>街头／潮牌</span></label>
+      <label class="chip"><input type="radio" name="style" value="轻奢"><span>轻奢</span></label>
+      <label class="chip"><input type="radio" name="style" value="户外"><span>户外</span></label>
+      <label class="chip"><input type="radio" name="style" value="童装"><span>童装</span></label>
+      <label class="chip"><input type="radio" name="style" value="其他"><span>其他</span></label>
+    </div>
+    <div class="row"><label>客户户籍</label><input type="text" id="hukou" placeholder="籍贯（拉近关系用）"></div>
+    <div class="row"><label>出生年月</label><input type="text" id="birth" placeholder="1988.06（属龙）"></div>
+    <div class="row"><label>客户爱好</label><input type="text" id="hobby2" placeholder="喝茶／钓鱼／运动／孩子…（手填）"></div>
+    <div class="row"><label>客户车辆</label><input type="text" id="car" placeholder="车型（看实力）"></div>
+    <div class="row"><label>业务员</label><input type="text" id="me" placeholder="填表人"></div>
+  </div>
+
+  <h2>二、供应商与同行</h2>
+  <div class="card">
+    <div class="row"><label>原供应商</label><input type="text" id="oldtxt" placeholder="现在从哪家拿货（如 晋江／杭州／平湖）"></div>
+    <div class="row"><label>异业</label><input type="text" id="other" placeholder="辅料／羽绒厂"></div>
+    <div class="row"><label>相似同行</label><input type="text" id="peer" placeholder="同类档口"></div>
+    <div class="row"><label>同行朋友</label><input type="text" id="friend" placeholder="共同认识的人"></div>
+    <div class="row"><label>合作工作室</label><input type="text" id="studio" placeholder="设计工作室"></div>
+    <div class="qh">调样情况</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="sample" value="没调过"><span>没调过</span></label>
+      <label class="chip"><input type="radio" name="sample" value="调过 1 次"><span>调过 1 次</span></label>
+      <label class="chip"><input type="radio" name="sample" value="调过多次"><span>调过多次</span></label>
+    </div>
+    <div class="row"><label>样布编号</label><input type="text" id="sampleno" placeholder="样布／色卡编号"></div>
+  </div>
+
+  <h2>三、生意体量</h2>
+  <div class="card">
+    <div class="qh">有无合作</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="has" value="有合作"><span>有合作</span></label>
+      <label class="chip"><input type="radio" name="has" value="在谈"><span>在谈</span></label>
+      <label class="chip"><input type="radio" name="has" value="没有"><span>没有</span></label>
+    </div>
+    <div class="row"><label>大货布编</label><input type="text" id="bulkno" placeholder="大货布号／缸号"></div>
+    <div class="qh">有无库存</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="stock" value="有库存"><span>有库存</span></label>
+      <label class="chip"><input type="radio" name="stock" value="无库存"><span>无库存</span></label>
+      <label class="chip"><input type="radio" name="stock" value="不清楚"><span>不清楚</span></label>
+    </div>
+    <div class="qh">体量（万件／年）</div>
+    <div class="row num"><label>24年</label><input type="number" id="v24" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
+    <div class="row num"><label>25年</label><input type="number" id="v25" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
+    <div class="row num"><label>26年（预计）</label><input type="number" id="v26" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
+  </div>
+
+  <h2>四、本次拜访</h2>
+  <div class="card">
+    <div class="qh">第几次</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="visit" value="第一次"><span>第一次</span></label>
+      <label class="chip"><input type="radio" name="visit" value="第二次"><span>第二次</span></label>
+      <label class="chip"><input type="radio" name="visit" value="第三次"><span>第三次</span></label>
+      <label class="chip"><input type="radio" name="visit" value="第四次及以后"><span>第四次+</span></label>
+    </div>
+    <div class="row"><label>日期</label><input type="date" id="vdate"></div>
+    <div class="qh">拜访内容（聊了什么、拿了什么、对方反应）</div>
+    <textarea id="vtext" placeholder="例：橱窗 15D 轻薄款，摸两块样；说现在用盛泽 14 块，怕交期；留 15D34F 一块，加了微信"></textarea>
+    <div class="qh">下一步</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="next" value="留了样"><span>留了样</span></label>
+      <label class="chip"><input type="radio" name="next" value="加了微信"><span>加了微信</span></label>
+      <label class="chip"><input type="radio" name="next" value="发色卡"><span>发色卡</span></label>
+      <label class="chip"><input type="radio" name="next" value="约了时间"><span>约了时间</span></label>
+      <label class="chip"><input type="radio" name="next" value="待跟进"><span>待跟进</span></label>
+      <label class="chip"><input type="radio" name="next" value="没进展"><span>没进展</span></label>
+    </div>
+  </div>
+
+  <button class="primary" id="btnSave2">保存到档案</button>
+  <div class="out" id="out">
+    <pre id="txt"></pre>
+    <button class="ghost" id="copy" style="margin-top:10px">复制这份简报</button>
+  </div>
+</div>
+
+<div class="qrrow" id="qr">
+  <figure class="qrcell"><img src="../assets/img/wechat-qr.jpg?v=3" alt="微信二维码：TT纺织 窦金龙"><figcaption>微信 · 窦金龙</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/douyin-qr.jpg?v=3" alt="抖音二维码" style="border-radius:50%"><figcaption>抖音</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/xhs-qr.jpg?v=3" alt="小红书二维码" style="border-radius:6px"><figcaption>小红书</figcaption></figure>
+</div>
+<div class="foot">dv面料手记 · TT纺织 窦金龙 · 微信 dv13588355444</div>
+</div>
+
+<div class="share-box" id="sbox"><button class="x" id="sx">×</button>
+  <div style="font-weight:700;margin-bottom:6px">分享这个工具</div>
+  <div class="u" id="surl"></div>
+  <div style="color:#7c8a97;font-size:12.5px;margin-top:8px">长按链接复制，或点下面按钮</div>
+  <button class="ghost" id="scopy" style="margin:8px 0 0">复制链接</button>
+</div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var KEY='visit_archive_v1';
+  var TEXT=['cust','owner','tel','addr1','addr2','hukou','birth','hobby2','car','me','oldtxt','other','peer','friend','studio','sampleno','bulkno','v24','v25','v26','vtext','vdate'];
+  var CHIP=['style','hobby','old','sample','has','stock','visit','next'];
+  function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
+  function save(a){localStorage.setItem(KEY,JSON.stringify(a));}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  // ---------- 列表 ----------
+  function renderList(){
+    var a=load(), kw=($('q').value||'').trim().toLowerCase(), box=$('list');
+    if(!a.length){ box.innerHTML='<div class="empty">还没有客户档案。点上面「＋ 新客户」建第一户；若云端已有，点「从云端恢复」。</div>'; return; }
+    function subseq(text,q){ var i=0; for(var k=0;k<text.length&&i<q.length;k++){ if(text[k]===q[i]) i++; } return i===q.length; }
+    function hit(r){
+      // 全字段模糊：拆词，每个词要么是子串，要么是顺序子序列（如「五德9」命中「五德1幢9层」）
+      var bag=[r.cust,r.owner,r.tel,r.addr1,r.addr2,r.style,r.has,r.oldtxt,r.old,r.hobby,r.hobby2,r.sampleno,r.bulkno,r.studio,r.note,r.peer,r.friend,r.other,r.me]
+        .concat((r.visits||[]).map(function(v){return v.text||'';})).join(' ').toLowerCase();
+      var toks=kw.split(/\s+/).filter(Boolean);
+      for(var i=0;i<toks.length;i++){
+        var t=toks[i];
+        if(bag.indexOf(t)>=0) continue;
+        if(subseq(bag,t)) continue;
+        return false;
+      }
+      return true;
+    }
+    var rows=a.filter(function(r){ return !kw || hit(r); });
+    if(!rows.length){ box.innerHTML='<div class="empty">没有匹配「'+esc(kw)+'」的客户。</div>'; return; }
+    box.innerHTML='';
+    if(kw){ var tip=document.createElement("div"); tip.className="empty"; tip.textContent="模糊匹配：找到 "+rows.length+" 户（共 "+a.length+" 户）"; box.appendChild(tip); }
+    rows.forEach(function(r){
+      var n=(r.visits||[]).length, last=(r.visits||[])[n-1]||{};
+      var has=r.has||'';
+      var tag=has==='有合作'?'<span class="tag agg">有合作</span>':(has==='在谈'?'<span class="tag talk">在谈</span>':'<span class="tag no">'+(has||'未填')+'</span>');
+      var d=document.createElement('div'); d.className='item';
+      d.innerHTML='<div class="top"><span class="nm">'+esc(r.cust||'未填')+'</span>'+tag+'</div>'
+        +'<div class="meta">负责人 '+(esc(r.owner)||'—')+'　'+(esc(r.tel)||'—')+'<br>'
+        +'拜访 '+n+' 次'+(last.date?('　最近 '+esc(last.date)):'')+(last.which?('（'+esc(last.which)+'）'):'')
+        +'<br>下一步 '+(esc(last.next)||'—')+'　'+(esc(r.style)||'')+'</div>'
+        +'<div class="act"><button data-a="open" data-i="'+a.indexOf(r)+'">＋ 加一次拜访</button><button data-a="edit" data-i="'+a.indexOf(r)+'">改客户资料</button><button class="del" data-a="del" data-i="'+a.indexOf(r)+'">删除</button></div>';
+      box.appendChild(d);
+    });
+  }
+  $('list').addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var i=parseInt(b.getAttribute('data-i'),10), a=load(), act=b.getAttribute('data-a');
+    if(act==='del'){
+      if(confirm('删除「'+(a[i].cust||'')+'」的全部档案和拜访记录？不可恢复')){ var nm=a[i].cust; a.splice(i,1); save(a); renderList(); cloudDel(nm).catch(function(){}); }
+      return;
+    }
+    openForm(a[i], act==='open');
+  });
+
+  // ---------- 表单 ----------
+  function setChip(name,val){
+    var els=document.querySelectorAll('input[name="'+name+'"]');
+    [].forEach.call(els,function(el){ el.checked = (el.value===val); });
+  }
+  function clearChip(name){ setChip(name,''); }
+  function openForm(rec, visitMode){
+    var r=rec||{};
+    TEXT.forEach(function(id){ $(id).value = r[id]||''; });
+    CHIP.forEach(function(n){ setChip(n, r[n]||''); });
+    if(visitMode){ $('vdate').value=today(); $('vtext').value=''; clearChip('visit'); clearChip('next'); }
+    if(!$('vdate').value) $('vdate').value=today();
+    $('out').classList.remove('on'); $('txt').textContent='';
+    window.__editing = r.cust||'';
+    $('viewList').style.display='none'; $('viewForm').classList.add('on'); document.body.classList.add('editing');
+    window.scrollTo(0,0);
+  }
+  function closeForm(){ document.body.classList.remove('editing'); $('viewForm').classList.remove('on'); $('viewList').style.display='block'; renderList(); window.scrollTo(0,0); }
+  $('btnBack').addEventListener('click', closeForm);
+  $('btnNew').addEventListener('click', function(){ openForm(null,true); });
+
+  function collect(){
+    var r={visits:[]};
+    TEXT.forEach(function(id){ r[id]=($(id).value||'').trim(); });
+    CHIP.forEach(function(n){ var e=document.querySelector('input[name="'+n+'"]:checked'); r[n]=e?e.value:''; });
+    return r;
+  }
+  function brief(r){
+    var v=function(x){return r[x]||'—';};
+    var L=[];
+    L.push('【客户档案】'+v('cust')+(r.visits&&r.visits.length?('　最近拜访 '+(r.visits[r.visits.length-1].date||'')):''));
+    L.push('负责人 '+v('owner')+'　电话 '+v('tel'));
+    L.push('公司地址 '+v('addr1'));
+    L.push('档口地址 '+v('addr2'));
+    L.push('风格 '+v('style')+'｜户籍 '+v('hukou')+'｜出生 '+v('birth'));
+    L.push('爱好 '+(r.hobby2||r.hobby||'—')+'｜车辆 '+v('car'));
+    L.push('原供应商 '+v('oldtxt')+'｜异业 '+v('other'));
+    L.push('相似同行 '+v('peer')+'｜同行朋友 '+v('friend'));
+    L.push('合作工作室 '+v('studio')+'｜调样 '+v('sample')+(r.sampleno?('（样布编号 '+r.sampleno+'）'):''));
+    L.push('合作 '+v('has')+(r.bulkno?('（大货布编 '+r.bulkno+'）'):'')+'｜库存 '+v('stock'));
+    L.push('体量 24年 '+(r.v24||'—')+' 万件/年｜25年 '+(r.v25||'—')+' 万件/年｜26年预计 '+(r.v26||'—')+' 万件/年');
+    if(r.visits&&r.visits.length){
+      r.visits.forEach(function(x,i){
+        L.push('拜访'+(i+1)+(x.which?('·'+x.which):'')+(x.date?(' '+x.date):'')+'：'+(x.text||'—')+(x.next?('　下一步 '+x.next):''));
+      });
+    }
+    L.push('业务员 '+v('me'));
+    return L.join('\n');
+  }
+
+  function doSave(){
+    var r=collect();
+    if(!r.cust){ alert('请先填「客户」名称（档案标题）'); return; }
+    var a=load(), idx=-1;
+    a.forEach(function(x,i){ if(x.cust===r.cust) idx=i; });
+    var prev = idx>=0 ? a[idx] : null;
+    r.visits = prev&&prev.visits ? prev.visits.slice() : [];
+    if(r.vtext){ r.visits.push({date:r.vdate||today(), which:r.visit||'', text:r.vtext, next:r.next||''}); }
+    r.lastNext = r.next||'';
+    r._at = new Date().toISOString();
+    if(idx>=0) a[idx]=r; else a.unshift(r);
+    save(a);
+    cloudUp(r).then(function(){ bar2('已上云 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}),'ok'); }).catch(function(e){ bar2('上云失败：'+e.message+'（已存本地）','bad'); });
+    $('txt').textContent=brief(r); $('out').classList.add('on');
+    window.scrollTo({top:$('out').offsetTop-60,behavior:'smooth'});
+    $('btnSave').textContent='已保存'; setTimeout(function(){$('btnSave').textContent='保存到档案';},1500);
+  }
+  $('btnSave').addEventListener('click', doSave);
+  $('btnSave2').addEventListener('click', doSave);
+  $('q').addEventListener('input', renderList);
+
+  // ---------- 导出 / 导入 ----------
+  function csv(){
+    var a=load(), head=['客户','负责人','电话','公司地址','档口地址','风格','户籍','出生','爱好','（旧）爱好补充','车辆','原供应商','异业','相似同行','同行朋友','合作工作室','调样情况','样布编号','有无合作','大货布编','库存','24年(万件/年)','25年(万件/年)','26年预计(万件/年)','拜访次数','最后一次日期','最后一次内容','下一步','业务员'];
+    var lines=[head.join(',')];
+    a.forEach(function(r){
+      var n=(r.visits||[]).length, last=(r.visits||[])[n-1]||{};
+      var row=[r.cust,r.owner,r.tel,r.addr1,r.addr2,r.style,r.hukou,r.birth,(r.hobby2||r.hobby||''),'',r.car,(r.oldtxt||r.old||''),r.other,r.peer,r.friend,r.studio,r.sample,r.sampleno,r.has,r.bulkno,r.stock,r.v24,r.v25,r.v26,n,last.date||'',last.text||'',last.next||r.lastNext||'',r.me];
+      lines.push(row.map(function(x){ x=String(x==null?'':x); return /[",\n]/.test(x)?('"'+x.replace(/"/g,'""')+'"'):x; }).join(','));
+    });
+    return lines.join('\r\n');
+  }
+  function download(name, text, type){
+    var blob=new Blob(['\ufeff'+text],{type:type||'text/csv;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500);
+  }
+  $('btnCSV').addEventListener('click', function(){
+    if(!load().length){ alert('还没有档案可导出'); return; }
+    var name='客户档案_'+today()+'.csv';
+    download(name, csv());
+    alert('已导出 '+name+'\n若没弹出下载，请长按页面用浏览器打开再试。');
+  });
+  $('btnJSON').addEventListener('click', function(){
+    var box=$('importBox'); box.style.display='block';
+    $('ioText').value=JSON.stringify(load());
+    box.scrollIntoView({behavior:'smooth'});
+  });
+  $('btnCloseIO').addEventListener('click', function(){ $('importBox').style.display='none'; });
+  $('btnImport').addEventListener('click', function(){
+    var t=($('ioText').value||'').trim(); if(!t){ alert('请先把 JSON 贴进来'); return; }
+    try{
+      var arr=JSON.parse(t); if(!Array.isArray(arr)) throw new Error('不是数组');
+      var cur=load(), map={};
+      cur.forEach(function(r){ map[r.cust]=r; });
+      arr.forEach(function(r){ if(r&&r.cust) map[r.cust]=r; });
+      var merged=Object.keys(map).map(function(k){return map[k];});
+      save(merged); renderList(); alert('已导入/合并 '+arr.length+' 户，当前共 '+merged.length+' 户');
+    }catch(e){ alert('导入失败：'+e.message); }
+  });
+
+
+  // ---------- 云同步（Supabase · archive 表） ----------
+  var CLOUD={url:'https://ekzfvxlqaoylkfpcungh.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVremZ2eGxxYW95bGtmcGN1bmdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxOTczNTEsImV4cCI6MjEwODc3MzM1MX0.I2KdsLNSNWloF-vOppMyRLaid6PMTO_cLtEuaWlQnq0',table:'archive'};
+  function hdr(extra){ var h={'Content-Type':'application/json','apikey':CLOUD.key,'Authorization':'Bearer '+CLOUD.key}; if(extra) for(var k in extra) h[k]=extra[k]; return h; }
+  function bar2(t,c){ var b=$('cloudBar'); if(!b) return; b.textContent=t; b.style.color=(c==='ok'?'#1a6b3c':(c==='bad'?'#a83232':'#7c8a97')); }
+  function rowOf(r){
+    return {client_id:r.cust, cust:r.cust, owner:r.owner||'', tel:r.tel||'',
+            updated_at:(r._at||new Date().toISOString()), data:r};
+  }
+  function cloudUp(r){
+    var body=JSON.stringify(rowOf(r));
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table,{method:'POST',headers:hdr({'Prefer':'return=minimal'}),body:body})
+      .then(function(res){
+        if(res.ok) return true;
+        if(res.status===409){   // 已存在 → 改
+          return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?client_id=eq.'+encodeURIComponent(r.cust),
+            {method:'PATCH',headers:hdr({'Prefer':'return=minimal'}),body:body})
+            .then(function(r2){ if(!r2.ok) return r2.text().then(function(t){ throw new Error('HTTP '+r2.status+' '+t.slice(0,80)); }); return true; });
+        }
+        return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,80)); });
+      });
+  }
+  function cloudDel(cust){
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?client_id=eq.'+encodeURIComponent(cust),{method:'DELETE',headers:hdr()})
+      .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,80)); }); return true; });
+  }
+  function cloudPing(){
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?select=client_id&limit=1000',{headers:hdr()})
+      .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,60)); }); return res.json(); })
+      .then(function(j){ bar2('云端已连接（'+j.length+' 条可读）；保存后自动上云','ok'); return true; })
+      .catch(function(e){ bar2('云端未连上：'+e.message+'（archive 表还没建，点下面「建表 SQL」复制）','bad'); return false; });
+  }
+  function syncAll(){
+    var a=load(); if(!a.length){ bar2('没有档案可同步','warn'); return Promise.resolve(0); }
+    bar2('正在上传 '+a.length+' 户…','warn');
+    var n=0, chain=Promise.resolve();
+    a.forEach(function(r){ chain=chain.then(function(){ return cloudUp(r).then(function(){ n++; }); }); });
+    return chain.then(function(){ bar2('已上云 '+n+' 户 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}),'ok'); return n; })
+      .catch(function(e){ bar2('上云失败：'+e.message+'；数据已存本地','bad'); return n; });
+  }
+  function cloudPull(silent){
+    if(!silent) bar2('正在读云端…','warn');
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?select=client_id,data,updated_at',{headers:hdr()})
+      .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,60)); }); return res.json(); })
+      .then(function(rows){
+        var local=load(), map={};
+        local.forEach(function(r){ map[r.cust]=r; });
+        var add=0, upd=0;
+        rows.forEach(function(x){
+          var r=x.data||{}; if(!r.cust) return;
+          var cur=map[r.cust];
+          if(!cur){ map[r.cust]=r; add++; }
+          else if((r._at||'')>(cur._at||'')){ map[r.cust]=r; upd++; }
+        });
+        var merged=Object.keys(map).map(function(k){return map[k];});
+        save(merged); renderList();
+        bar2('云端 '+rows.length+' 户：新增 '+add+'、更新 '+upd+'、本地共 '+merged.length+' 户','ok');
+      })
+      .catch(function(e){ bar2('读取失败：'+e.message,'bad'); });
+  }
+  $('btnSync').addEventListener('click', function(){ syncAll(); });
+  $('btnPull').addEventListener('click', function(){ if(confirm('从云端读取并合并到本机档案？')) cloudPull(); });
+
+  // ---------- 复制 ----------
+  $('copy').addEventListener('click', function(){
+    var t=$('txt').textContent, b=$('copy');
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制这份简报';},1500);});}
+    else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();b.textContent='已复制';setTimeout(function(){b.textContent='复制这份简报';},1500);}
+  });
+  // 分享
+  var url=location.href.split('#')[0];
+  $('surl').textContent=url;
+  $('btnShare').addEventListener('click',function(){$('sbox').classList.add('on');});
+  $('sx').addEventListener('click',function(){$('sbox').classList.remove('on');});
+  $('scopy').addEventListener('click',function(){
+    var b=$('scopy');
+    if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制链接';},1500);});}
+    else{var i=$('surl');var r=document.createRange();r.selectNodeContents(i);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');b.textContent='已复制';setTimeout(function(){b.textContent='复制链接';},1500);}
+  });
+  $('btnSearch').addEventListener('click', function(){ renderList(); $('q').blur(); });
+  $('btnClearQ').addEventListener('click', function(){ $('q').value=''; renderList(); });
+  $('q').addEventListener('keydown', function(e){ if(e.key==='Enter'){ renderList(); $('q').blur(); } });
+  cloudPing().then(function(ok){ if(ok && !load().length) cloudPull(true); });
+})();
+</script>
+</body>
+</html>
