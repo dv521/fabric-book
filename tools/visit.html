@@ -89,7 +89,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218g</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218h</span></p>
 </header>
 
 <div id="viewList">
@@ -323,7 +323,7 @@ grant select, insert, update, delete on public.archive to anon;
    +'.vbox{height:80px;min-height:80px;vertical-align:top}.lbfull{text-align:left;height:32px;vertical-align:middle}.pg{break-inside:avoid;page-break-inside:avoid}'
    +'.bar2{background:#2f8fb5;color:#fff;font:600 13px/1.5 inherit;padding:8px 10px;text-align:center}'
    +'#pad{display:none}'
-   +'@media print{body{background:#fff}.bar2,#pad{display:none}.paper{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}}';
+   +'@media print{@page{size:A4 portrait;margin:0}body{background:#fff}.bar2,#pad{display:none}.paper{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}.pg{width:210mm;height:297mm;padding:10mm;box-sizing:border-box;overflow:hidden;margin:0;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}}';
   function openPrint(html){
     var fit='<script>(function(){function fit(){var p=document.getElementById("paper");if(!p)return;var w=document.documentElement.clientWidth-10;var z=Math.min(1,w/794);p.style.zoom=z;}fit();window.addEventListener("resize",fit);})();<\/script>';
     var doc='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
