@@ -292,8 +292,8 @@ grant select, insert, update, delete on public.archive to anon;
     }
     var rows=a.filter(function(r){ return !kw || hit(r); });
     if(!rows.length){ box.innerHTML='<div class="empty">没有匹配「'+esc(kw)+'」的客户。</div>'; return; }
-    if(kw){ var tip=document.createElement("div"); tip.className="empty"; tip.textContent="模糊匹配：找到 "+rows.length+" 户（共 "+a.length+" 户）"; box.appendChild(tip); }
     box.innerHTML='';
+    if(kw){ var tip=document.createElement("div"); tip.className="empty"; tip.textContent="模糊匹配：找到 "+rows.length+" 户（共 "+a.length+" 户）"; box.appendChild(tip); }
     rows.forEach(function(r){
       var n=(r.visits||[]).length, last=(r.visits||[])[n-1]||{};
       var has=r.has||'';
