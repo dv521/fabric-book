@@ -82,10 +82,14 @@ textarea.io{min-height:120px;font-size:12.5px}
 </header>
 
 <div id="viewList">
-  <div class="tips"><b>怎么用：</b>① 第一次见客户 → 点「＋ 新增客户」填表 → 保存；② 以后每次拜访 → 在档案里点「继续拜访」，只填本次内容，自动回填并累积到该户；③ 每天或每周点一次「导出 CSV」发自己微信存档（换手机用「导入」恢复）。</div>
+  <div class="tips"><b>怎么用：</b>① 新客户 → 点「＋ 新客户」填表保存；② 以后同一客户 → 在列表找到他，点「<b>＋ 加一次拜访</b>」（资料自动回填，只填本次内容，自动累积第 N 次）；要改客户资料本身点「<b>改客户资料</b>」；③ 每天或每周点「导出 CSV」发自己微信存档，换手机用「备份 / 导入」或「从云端恢复」。</div>
   <div class="search">
     <input type="text" id="q" placeholder="搜客户名 / 负责人 / 电话">
-    <button id="btnNew">＋ 新增</button>
+    <button id="btnSearch">搜索</button>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:10px">
+    <button class="ghost" id="btnNew" style="margin:0">＋ 新客户</button>
+    <button class="ghost" id="btnClearQ" style="margin:0">清空搜索</button>
   </div>
   <div style="display:flex;gap:8px;margin-bottom:8px">
     <button class="ghost" id="btnCSV" style="margin:0">导出 CSV</button>
@@ -96,8 +100,7 @@ textarea.io{min-height:120px;font-size:12.5px}
     <button class="ghost" id="btnPull" style="margin:0">从云端恢复</button>
   </div>
   <div id="cloudBar" style="font-size:12.5px;color:#7c8a97;margin:-4px 0 8px">云端：未检查</div>
-  <div style="margin:-2px 0 12px"><button class="ghost" id="btnSql" style="margin:0;padding:9px;font-size:13px">建表 SQL（备用：点我复制）</button></div>
-  <textarea id="sqlText" style="position:absolute;left:-9999px;top:0;opacity:0" readonly>-- 客户电子档案库：新建 archive 表（在 Supabase → SQL Editor 里粘贴后点 Run）
+  <textarea id="sqlText" style="display:none" readonly>-- 客户电子档案库：新建 archive 表（在 Supabase → SQL Editor 里粘贴后点 Run）
 create table if not exists public.archive (
   client_id   text primary key,
   cust        text,
@@ -288,7 +291,7 @@ grant select, insert, update, delete on public.archive to anon;
         +'<div class="meta">负责人 '+(esc(r.owner)||'—')+'　'+(esc(r.tel)||'—')+'<br>'
         +'拜访 '+n+' 次'+(last.date?('　最近 '+esc(last.date)):'')+(last.which?('（'+esc(last.which)+'）'):'')
         +'<br>下一步 '+(esc(last.next)||'—')+'　'+(esc(r.style)||'')+'</div>'
-        +'<div class="act"><button data-a="open" data-i="'+a.indexOf(r)+'">继续拜访</button><button data-a="edit" data-i="'+a.indexOf(r)+'">改档案</button><button class="del" data-a="del" data-i="'+a.indexOf(r)+'">删除</button></div>';
+        +'<div class="act"><button data-a="open" data-i="'+a.indexOf(r)+'">＋ 加一次拜访</button><button data-a="edit" data-i="'+a.indexOf(r)+'">改客户资料</button><button class="del" data-a="del" data-i="'+a.indexOf(r)+'">删除</button></div>';
       box.appendChild(d);
     });
   }
@@ -507,11 +510,9 @@ grant select, insert, update, delete on public.archive to anon;
     if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制链接';},1500);});}
     else{var i=$('surl');var r=document.createRange();r.selectNodeContents(i);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');b.textContent='已复制';setTimeout(function(){b.textContent='复制链接';},1500);}
   });
-  $('btnSql').addEventListener('click', function(){
-    var sql=document.getElementById('sqlText').value, b=$('btnSql');
-    if(navigator.clipboard){navigator.clipboard.writeText(sql).then(function(){ b.textContent='SQL 已复制，去 Supabase → SQL Editor 粘贴 Run'; setTimeout(function(){b.textContent='建表 SQL（云端未建时点我复制）';},2600); });}
-    else{ document.getElementById('sqlText').select(); document.execCommand('copy'); b.textContent='SQL 已复制'; setTimeout(function(){b.textContent='建表 SQL（云端未建时点我复制）';},2000); }
-  });
+  $('btnSearch').addEventListener('click', function(){ renderList(); $('q').blur(); });
+  $('btnClearQ').addEventListener('click', function(){ $('q').value=''; renderList(); });
+  $('q').addEventListener('keydown', function(e){ if(e.key==='Enter'){ renderList(); $('q').blur(); } });
   cloudPing();
 })();
 </script>
