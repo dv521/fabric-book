@@ -83,7 +83,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1215f</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1215g</span></p>
 </header>
 
 <div id="viewList">
@@ -180,14 +180,7 @@ grant select, insert, update, delete on public.archive to anon;
 
   <h2>二、供应商与同行</h2>
   <div class="card">
-    <div class="qh">原供应商在哪</div>
-    <div class="chips">
-      <label class="chip"><input type="radio" name="old" value="平湖"><span>平湖</span></label>
-      <label class="chip"><input type="radio" name="old" value="盛泽"><span>盛泽</span></label>
-      <label class="chip"><input type="radio" name="old" value="柯桥"><span>柯桥</span></label>
-      <label class="chip"><input type="radio" name="old" value="广东"><span>广东</span></label>
-      <label class="chip"><input type="radio" name="old" value="其他／不清楚"><span>其他／不清楚</span></label>
-    </div>
+    <div class="row"><label>原供应商</label><input type="text" id="oldtxt" placeholder="现在从哪家拿货（如 晋江／杭州／平湖）"></div>
     <div class="row"><label>异业</label><input type="text" id="other" placeholder="辅料／羽绒厂"></div>
     <div class="row"><label>相似同行</label><input type="text" id="peer" placeholder="同类档口"></div>
     <div class="row"><label>同行朋友</label><input type="text" id="friend" placeholder="共同认识的人"></div>
@@ -271,7 +264,7 @@ grant select, insert, update, delete on public.archive to anon;
 (function(){
   var $=function(i){return document.getElementById(i);};
   var KEY='visit_archive_v1';
-  var TEXT=['cust','owner','tel','addr1','addr2','geo','hukou','birth','hobby2','car','me','other','peer','friend','studio','sampleno','bulkno','v24','v25','v26','vtext','vdate'];
+  var TEXT=['cust','owner','tel','addr1','addr2','geo','hukou','birth','hobby2','car','me','oldtxt','other','peer','friend','studio','sampleno','bulkno','v24','v25','v26','vtext','vdate'];
   var CHIP=['style','hobby','old','sample','has','stock','visit','next'];
   function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
@@ -285,7 +278,7 @@ grant select, insert, update, delete on public.archive to anon;
     function subseq(text,q){ var i=0; for(var k=0;k<text.length&&i<q.length;k++){ if(text[k]===q[i]) i++; } return i===q.length; }
     function hit(r){
       // 全字段模糊：拆词，每个词要么是子串，要么是顺序子序列（如「五德9」命中「五德1幢9层」）
-      var bag=[r.cust,r.owner,r.tel,r.addr1,r.addr2,r.style,r.has,r.old,r.hobby,r.hobby2,r.sampleno,r.bulkno,r.studio,r.note,r.peer,r.friend,r.other,r.me]
+      var bag=[r.cust,r.owner,r.tel,r.addr1,r.addr2,r.style,r.has,r.oldtxt,r.old,r.hobby,r.hobby2,r.sampleno,r.bulkno,r.studio,r.note,r.peer,r.friend,r.other,r.me]
         .concat((r.visits||[]).map(function(v){return v.text||'';})).join(' ').toLowerCase();
       var toks=kw.split(/\s+/).filter(Boolean);
       for(var i=0;i<toks.length;i++){
@@ -360,7 +353,7 @@ grant select, insert, update, delete on public.archive to anon;
     if(r.geo) L.push('定位 '+r.geo);
     L.push('风格 '+v('style')+'｜户籍 '+v('hukou')+'｜出生 '+v('birth'));
     L.push('爱好 '+v('hobby')+(r.hobby2?('／'+r.hobby2):'')+'｜车辆 '+v('car'));
-    L.push('原供应商 '+v('old')+'｜异业 '+v('other'));
+    L.push('原供应商 '+v('oldtxt')+'｜异业 '+v('other'));
     L.push('相似同行 '+v('peer')+'｜同行朋友 '+v('friend'));
     L.push('合作工作室 '+v('studio')+'｜调样 '+v('sample')+(r.sampleno?('（样布编号 '+r.sampleno+'）'):''));
     L.push('合作 '+v('has')+(r.bulkno?('（大货布编 '+r.bulkno+'）'):'')+'｜库存 '+v('stock'));
@@ -401,7 +394,7 @@ grant select, insert, update, delete on public.archive to anon;
     var lines=[head.join(',')];
     a.forEach(function(r){
       var n=(r.visits||[]).length, last=(r.visits||[])[n-1]||{};
-      var row=[r.cust,r.owner,r.tel,r.addr1,r.addr2,r.geo,r.style,r.hukou,r.birth,r.hobby,r.hobby2,r.car,r.old,r.other,r.peer,r.friend,r.studio,r.sample,r.sampleno,r.has,r.bulkno,r.stock,r.v24,r.v25,r.v26,n,last.date||'',last.text||'',last.next||r.lastNext||'',r.me];
+      var row=[r.cust,r.owner,r.tel,r.addr1,r.addr2,r.geo,r.style,r.hukou,r.birth,r.hobby,r.hobby2,r.car,(r.oldtxt||r.old||''),r.other,r.peer,r.friend,r.studio,r.sample,r.sampleno,r.has,r.bulkno,r.stock,r.v24,r.v25,r.v26,n,last.date||'',last.text||'',last.next||r.lastNext||'',r.me];
       lines.push(row.map(function(x){ x=String(x==null?'':x); return /[",\n]/.test(x)?('"'+x.replace(/"/g,'""')+'"'):x; }).join(','));
     });
     return lines.join('\r\n');
