@@ -100,7 +100,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216j</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216k</span></p>
 </header>
 
 <div id="viewList">
@@ -383,7 +383,7 @@ grant select, insert, update, delete on public.archive to anon;
     h+='<tr><td class="lb">调样情况</td><td colspan="2">'+e(r.sample)+'</td><td class="lb">同行朋友</td><td colspan="3">'+e(r.friend)+'</td></tr>';
     h+='<tr><td class="lb">客户户籍</td><td colspan="2">'+e(r.hukou)+'</td><td class="lb">有无合作</td><td colspan="3">'+e(r.has)+'</td></tr>';
     h+='<tr><td class="lb">合作工作室</td><td colspan="2">'+e(r.studio)+'</td><td class="lb">客户爱好</td><td colspan="3">'+e(r.hobby2||r.hobby)+'</td></tr>';
-    h+='<tr><td class="lb">体量</td><td class="lb">24年</td><td>'+e(r.v24)+'</td><td class="lb">25年</td><td>'+e(r.v25)+'</td><td class="lb">26年（预计）</td><td>'+e(r.v26)+'</td></tr>';
+    h+='<tr><td class="lb">体量</td><td class="lb">前年</td><td>'+e(r.v24)+'</td><td class="lb">去年</td><td>'+e(r.v25)+'</td><td class="lb">今年预计</td><td>'+e(r.v26)+'</td></tr>';
     h+='<tr><td class="lb">出生年月（属相）</td><td>'+e(r.birth)+'</td><td class="lb">客户车辆</td><td colspan="2">'+e(r.car)+'</td><td class="lb">有无库存</td><td>'+e(r.stock)+'</td></tr>';
     var vs=r.visits||[];
     if(!vs.length){
