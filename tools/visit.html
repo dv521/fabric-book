@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#f4f8fb">
-<title>客户拜访记录表 · 手机版｜dv面料手记</title>
+<title>客户电子档案库 · 手机版｜dv面料手记</title>
 <style>
 :root{--ink:#111d27;--paper:#f4f8fb;--blue:#2f8fb5;--grey:#7c8a97;--line:#e3ebf2}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -34,14 +34,30 @@ h2{font-size:13px;color:var(--grey);letter-spacing:.07em;margin:0 0 10px;font-we
 textarea{width:100%;min-height:92px;padding:10px;border:1px solid #cfdde9;border-radius:10px;font:inherit;font-size:14.5px;background:#fff;resize:vertical}
 button.primary{display:block;width:100%;margin:12px 0 8px;padding:14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:600 16px/1.2 inherit}
 button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid #cfdde9;border-radius:12px;background:#fff;color:#2b2620;font:600 14px/1.2 inherit}
+.tips{background:#fff8ee;border:1px solid #f0dfc4;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:13.6px;color:#7a5b23}
+.search{display:flex;gap:8px;margin-bottom:12px}
+.search input{flex:1 1 auto;min-width:0;padding:12px 14px;border:1px solid #cfdde9;border-radius:12px;font:inherit;font-size:15px;background:#fff}
+.search button{flex:0 0 auto;border:0;border-radius:12px;padding:12px 16px;background:var(--blue);color:#fff;font:600 14px/1.2 inherit}
+.list .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.list .item .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.list .item .nm{font-weight:700;font-size:15.5px}
+.list .item .tag{font-size:12px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.agg{background:#e6f4ec;color:#1a6b3c}
+.tag.talk{background:#fff3e0;color:#a15c00}
+.tag.no{background:#f0f3f6;color:#6c7a88}
+.list .item .meta{font-size:13px;color:#54636f;margin-top:4px;line-height:1.6}
+.list .item .act{display:flex;gap:8px;margin-top:8px}
+.list .item .act button{flex:1;border:1px solid #cfdde9;background:#fff;border-radius:9px;padding:9px;font:inherit;font-size:13.5px;color:#12556f}
+.list .item .act button.del{color:#a83232;border-color:#f0d6d6}
+.empty{color:var(--grey);font-size:13.5px;padding:10px 2px}
+.formwrap{display:none}
+.formwrap.on{display:block}
+.bar{position:sticky;top:0;z-index:50;background:rgba(244,248,251,.96);padding:8px 0;backdrop-filter:blur(6px);display:flex;gap:8px}
+.bar button{flex:1;border:1px solid #cfdde9;border-radius:10px;padding:11px;background:#fff;font:600 14px/1.2 inherit;color:#2b2620}
+.bar button.go{background:var(--blue);border-color:var(--blue);color:#fff}
 .out{display:none;background:#0f1c26;color:#e9f2f8;border-radius:14px;padding:14px;margin:12px 0}
 .out.on{display:block}
 .out pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.65 inherit;margin:0}
-.out .t{font-size:13px;color:#9fb6c6;margin-bottom:8px}
-.tips{background:#fff8ee;border:1px solid #f0dfc4;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:13.6px;color:#7a5b23}
-.recs{font-size:13.5px;color:#3f4b57}
-.recs .r{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed #e6eef4}
-.recs .r button{border:1px solid #cfdde9;background:#fff;border-radius:8px;padding:4px 10px;font:inherit;font-size:12.5px;color:#12556f}
 .qrrow{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:18px 0 8px}
 .qrcell{margin:0;text-align:center}
 .qrcell img{width:86px;height:86px;border-radius:10px;border:1px solid #e6eef4;object-fit:cover;display:block}
@@ -52,139 +68,157 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
 .share-box.on{display:block}
 .share-box .u{word-break:break-all;color:#12556f;background:#f4f9fc;border-radius:8px;padding:8px 10px}
 .share-box .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:18px;color:#7c8a97}
+textarea.io{min-height:120px;font-size:12.5px}
 @media(max-width:400px){.row label{flex:0 0 80px}.row.num input.small{flex:0 0 58px;width:58px}}
-@media print{.tool-share,.share-box{display:none!important}body{background:#fff}.qrrow{gap:3mm;justify-content:flex-start}.qrcell img{width:10mm;height:10mm;border-radius:0}}
+@media print{.tool-share,.share-box,.bar,.search{display:none!important}body{background:#fff}}
 </style>
 </head>
 <body>
 <a class="tool-share" href="javascript:void(0)" id="btnShare">分享</a>
 <div class="wrap">
 <header>
-  <h1>客户拜访记录表 · 手机版</h1>
-  <p>照纸质表 22 格 · 三次拜访逐次累积 · 出简报可复制</p>
+  <h1>客户电子档案库</h1>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机</p>
 </header>
 
-<div class="tips"><b>怎么填：</b>点选为主（有无合作、库存、第几次、下一步）；文字只写必须的（客户名、地址、供应商、拜访内容）。每次去只加一条「本次拜访」。</div>
-
-<h2>一、客户档案</h2>
-<div class="card">
-  <div class="row"><label>客户</label><input type="text" id="cust" placeholder="档口／公司名"></div>
-  <div class="row"><label>负责人</label><input type="text" id="owner" placeholder="姓名"></div>
-  <div class="row"><label>电话</label><input type="tel" id="tel" inputmode="tel" placeholder="手机／微信"></div>
-  <div class="row"><label>公司地址</label><input type="text" id="addr1" placeholder="公司／工作室地址"></div>
-  <div class="row"><label>档口地址</label><input type="text" id="addr2" placeholder="市场＋楼层＋铺号"></div>
-  <div class="row"><label>定位</label><input type="text" id="geo" placeholder="点右侧按钮取当前位置"><a href="javascript:void(0)" id="btnGeo" style="flex:0 0 auto;margin-left:8px;padding:8px 14px;border-radius:999px;background:#2f8fb5;color:#fff;text-decoration:none;font-size:13.5px;white-space:nowrap">取位置</a></div>
-  <div class="row" id="geoRow" style="display:none"><label>地图</label><a id="geoLink" href="#" target="_blank" rel="noopener" style="color:#12556f;font-size:13.5px">在地图里打开 ↗</a></div>
-  <div class="qh">风格（选一个）</div>
-  <div class="chips">
-    <label class="chip"><input type="radio" name="style" value="通勤"><span>通勤</span></label>
-    <label class="chip"><input type="radio" name="style" value="街头／潮牌"><span>街头／潮牌</span></label>
-    <label class="chip"><input type="radio" name="style" value="轻奢"><span>轻奢</span></label>
-    <label class="chip"><input type="radio" name="style" value="户外"><span>户外</span></label>
-    <label class="chip"><input type="radio" name="style" value="童装"><span>童装</span></label>
-    <label class="chip"><input type="radio" name="style" value="其他"><span>其他</span></label>
+<div id="viewList">
+  <div class="tips"><b>怎么用：</b>① 第一次见客户 → 点「＋ 新增客户」填表 → 保存；② 以后每次拜访 → 在档案里点「继续拜访」，只填本次内容，自动回填并累积到该户；③ 每天或每周点一次「导出 CSV」发自己微信存档（换手机用「导入」恢复）。</div>
+  <div class="search">
+    <input type="text" id="q" placeholder="搜客户名 / 负责人 / 电话">
+    <button id="btnNew">＋ 新增</button>
   </div>
-  <div class="row"><label>客户户籍</label><input type="text" id="hukou" placeholder="籍贯（拉近关系用）"></div>
-  <div class="row"><label>出生年月</label><input type="text" id="birth" placeholder="如 1988.06（属龙）"></div>
-  <div class="qh">爱好（选一个）</div>
-  <div class="chips">
-    <label class="chip"><input type="radio" name="hobby" value="喝茶"><span>喝茶</span></label>
-    <label class="chip"><input type="radio" name="hobby" value="钓鱼"><span>钓鱼</span></label>
-    <label class="chip"><input type="radio" name="hobby" value="健身"><span>健身</span></label>
-    <label class="chip"><input type="radio" name="hobby" value="麻将"><span>麻将</span></label>
-    <label class="chip"><input type="radio" name="hobby" value="咖啡"><span>咖啡</span></label>
-    <label class="chip"><input type="radio" name="hobby" value="旅游"><span>旅游</span></label>
-    <label class="chip"><input type="radio" name="hobby" value="其他"><span>其他</span></label>
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <button class="ghost" id="btnCSV" style="margin:0">导出 CSV</button>
+    <button class="ghost" id="btnJSON" style="margin:0">备份 / 导入</button>
   </div>
-  <div class="row"><label>爱好（填）</label><input type="text" id="hobby2" placeholder="没在上面就写这里"></div>
-  <div class="row"><label>客户车辆</label><input type="text" id="car" placeholder="车型（看实力）"></div>
-  <div class="row"><label>业务员</label><input type="text" id="me" placeholder="填表人"></div>
+  <div class="list" id="list"></div>
+  <div id="importBox" style="display:none" class="card">
+    <div class="qh">备份 / 导入（粘贴 JSON 后点导入）</div>
+    <textarea class="io" id="ioText" placeholder="导出的 JSON 会显示在这里，也可以粘贴进来恢复"></textarea>
+    <button class="ghost" id="btnImport">导入这段 JSON</button>
+    <button class="ghost" id="btnCloseIO">收起</button>
+  </div>
+  <p class="note">数据只存这台手机的浏览器（localStorage），不上传服务器——和扫楼表一样；换手机、清缓存会丢，所以每天导出一次 CSV / JSON 发到微信收藏。微信内置浏览器与手机浏览器存储不互通，别在微信里填。</p>
 </div>
 
-<h2>二、供应商与同行</h2>
-<div class="card">
-  <div class="qh">原供应商在哪</div>
-  <div class="chips">
-    <label class="chip"><input type="radio" name="old" value="平湖"><span>平湖</span></label>
-    <label class="chip"><input type="radio" name="old" value="盛泽"><span>盛泽</span></label>
-    <label class="chip"><input type="radio" name="old" value="柯桥"><span>柯桥</span></label>
-    <label class="chip"><input type="radio" name="old" value="广东"><span>广东</span></label>
-    <label class="chip"><input type="radio" name="old" value="其他／不清楚"><span>其他／不清楚</span></label>
+<div class="formwrap" id="viewForm">
+  <div class="bar">
+    <button id="btnBack">← 返回档案库</button>
+    <button class="go" id="btnSave">保存到档案</button>
   </div>
-  <div class="row"><label>异业</label><input type="text" id="other" placeholder="辅料／羽绒厂"></div>
-  <div class="row"><label>相似同行</label><input type="text" id="peer" placeholder="同类档口"></div>
-  <div class="row"><label>同行朋友</label><input type="text" id="friend" placeholder="共同认识的人"></div>
-  <div class="row"><label>合作工作室</label><input type="text" id="studio" placeholder="设计工作室"></div>
-  <div class="qh">调样情况</div>
-  <div class="chips">
-    <label class="chip"><input type="radio" name="sample" value="没调过"><span>没调过</span></label>
-    <label class="chip"><input type="radio" name="sample" value="调过 1 次"><span>调过 1 次</span></label>
-    <label class="chip"><input type="radio" name="sample" value="调过多次"><span>调过多次</span></label>
+
+  <h2>一、客户档案</h2>
+  <div class="card">
+    <div class="row"><label>客户</label><input type="text" id="cust" placeholder="档口／公司名（档案标题）"></div>
+    <div class="row"><label>负责人</label><input type="text" id="owner" placeholder="姓名"></div>
+    <div class="row"><label>电话</label><input type="tel" id="tel" inputmode="tel" placeholder="手机／微信"></div>
+    <div class="row"><label>公司地址</label><input type="text" id="addr1" placeholder="公司／工作室地址"></div>
+    <div class="row"><label>档口地址</label><input type="text" id="addr2" placeholder="市场＋楼层＋铺号"></div>
+    <div class="row"><label>定位</label><input type="text" id="geo" placeholder="点右侧按钮取当前位置"><a href="javascript:void(0)" id="btnGeo" style="flex:0 0 auto;margin-left:8px;padding:8px 14px;border-radius:999px;background:#2f8fb5;color:#fff;text-decoration:none;font-size:13.5px;white-space:nowrap">取位置</a></div>
+    <div class="row" id="geoRow" style="display:none"><label>地图</label><a id="geoLink" href="#" target="_blank" rel="noopener" style="color:#12556f;font-size:13.5px">在地图里打开 ↗</a></div>
+    <div class="qh">风格（选一个）</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="style" value="通勤"><span>通勤</span></label>
+      <label class="chip"><input type="radio" name="style" value="街头／潮牌"><span>街头／潮牌</span></label>
+      <label class="chip"><input type="radio" name="style" value="轻奢"><span>轻奢</span></label>
+      <label class="chip"><input type="radio" name="style" value="户外"><span>户外</span></label>
+      <label class="chip"><input type="radio" name="style" value="童装"><span>童装</span></label>
+      <label class="chip"><input type="radio" name="style" value="其他"><span>其他</span></label>
+    </div>
+    <div class="row"><label>客户户籍</label><input type="text" id="hukou" placeholder="籍贯（拉近关系用）"></div>
+    <div class="row"><label>出生年月</label><input type="text" id="birth" placeholder="如 1988.06（属龙）"></div>
+    <div class="qh">爱好（选一个）</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="hobby" value="喝茶"><span>喝茶</span></label>
+      <label class="chip"><input type="radio" name="hobby" value="钓鱼"><span>钓鱼</span></label>
+      <label class="chip"><input type="radio" name="hobby" value="健身"><span>健身</span></label>
+      <label class="chip"><input type="radio" name="hobby" value="麻将"><span>麻将</span></label>
+      <label class="chip"><input type="radio" name="hobby" value="咖啡"><span>咖啡</span></label>
+      <label class="chip"><input type="radio" name="hobby" value="旅游"><span>旅游</span></label>
+      <label class="chip"><input type="radio" name="hobby" value="其他"><span>其他</span></label>
+    </div>
+    <div class="row"><label>爱好（填）</label><input type="text" id="hobby2" placeholder="没在上面就写这里"></div>
+    <div class="row"><label>客户车辆</label><input type="text" id="car" placeholder="车型（看实力）"></div>
+    <div class="row"><label>业务员</label><input type="text" id="me" placeholder="填表人"></div>
   </div>
-  <div class="row"><label>样布编号</label><input type="text" id="sampleno" placeholder="样布／色卡编号"></div>
+
+  <h2>二、供应商与同行</h2>
+  <div class="card">
+    <div class="qh">原供应商在哪</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="old" value="平湖"><span>平湖</span></label>
+      <label class="chip"><input type="radio" name="old" value="盛泽"><span>盛泽</span></label>
+      <label class="chip"><input type="radio" name="old" value="柯桥"><span>柯桥</span></label>
+      <label class="chip"><input type="radio" name="old" value="广东"><span>广东</span></label>
+      <label class="chip"><input type="radio" name="old" value="其他／不清楚"><span>其他／不清楚</span></label>
+    </div>
+    <div class="row"><label>异业</label><input type="text" id="other" placeholder="辅料／羽绒厂"></div>
+    <div class="row"><label>相似同行</label><input type="text" id="peer" placeholder="同类档口"></div>
+    <div class="row"><label>同行朋友</label><input type="text" id="friend" placeholder="共同认识的人"></div>
+    <div class="row"><label>合作工作室</label><input type="text" id="studio" placeholder="设计工作室"></div>
+    <div class="qh">调样情况</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="sample" value="没调过"><span>没调过</span></label>
+      <label class="chip"><input type="radio" name="sample" value="调过 1 次"><span>调过 1 次</span></label>
+      <label class="chip"><input type="radio" name="sample" value="调过多次"><span>调过多次</span></label>
+    </div>
+    <div class="row"><label>样布编号</label><input type="text" id="sampleno" placeholder="样布／色卡编号"></div>
+  </div>
+
+  <h2>三、生意体量</h2>
+  <div class="card">
+    <div class="qh">有无合作</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="has" value="有合作"><span>有合作</span></label>
+      <label class="chip"><input type="radio" name="has" value="在谈"><span>在谈</span></label>
+      <label class="chip"><input type="radio" name="has" value="没有"><span>没有</span></label>
+    </div>
+    <div class="row"><label>大货布编</label><input type="text" id="bulkno" placeholder="大货布号／缸号"></div>
+    <div class="qh">有无库存</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="stock" value="有库存"><span>有库存</span></label>
+      <label class="chip"><input type="radio" name="stock" value="无库存"><span>无库存</span></label>
+      <label class="chip"><input type="radio" name="stock" value="不清楚"><span>不清楚</span></label>
+    </div>
+    <div class="qh">体量（万元 ／ 米）</div>
+    <div class="row num"><label>前年</label><input type="number" id="v24" inputmode="numeric" placeholder="万"><span>／</span><input type="number" id="v24b" class="small" inputmode="numeric" placeholder="米"></div>
+    <div class="row num"><label>去年</label><input type="number" id="v25" inputmode="numeric" placeholder="万"><span>／</span><input type="number" id="v25b" class="small" inputmode="numeric" placeholder="米"></div>
+    <div class="row num"><label>今年预计</label><input type="number" id="v26" inputmode="numeric" placeholder="万"><span>／</span><input type="number" id="v26b" class="small" inputmode="numeric" placeholder="米"></div>
+  </div>
+
+  <h2>四、本次拜访</h2>
+  <div class="card">
+    <div class="qh">第几次</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="visit" value="第一次"><span>第一次</span></label>
+      <label class="chip"><input type="radio" name="visit" value="第二次"><span>第二次</span></label>
+      <label class="chip"><input type="radio" name="visit" value="第三次"><span>第三次</span></label>
+      <label class="chip"><input type="radio" name="visit" value="第四次及以后"><span>第四次+</span></label>
+    </div>
+    <div class="row"><label>日期</label><input type="date" id="vdate"></div>
+    <div class="qh">拜访内容（聊了什么、拿了什么、对方反应）</div>
+    <textarea id="vtext" placeholder="例：橱窗 15D 轻薄款，摸两块样；说现在用盛泽 14 块，怕交期；留 15D34F 一块，加了微信"></textarea>
+    <div class="qh">下一步</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="next" value="留了样"><span>留了样</span></label>
+      <label class="chip"><input type="radio" name="next" value="加了微信"><span>加了微信</span></label>
+      <label class="chip"><input type="radio" name="next" value="发色卡"><span>发色卡</span></label>
+      <label class="chip"><input type="radio" name="next" value="约了时间"><span>约了时间</span></label>
+      <label class="chip"><input type="radio" name="next" value="没进展"><span>没进展</span></label>
+    </div>
+  </div>
+
+  <button class="primary" id="btnSave2">保存到档案</button>
+  <div class="out" id="out">
+    <pre id="txt"></pre>
+    <button class="ghost" id="copy" style="margin-top:10px">复制这份简报</button>
+  </div>
 </div>
 
-<h2>三、生意体量</h2>
-<div class="card">
-  <div class="qh">有无合作</div>
-  <div class="chips">
-    <label class="chip"><input type="radio" name="has" value="有合作"><span>有合作</span></label>
-    <label class="chip"><input type="radio" name="has" value="在谈"><span>在谈</span></label>
-    <label class="chip"><input type="radio" name="has" value="没有"><span>没有</span></label>
-  </div>
-  <div class="row"><label>大货布编</label><input type="text" id="bulkno" placeholder="大货布号／缸号"></div>
-  <div class="qh">有无库存</div>
-  <div class="chips">
-    <label class="chip"><input type="radio" name="stock" value="有库存"><span>有库存</span></label>
-    <label class="chip"><input type="radio" name="stock" value="无库存"><span>无库存</span></label>
-    <label class="chip"><input type="radio" name="stock" value="不清楚"><span>不清楚</span></label>
-  </div>
-  <div class="qh">体量（万元 ／ 米）</div>
-  <div class="row num"><label>前年</label><input type="number" id="v24" inputmode="numeric" placeholder="万"><span>／</span><input type="number" id="v24b" class="small" inputmode="numeric" placeholder="米"></div>
-  <div class="row num"><label>去年</label><input type="number" id="v25" inputmode="numeric" placeholder="万"><span>／</span><input type="number" id="v25b" class="small" inputmode="numeric" placeholder="米"></div>
-  <div class="row num"><label>今年预计</label><input type="number" id="v26" inputmode="numeric" placeholder="万"><span>／</span><input type="number" id="v26b" class="small" inputmode="numeric" placeholder="米"></div>
-</div>
-
-<h2>四、本次拜访</h2>
-<div class="card">
-  <div class="qh">第几次</div>
-  <div class="chips">
-    <label class="chip"><input type="radio" name="visit" value="第一次"><span>第一次</span></label>
-    <label class="chip"><input type="radio" name="visit" value="第二次"><span>第二次</span></label>
-    <label class="chip"><input type="radio" name="visit" value="第三次"><span>第三次</span></label>
-    <label class="chip"><input type="radio" name="visit" value="第四次及以后"><span>第四次+</span></label>
-  </div>
-  <div class="row"><label>日期</label><input type="date" id="vdate"></div>
-  <div class="qh">拜访内容（聊了什么、拿了什么、对方反应）</div>
-  <textarea id="vtext" placeholder="例：橱窗 15D 轻薄款，摸两块样；说现在用盛泽 14 块，怕交期；留 15D34F 一块，加了微信"></textarea>
-  <div class="qh">下一步</div>
-  <div class="chips">
-    <label class="chip"><input type="radio" name="next" value="留了样"><span>留了样</span></label>
-    <label class="chip"><input type="radio" name="next" value="加了微信"><span>加了微信</span></label>
-    <label class="chip"><input type="radio" name="next" value="发色卡"><span>发色卡</span></label>
-    <label class="chip"><input type="radio" name="next" value="约了时间"><span>约了时间</span></label>
-    <label class="chip"><input type="radio" name="next" value="没进展"><span>没进展</span></label>
-  </div>
-</div>
-
-<button class="primary" id="run">生成拜访简报</button>
-<button class="ghost" id="save">存档（合并到该客户）</button>
-
-<div class="out" id="out">
-  <div class="t">复制发给自己微信 ／ 贴进客户档案</div>
-  <pre id="txt"></pre>
-  <button class="ghost" id="copy" style="margin-top:10px">复制简报</button>
-</div>
-
-<h2>五、本地客户档案</h2>
-<div class="card"><div class="recs" id="recs">还没有档案。</div></div>
-<button class="ghost" id="clear" style="margin:0 0 12px">清空本机档案</button>
-<p class="note">数据只存本机浏览器（localStorage），不上传；换手机或清缓存会丢。重要客户请复制简报另存。微信内置浏览器与 Safari 存储不互通——建议用手机浏览器打开再加到桌面。</p>
-
-<div class="qrrow">
+<div class="qrrow" id="qr">
   <figure class="qrcell"><img src="../assets/img/wechat-qr.jpg?v=3" alt="微信二维码：TT纺织 窦金龙"><figcaption>微信 · 窦金龙</figcaption></figure>
   <figure class="qrcell"><img src="../assets/img/douyin-qr.jpg?v=3" alt="抖音二维码" style="border-radius:50%"><figcaption>抖音</figcaption></figure>
-  <figure class="qrcell"><img src="../assets/img/xhs-qr.jpg?v=2" alt="小红书二维码" style="border-radius:6px"><figcaption>小红书</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/xhs-qr.jpg?v=3" alt="小红书二维码" style="border-radius:6px"><figcaption>小红书</figcaption></figure>
 </div>
 <div class="foot">dv面料手记 · TT纺织 窦金龙 · 微信 dv13588355444</div>
 </div>
@@ -199,78 +233,178 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
 <script>
 (function(){
   var $=function(i){return document.getElementById(i);};
-  function v(id){return ($(id).value||'').trim();}
-  function pick(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
+  var KEY='visit_archive_v1';
+  var TEXT=['cust','owner','tel','addr1','addr2','geo','hukou','birth','hobby2','car','me','other','peer','friend','studio','sampleno','bulkno','v24','v24b','v25','v25b','v26','v26b','vtext','vdate'];
+  var CHIP=['style','hobby','old','sample','has','stock','visit','next'];
   function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
-  $('vdate').value=today();
-  // 位置：取一次经纬度，写入定位字段并给地图链接
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
+  function save(a){localStorage.setItem(KEY,JSON.stringify(a));}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  // ---------- 列表 ----------
+  function renderList(){
+    var a=load(), kw=($('q').value||'').trim().toLowerCase(), box=$('list');
+    if(!a.length){ box.innerHTML='<div class="empty">还没有客户档案。点右上「＋ 新增」建第一户。</div>'; return; }
+    var rows=a.filter(function(r){
+      if(!kw) return true;
+      return [r.cust,r.owner,r.tel,r.addr2].join(' ').toLowerCase().indexOf(kw)>=0;
+    });
+    if(!rows.length){ box.innerHTML='<div class="empty">没有匹配「'+esc(kw)+'」的客户。</div>'; return; }
+    box.innerHTML='';
+    rows.forEach(function(r){
+      var n=(r.visits||[]).length, last=(r.visits||[])[n-1]||{};
+      var has=r.has||'';
+      var tag=has==='有合作'?'<span class="tag agg">有合作</span>':(has==='在谈'?'<span class="tag talk">在谈</span>':'<span class="tag no">'+(has||'未填')+'</span>');
+      var d=document.createElement('div'); d.className='item';
+      d.innerHTML='<div class="top"><span class="nm">'+esc(r.cust||'未填')+'</span>'+tag+'</div>'
+        +'<div class="meta">负责人 '+(esc(r.owner)||'—')+'　'+(esc(r.tel)||'—')+'<br>'
+        +'拜访 '+n+' 次'+(last.date?('　最近 '+esc(last.date)):'')+(last.which?('（'+esc(last.which)+'）'):'')
+        +'<br>下一步 '+(esc(last.next)||'—')+'　'+(esc(r.style)||'')+'</div>'
+        +'<div class="act"><button data-a="open" data-i="'+a.indexOf(r)+'">继续拜访</button><button data-a="edit" data-i="'+a.indexOf(r)+'">改档案</button><button class="del" data-a="del" data-i="'+a.indexOf(r)+'">删除</button></div>';
+      box.appendChild(d);
+    });
+  }
+  $('list').addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var i=parseInt(b.getAttribute('data-i'),10), a=load(), act=b.getAttribute('data-a');
+    if(act==='del'){
+      if(confirm('删除「'+(a[i].cust||'')+'」的全部档案和拜访记录？不可恢复')){ a.splice(i,1); save(a); renderList(); }
+      return;
+    }
+    openForm(a[i], act==='open');
+  });
+
+  // ---------- 表单 ----------
+  function setChip(name,val){
+    var els=document.querySelectorAll('input[name="'+name+'"]');
+    [].forEach.call(els,function(el){ el.checked = (el.value===val); });
+  }
+  function clearChip(name){ setChip(name,''); }
+  function openForm(rec, visitMode){
+    var r=rec||{};
+    TEXT.forEach(function(id){ $(id).value = r[id]||''; });
+    CHIP.forEach(function(n){ setChip(n, r[n]||''); });
+    if(visitMode){ $('vdate').value=today(); $('vtext').value=''; clearChip('visit'); clearChip('next'); }
+    if(!$('vdate').value) $('vdate').value=today();
+    $('out').classList.remove('on'); $('txt').textContent='';
+    window.__editing = r.cust||'';
+    $('viewList').style.display='none'; $('viewForm').classList.add('on');
+    window.scrollTo(0,0);
+  }
+  function closeForm(){ $('viewForm').classList.remove('on'); $('viewList').style.display='block'; renderList(); window.scrollTo(0,0); }
+  $('btnBack').addEventListener('click', closeForm);
+  $('btnNew').addEventListener('click', function(){ openForm(null,true); });
+
+  function collect(){
+    var r={visits:[]};
+    TEXT.forEach(function(id){ r[id]=($(id).value||'').trim(); });
+    CHIP.forEach(function(n){ var e=document.querySelector('input[name="'+n+'"]:checked'); r[n]=e?e.value:''; });
+    return r;
+  }
+  function brief(r){
+    var v=function(x){return r[x]||'—';};
+    var L=[];
+    L.push('【客户档案】'+v('cust')+(r.visits&&r.visits.length?('　最近拜访 '+(r.visits[r.visits.length-1].date||'')):''));
+    L.push('负责人 '+v('owner')+'　电话 '+v('tel'));
+    L.push('公司地址 '+v('addr1'));
+    L.push('档口地址 '+v('addr2'));
+    if(r.geo) L.push('定位 '+r.geo);
+    L.push('风格 '+v('style')+'｜户籍 '+v('hukou')+'｜出生 '+v('birth'));
+    L.push('爱好 '+v('hobby')+(r.hobby2?('／'+r.hobby2):'')+'｜车辆 '+v('car'));
+    L.push('原供应商 '+v('old')+'｜异业 '+v('other'));
+    L.push('相似同行 '+v('peer')+'｜同行朋友 '+v('friend'));
+    L.push('合作工作室 '+v('studio')+'｜调样 '+v('sample')+(r.sampleno?('（样布编号 '+r.sampleno+'）'):''));
+    L.push('合作 '+v('has')+(r.bulkno?('（大货布编 '+r.bulkno+'）'):'')+'｜库存 '+v('stock'));
+    L.push('体量 前年 '+(r.v24||'—')+'万/'+(r.v24b||'—')+'米｜去年 '+(r.v25||'—')+'万/'+(r.v25b||'—')+'米｜今年预计 '+(r.v26||'—')+'万/'+(r.v26b||'—')+'米');
+    if(r.visits&&r.visits.length){
+      r.visits.forEach(function(x,i){
+        L.push('拜访'+(i+1)+(x.which?('·'+x.which):'')+(x.date?(' '+x.date):'')+'：'+(x.text||'—')+(x.next?('　下一步 '+x.next):''));
+      });
+    }
+    L.push('业务员 '+v('me'));
+    return L.join('\n');
+  }
+
+  function doSave(){
+    var r=collect();
+    if(!r.cust){ alert('请先填「客户」名称（档案标题）'); return; }
+    var a=load(), idx=-1;
+    a.forEach(function(x,i){ if(x.cust===r.cust) idx=i; });
+    var prev = idx>=0 ? a[idx] : null;
+    r.visits = prev&&prev.visits ? prev.visits.slice() : [];
+    if(r.vtext){ r.visits.push({date:r.vdate||today(), which:r.visit||'', text:r.vtext, next:r.next||''}); }
+    r.lastNext = r.next||'';
+    if(idx>=0) a[idx]=r; else a.unshift(r);
+    save(a);
+    $('txt').textContent=brief(r); $('out').classList.add('on');
+    window.scrollTo({top:$('out').offsetTop-60,behavior:'smooth'});
+    $('btnSave').textContent='已保存'; setTimeout(function(){$('btnSave').textContent='保存到档案';},1500);
+  }
+  $('btnSave').addEventListener('click', doSave);
+  $('btnSave2').addEventListener('click', doSave);
+  $('q').addEventListener('input', renderList);
+
+  // ---------- 导出 / 导入 ----------
+  function csv(){
+    var a=load(), head=['客户','负责人','电话','公司地址','档口地址','定位','风格','户籍','出生','爱好','爱好补充','车辆','原供应商','异业','相似同行','同行朋友','合作工作室','调样情况','样布编号','有无合作','大货布编','库存','前年万','前年米','去年万','去年米','今年预计万','今年预计米','拜访次数','最后一次日期','最后一次内容','下一步','业务员'];
+    var lines=[head.join(',')];
+    a.forEach(function(r){
+      var n=(r.visits||[]).length, last=(r.visits||[])[n-1]||{};
+      var row=[r.cust,r.owner,r.tel,r.addr1,r.addr2,r.geo,r.style,r.hukou,r.birth,r.hobby,r.hobby2,r.car,r.old,r.other,r.peer,r.friend,r.studio,r.sample,r.sampleno,r.has,r.bulkno,r.stock,r.v24,r.v24b,r.v25,r.v25b,r.v26,r.v26b,n,last.date||'',last.text||'',last.next||r.lastNext||'',r.me];
+      lines.push(row.map(function(x){ x=String(x==null?'':x); return /[",\n]/.test(x)?('"'+x.replace(/"/g,'""')+'"'):x; }).join(','));
+    });
+    return lines.join('\r\n');
+  }
+  function download(name, text, type){
+    var blob=new Blob(['\ufeff'+text],{type:type||'text/csv;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500);
+  }
+  $('btnCSV').addEventListener('click', function(){
+    if(!load().length){ alert('还没有档案可导出'); return; }
+    var name='客户档案_'+today()+'.csv';
+    download(name, csv());
+    alert('已导出 '+name+'\n若没弹出下载，请长按页面用浏览器打开再试。');
+  });
+  $('btnJSON').addEventListener('click', function(){
+    var box=$('importBox'); box.style.display='block';
+    $('ioText').value=JSON.stringify(load());
+    box.scrollIntoView({behavior:'smooth'});
+  });
+  $('btnCloseIO').addEventListener('click', function(){ $('importBox').style.display='none'; });
+  $('btnImport').addEventListener('click', function(){
+    var t=($('ioText').value||'').trim(); if(!t){ alert('请先把 JSON 贴进来'); return; }
+    try{
+      var arr=JSON.parse(t); if(!Array.isArray(arr)) throw new Error('不是数组');
+      var cur=load(), map={};
+      cur.forEach(function(r){ map[r.cust]=r; });
+      arr.forEach(function(r){ if(r&&r.cust) map[r.cust]=r; });
+      var merged=Object.keys(map).map(function(k){return map[k];});
+      save(merged); renderList(); alert('已导入/合并 '+arr.length+' 户，当前共 '+merged.length+' 户');
+    }catch(e){ alert('导入失败：'+e.message); }
+  });
+
+  // ---------- 定位 ----------
   $('btnGeo').addEventListener('click', function(){
     if(!navigator.geolocation){ $('geo').value='此浏览器不支持定位'; return; }
     $('geo').value='正在定位…';
     navigator.geolocation.getCurrentPosition(function(pos){
       var la=pos.coords.latitude.toFixed(6), ln=pos.coords.longitude.toFixed(6);
       $('geo').value=la+', '+ln+'（±'+Math.round(pos.coords.accuracy)+'m）';
-      $('geoLink').href='https://uri.amap.com/marker?position='+ln+','+la+'&name='+encodeURIComponent('客户位置');
+      $('geoLink').href='https://uri.amap.com/marker?position='+ln+','+la+'&name='+encodeURIComponent($('cust').value||'客户位置');
       $('geoRow').style.display='flex';
     }, function(err){
       $('geo').value='定位失败：'+(err.code===1?'没给权限':(err.code===2?'取不到位置':'超时'));
     }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
   });
-  function vol(a,b){var x=v(a),y=v(b);return (x||'—')+' 万／'+(y||'—')+' 米';}
-  function brief(){
-    var L=[];
-    L.push('【客户拜访】'+(v('cust')||'（未填客户）')+'　'+(v('vdate')||today())+(pick('visit')?(' · '+pick('visit')):''));
-    L.push('负责人 '+(v('owner')||'—')+'　电话 '+(v('tel')||'—'));
-    L.push('公司地址 '+(v('addr1')||'—'));
-    L.push('档口地址 '+(v('addr2')||'—'));
-    if(v('geo')) L.push('定位 '+v('geo'));
-    L.push('风格 '+(pick('style')||'—')+'｜户籍 '+(v('hukou')||'—')+'｜出生 '+(v('birth')||'—'));
-    L.push('爱好 '+(pick('hobby')||'—')+(v('hobby2')?('／'+v('hobby2')):'')+'｜车辆 '+(v('car')||'—'));
-    L.push('原供应商 '+(pick('old')||'—')+'｜异业 '+(v('other')||'—'));
-    L.push('相似同行 '+(v('peer')||'—')+'｜同行朋友 '+(v('friend')||'—'));
-    L.push('合作工作室 '+(v('studio')||'—')+'｜调样情况 '+(pick('sample')||'—')+(v('sampleno')?('（样布编号 '+v('sampleno')+'）'):''));
-    L.push('合作 '+(pick('has')||'—')+(v('bulkno')?('（大货布编 '+v('bulkno')+'）'):'')+'｜库存 '+(pick('stock')||'—'));
-    L.push('体量：前年 '+vol('v24','v24b')+'；去年 '+vol('v25','v25b')+'；今年预计 '+vol('v26','v26b'));
-    L.push('本次拜访内容：'+((($('vtext').value||'').trim())||'—'));
-    L.push('下一步：'+(pick('next')||'—'));
-    L.push('业务员：'+(v('me')||'—'));
-    return L.join('\n');
-  }
-  $('run').addEventListener('click', function(){ $('txt').textContent=brief(); $('out').classList.add('on'); window.scrollTo({top:$('out').offsetTop-40,behavior:'smooth'}); });
+
+  // ---------- 复制 ----------
   $('copy').addEventListener('click', function(){
-    var t=$('txt').textContent,b=$('copy');
-    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制简报';},1500);});}
-    else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();b.textContent='已复制';setTimeout(function(){b.textContent='复制简报';},1500);}
+    var t=$('txt').textContent, b=$('copy');
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制这份简报';},1500);});}
+    else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();b.textContent='已复制';setTimeout(function(){b.textContent='复制这份简报';},1500);}
   });
-  var KEY='visit_records_v2';
-  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
-  function renderRecs(){
-    var a=load(), box=$('recs');
-    if(!a.length){ box.textContent='还没有档案。'; return; }
-    box.innerHTML='';
-    a.forEach(function(r){
-      var d=document.createElement('div'); d.className='r';
-      var b=document.createElement('b'); b.textContent=(r.cust||'未填')+' · 第'+((r.visits||[]).length||1)+'次';
-      var btn=document.createElement('button'); btn.textContent='打开';
-      btn.addEventListener('click',function(){ $('txt').textContent=r.brief||''; $('out').classList.add('on'); window.scrollTo({top:$('out').offsetTop-40,behavior:'smooth'}); });
-      d.appendChild(b); d.appendChild(btn); box.appendChild(d);
-    });
-  }
-  $('save').addEventListener('click', function(){
-    var a=load(), c=v('cust')||'未填客户', idx=-1;
-    a.forEach(function(r,i){ if(r.cust===c) idx=i; });
-    var rec = idx>=0 ? a[idx] : {cust:c, visits:[]};
-    rec.visits = rec.visits||[];
-    rec.visits.push({date:v('vdate')||today(), which:pick('visit')||'', text:($('vtext').value||'').trim()});
-    rec.brief = brief();
-    if(idx>=0) a[idx]=rec; else a.unshift(rec);
-    localStorage.setItem(KEY,JSON.stringify(a.slice(0,30)));
-    renderRecs(); $('save').textContent='已存档'; setTimeout(function(){$('save').textContent='存档（合并到该客户）';},1500);
-  });
-  $('clear').addEventListener('click', function(){
-    if(confirm('清空本机所有客户档案？不可恢复')){ localStorage.removeItem(KEY); renderRecs(); }
-  });
-  renderRecs();
+  // 分享
   var url=location.href.split('#')[0];
   $('surl').textContent=url;
   $('btnShare').addEventListener('click',function(){$('sbox').classList.add('on');});
@@ -280,6 +414,7 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
     if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制链接';},1500);});}
     else{var i=$('surl');var r=document.createRange();r.selectNodeContents(i);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');b.textContent='已复制';setTimeout(function(){b.textContent='复制链接';},1500);}
   });
+  renderList();
 })();
 </script>
 </body>
