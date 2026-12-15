@@ -100,7 +100,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216g</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216h</span></p>
 </header>
 
 <div id="viewList">
@@ -399,14 +399,29 @@ grant select, insert, update, delete on public.archive to anon;
      +'</table>';
     return h;
   }
+  var PRINTCSS='@page{size:A4 portrait;margin:12mm 10mm}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+   +'table{width:100%;border-collapse:collapse;font-size:11pt;color:#000}td{border:1px solid #000;padding:7px 9px;vertical-align:top;line-height:1.7}'
+   +'.lb{font-weight:700;text-align:center;background:#f3f3f3;white-space:nowrap}h1{text-align:center;font-size:21pt;letter-spacing:3px;margin:0 0 4mm;font-weight:700}'
+   +'.sub{text-align:center;font-size:10pt;margin-bottom:3mm}.pg{page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}'
+   +'@media screen{body{background:#fff;padding:14px}.pg{max-width:190mm;margin:0 auto 18px}}'
+   +'.bar2{position:fixed;left:0;right:0;top:0;background:#2f8fb5;color:#fff;font:600 14px/1.4 inherit;padding:10px 14px;text-align:center}'
+   +'@media print{.bar2{display:none}body{padding:0}}#pad{height:46px}@media print{#pad{display:none}}';
+  function openPrint(html){
+    var doc='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+      +'<title>客户拜访记录表</title><style>'+PRINTCSS+'</style></head><body>'
+      +'<div class="bar2">要打印：点右上角菜单 →「打印」或「存为 PDF」；没弹出就点这里 <a href="javascript:window.print()" style="color:#fff;text-decoration:underline">再试一次</a></div><div id="pad"></div>'
+      +html+'<script>setTimeout(function(){try{window.print()}catch(e){}},500)<\/script></body></html>';
+    var w=null;
+    try{ w=window.open('','_blank'); }catch(e){}
+    if(w){ try{ w.document.open(); w.document.write(doc); w.document.close(); return; }catch(e){} }
+    try{ $('printArea').innerHTML=html; window.print(); }catch(e){ alert('此浏览器不支持直接打印，请改用手机 Chrome/Safari 打开'); }
+  }
   function printCard(r){
-    $('printArea').innerHTML='<div class="pg">'+buildPrint(r)+'</div>';
-    window.print();
+    openPrint('<div class="pg">'+buildPrint(r)+'</div>');
   }
   function printAll(){
     var a=load(); if(!a.length){ alert('还没有档案'); return; }
-    $('printArea').innerHTML=a.map(function(r){return '<div class="pg">'+buildPrint(r)+'</div>';}).join('');
-    window.print();
+    openPrint(a.map(function(r){return '<div class="pg">'+buildPrint(r)+'</div>';}).join(''));
   }
   function openForm(rec, visitMode){
     var r=rec||{};
