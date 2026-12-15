@@ -275,7 +275,7 @@ grant select, insert, update, delete on public.archive to anon;
   // ---------- 列表 ----------
   function renderList(){
     var a=load(), kw=($('q').value||'').trim().toLowerCase(), box=$('list');
-    if(!a.length){ box.innerHTML='<div class="empty">还没有客户档案。点右上「＋ 新增」建第一户。</div>'; return; }
+    if(!a.length){ box.innerHTML='<div class="empty">还没有客户档案。点上面「＋ 新客户」建第一户；若云端已有，点「从云端恢复」。</div>'; return; }
     function subseq(text,q){ var i=0; for(var k=0;k<text.length&&i<q.length;k++){ if(text[k]===q[i]) i++; } return i===q.length; }
     function hit(r){
       // 全字段模糊：拆词，每个词要么是子串，要么是顺序子序列（如「五德9」命中「五德1幢9层」）
@@ -469,8 +469,8 @@ grant select, insert, update, delete on public.archive to anon;
     return chain.then(function(){ bar2('已上云 '+n+' 户 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}),'ok'); return n; })
       .catch(function(e){ bar2('上云失败：'+e.message+'；数据已存本地','bad'); return n; });
   }
-  function cloudPull(){
-    bar2('正在读云端…','warn');
+  function cloudPull(silent){
+    if(!silent) bar2('正在读云端…','warn');
     return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?select=client_id,data,updated_at',{headers:hdr()})
       .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,60)); }); return res.json(); })
       .then(function(rows){
