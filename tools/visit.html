@@ -80,19 +80,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 @media print{.tool-share,.share-box,.bar,.search{display:none!important}body{background:#fff}}
 
 #printArea{display:none}
-#printArea .pg{page-break-after:always;break-after:page}
-#printArea .pg:last-child{page-break-after:auto;break-after:auto}
-#printArea table{width:100%;border-collapse:collapse;font-size:11pt;color:#000}
-#printArea td{border:1px solid #000;padding:7px 9px;vertical-align:top;line-height:1.7}
-#printArea .lb{font-weight:700;text-align:center;background:#f3f3f3;white-space:nowrap}
-#printArea h1{text-align:center;font-size:21pt;letter-spacing:3px;margin:0 0 4mm;font-weight:700}
-#printArea .sub{text-align:center;font-size:10pt;margin-bottom:3mm}
-#printArea .vt{text-align:center;vertical-align:middle;width:26px;writing-mode:vertical-rl;letter-spacing:4px;font-weight:700;background:#f3f3f3}
-@media print{
-  body>*{display:none!important}
-  #printArea{display:block!important;padding:0}
-  body{background:#fff!important}
-}
+@media print{body>*{display:none!important}#printArea{display:block!important}body{background:#fff!important}}
 @page{size:A4 portrait;margin:12mm 10mm}
 </style>
 </head>
@@ -402,7 +390,7 @@ grant select, insert, update, delete on public.archive to anon;
     var w=null;
     try{ w=window.open('','_blank'); }catch(e){}
     if(w){ try{ w.document.open(); w.document.write(doc); w.document.close(); return; }catch(e){} }
-    try{ $('printArea').innerHTML='<div class="paper">'+html+'</div>'; window.print(); }catch(e){ alert('此浏览器不支持直接打印，请改用手机 Chrome/Safari 打开'); }
+    try{ if(!document.getElementById('printCss')){var st=document.createElement('style');st.id='printCss';st.textContent=PRINTCSS;document.head.appendChild(st);} $('printArea').innerHTML='<div class="paper">'+html+'</div>'; window.print(); }catch(e){ alert('此浏览器不支持直接打印，请改用手机 Chrome/Safari 打开'); }
   }
   function printCard(r){
     openPrint('<div class="pg">'+buildPrint(r)+'</div>');
