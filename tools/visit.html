@@ -84,7 +84,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1215p</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216a</span></p>
 </header>
 
 <div id="viewList">
@@ -104,6 +104,9 @@ textarea.io{min-height:120px;font-size:12.5px}
   <div style="display:flex;gap:8px;margin-bottom:12px">
     <button class="ghost" id="btnSync" style="margin:0">云同步</button>
     <button class="ghost" id="btnPull" style="margin:0">从云端恢复</button>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <button class="ghost" id="btnImportOld" style="margin:0">← 导入扫楼表客户（合并）</button>
   </div>
   <div id="cloudBar" style="font-size:12.5px;color:#7c8a97;margin:-4px 0 8px">云端：未检查</div>
   <textarea id="sqlText" style="display:none" readonly>-- 客户电子档案库：新建 archive 表（在 Supabase → SQL Editor 里粘贴后点 Run）
@@ -152,6 +155,13 @@ grant select, insert, update, delete on public.archive to anon;
     <div class="row"><label>公司地址</label><input type="text" id="addr1" placeholder="公司／工作室地址"><a href="javascript:void(0)" class="locbtn" data-for="addr1">取位置</a></div>
     <div class="row"><label>档口地址</label><input type="text" id="addr2" placeholder="市场＋楼层＋铺号"><a href="javascript:void(0)" class="locbtn" data-for="addr2">取位置</a></div>
     <div class="note" style="margin:-4px 0 8px">点「取位置」自动填到 省／市／区，街道门牌定位不到的自己接着写。</div>
+    <div class="qh">片区</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="area" value="平湖"><span>平湖</span></label>
+      <label class="chip"><input type="radio" name="area" value="杭州"><span>杭州</span></label>
+      <label class="chip"><input type="radio" name="area" value="其他"><span>其他</span></label>
+    </div>
+    <div class="row"><label>设计师</label><input type="text" id="designer" placeholder="例：小林／王工（可空）"></div>
     <div class="qh">风格（选一个；不在里面写下面）</div>
     <div class="chips">
       <label class="chip"><input type="radio" name="style" value="通勤"><span>通勤</span></label>
@@ -217,6 +227,24 @@ grant select, insert, update, delete on public.archive to anon;
       <label class="chip"><input type="radio" name="visit" value="第三次"><span>第三次</span></label>
       <label class="chip"><input type="radio" name="visit" value="第四次及以后"><span>第四次+</span></label>
     </div>
+    <div class="qh">今天做了什么（可多选）</div>
+    <div class="chips">
+      <label class="chip"><input type="checkbox" name="act" value="打色"><span>打色</span></label>
+      <label class="chip"><input type="checkbox" name="act" value="加微"><span>加微</span></label>
+      <label class="chip"><input type="checkbox" name="act" value="寄样"><span>寄样</span></label>
+      <label class="chip"><input type="checkbox" name="act" value="寄色卡"><span>寄色卡</span></label>
+      <label class="chip"><input type="checkbox" name="act" value="改色"><span>改色</span></label>
+      <label class="chip"><input type="checkbox" name="act" value="下单"><span>下单</span></label>
+      <label class="chip"><input type="checkbox" name="act" value="报价"><span>报价</span></label>
+      <label class="chip"><input type="checkbox" name="act" value="只聊"><span>只聊</span></label>
+    </div>
+    <div class="qh">评级</div>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="rate" value="有戏"><span>有戏</span></label>
+      <label class="chip"><input type="radio" name="rate" value="待观察"><span>待观察</span></label>
+      <label class="chip"><input type="radio" name="rate" value="没戏"><span>没戏</span></label>
+    </div>
+    <div class="row"><label>下次跟进</label><input type="date" id="nextdate"></div>
     <div class="row"><label>日期</label><input type="date" id="vdate"></div>
     <div class="qh">拜访内容（聊了什么、拿了什么、对方反应）</div>
     <textarea id="vtext" placeholder="例：橱窗 15D 轻薄款，摸两块样；说现在用盛泽 14 块，怕交期；留 15D34F 一块，加了微信"></textarea>
@@ -257,8 +285,8 @@ grant select, insert, update, delete on public.archive to anon;
 (function(){
   var $=function(i){return document.getElementById(i);};
   var KEY='visit_archive_v1';
-  var TEXT=['cust','owner','tel','addr1','addr2','hukou','birth','hobby2','car','me','oldtxt','other','peer','friend','studio','sampleno','bulkno','v24','v25','v26','vtext','vdate'];
-  var CHIP=['style','hobby','old','sample','has','stock','visit','next'];
+  var TEXT=['cust','owner','tel','addr1','addr2','designer','hukou','nextdate','birth','hobby2','car','me','oldtxt','other','peer','friend','studio','sampleno','bulkno','v24','v25','v26','vtext','vdate'];
+  var CHIP=['area','style','hobby','old','sample','has','stock','visit','next','rate'];
   function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
   function save(a){localStorage.setItem(KEY,JSON.stringify(a));}
@@ -292,7 +320,7 @@ grant select, insert, update, delete on public.archive to anon;
       var tag=has==='有合作'?'<span class="tag agg">有合作</span>':(has==='在谈'?'<span class="tag talk">在谈</span>':'<span class="tag no">'+(has||'未填')+'</span>');
       var d=document.createElement('div'); d.className='item';
       d.innerHTML='<div class="top"><span class="nm">'+esc(r.cust||'未填')+'</span>'+tag+'</div>'
-        +'<div class="meta">负责人 '+(esc(r.owner)||'—')+'　'+(esc(r.tel)||'—')+'<br>'
+        +'<div class="meta">'+(r.area?('['+esc(r.area)+'] '):'')+'负责人 '+(esc(r.owner)||'—')+'　'+(esc(r.tel)||'—')+((r.rate)?('　'+esc(r.rate)):'')+'<br>'
         +'拜访 '+n+' 次'+(last.date?('　最近 '+esc(last.date)):'')+(last.which?('（'+esc(last.which)+'）'):'')
         +'<br>下一步 '+(esc(last.next)||'—')+'　'+(esc(r.style?(r.style+(r.styletxt?'／'+r.styletxt:'')):(r.styletxt||''))||'')+'</div>'
         +'<div class="act"><button data-a="open" data-i="'+a.indexOf(r)+'">＋ 加一次拜访</button><button data-a="edit" data-i="'+a.indexOf(r)+'">改客户资料</button><button class="del" data-a="del" data-i="'+a.indexOf(r)+'">删除</button></div>';
@@ -320,6 +348,8 @@ grant select, insert, update, delete on public.archive to anon;
     TEXT.forEach(function(id){ $(id).value = r[id]||''; });
     CHIP.forEach(function(n){ setChip(n, r[n]||''); });
     if(visitMode){ $('vdate').value=today(); $('vtext').value=''; clearChip('visit'); clearChip('next'); }
+    [].forEach.call(document.querySelectorAll('input[name="act"]'),function(el){ el.checked=(r.acts||[]).indexOf(el.value)>=0; });
+    if(visitMode){ [].forEach.call(document.querySelectorAll('input[name="act"]'),function(el){ el.checked=false; }); }
     if(!$('vdate').value) $('vdate').value=today();
     $('out').classList.remove('on'); $('txt').textContent='';
     window.__editing = r.cust||'';
@@ -334,6 +364,7 @@ grant select, insert, update, delete on public.archive to anon;
     var r={visits:[]};
     TEXT.forEach(function(id){ r[id]=($(id).value||'').trim(); });
     CHIP.forEach(function(n){ var e=document.querySelector('input[name="'+n+'"]:checked'); r[n]=e?e.value:''; });
+    r.acts=[].map.call(document.querySelectorAll('input[name="act"]:checked'),function(el){return el.value;});
     return r;
   }
   function brief(r){
@@ -341,6 +372,7 @@ grant select, insert, update, delete on public.archive to anon;
     var L=[];
     L.push('【客户档案】'+v('cust')+(r.visits&&r.visits.length?('　最近拜访 '+(r.visits[r.visits.length-1].date||'')):''));
     L.push('负责人 '+v('owner')+'　电话 '+v('tel'));
+    if(r.area||r.designer) L.push('片区 '+v('area')+'｜设计师 '+v('designer'));
     L.push('公司地址 '+v('addr1'));
     L.push('档口地址 '+v('addr2'));
     L.push('风格 '+(r.style?(r.style+(r.styletxt?'／'+r.styletxt:'')):(r.styletxt||'—'))+'｜户籍 '+v('hukou')+'｜出生 '+v('birth'));
@@ -352,9 +384,10 @@ grant select, insert, update, delete on public.archive to anon;
     L.push('体量 24年 '+(r.v24||'—')+' 万件/年｜25年 '+(r.v25||'—')+' 万件/年｜26年预计 '+(r.v26||'—')+' 万件/年');
     if(r.visits&&r.visits.length){
       r.visits.forEach(function(x,i){
-        L.push('拜访'+(i+1)+(x.which?('·'+x.which):'')+(x.date?(' '+x.date):'')+'：'+(x.text||'—')+(x.next?('　下一步 '+x.next):''));
+        L.push('拜访'+(i+1)+(x.which?('·'+x.which):'')+(x.date?(' '+x.date):'')+'：'+(x.text||'—')+(x.acts&&x.acts.length?('　动作 '+x.acts.join('/')):'')+(x.next?('　下一步 '+x.next):''));
       });
     }
+    L.push('评级 '+(r.rate||'—')+'｜下次跟进 '+(r.nextdate||'—'));
     L.push('业务员 '+v('me'));
     return L.join('\n');
   }
@@ -366,7 +399,7 @@ grant select, insert, update, delete on public.archive to anon;
     a.forEach(function(x,i){ if(x.cust===r.cust) idx=i; });
     var prev = idx>=0 ? a[idx] : null;
     r.visits = prev&&prev.visits ? prev.visits.slice() : [];
-    if(r.vtext){ r.visits.push({date:r.vdate||today(), which:r.visit||'', text:r.vtext, next:r.next||''}); }
+    if(r.vtext||r.acts.length){ r.visits.push({date:r.vdate||today(), which:r.visit||'', text:r.vtext||'', next:r.next||'', acts:r.acts||[]}); }
     r.lastNext = r.next||'';
     r._at = new Date().toISOString();
     if(idx>=0) a[idx]=r; else a.unshift(r);
@@ -382,11 +415,11 @@ grant select, insert, update, delete on public.archive to anon;
 
   // ---------- 导出 / 导入 ----------
   function csv(){
-    var a=load(), head=['客户','负责人','电话','公司地址','档口地址','风格','户籍','出生','爱好','（旧）爱好补充','车辆','原供应商','异业','相似同行','同行朋友','合作工作室','调样情况','样布编号','有无合作','大货布编','库存','24年(万件/年)','25年(万件/年)','26年预计(万件/年)','拜访次数','最后一次日期','最后一次内容','下一步','业务员'];
+    var a=load(), head=['客户','负责人','电话','公司地址','档口地址','片区','设计师','风格','户籍','出生','爱好','（旧）爱好补充','车辆','原供应商','异业','相似同行','同行朋友','合作工作室','调样情况','样布编号','有无合作','大货布编','库存','24年(万件/年)','25年(万件/年)','26年预计(万件/年)','拜访次数','最后一次日期','最后一次内容','下一步','业务员','评级','下次跟进'];
     var lines=[head.join(',')];
     a.forEach(function(r){
       var n=(r.visits||[]).length, last=(r.visits||[])[n-1]||{};
-      var row=[r.cust,r.owner,r.tel,r.addr1,r.addr2,((r.style?(r.style+(r.styletxt?'／'+r.styletxt:'')):(r.styletxt||''))),r.hukou,r.birth,(r.hobby2||r.hobby||''),'',r.car,(r.oldtxt||r.old||''),r.other,r.peer,r.friend,r.studio,r.sample,r.sampleno,r.has,r.bulkno,r.stock,r.v24,r.v25,r.v26,n,last.date||'',last.text||'',last.next||r.lastNext||'',r.me];
+      var row=[r.cust,r.owner,r.tel,r.addr1,r.addr2,r.area||'',r.designer||'',((r.style?(r.style+(r.styletxt?'／'+r.styletxt:'')):(r.styletxt||''))),r.hukou,r.birth,(r.hobby2||r.hobby||''),'',r.car,(r.oldtxt||r.old||''),r.other,r.peer,r.friend,r.studio,r.sample,r.sampleno,r.has,r.bulkno,r.stock,r.v24,r.v25,r.v26,n,last.date||'',last.text||'',last.next||r.lastNext||'',r.me,r.rate||'',r.nextdate||''];
       lines.push(row.map(function(x){ x=String(x==null?'':x); return /[",\n]/.test(x)?('"'+x.replace(/"/g,'""')+'"'):x; }).join(','));
     });
     return lines.join('\r\n');
@@ -482,6 +515,30 @@ grant select, insert, update, delete on public.archive to anon;
   }
   $('btnSync').addEventListener('click', function(){ syncAll(); });
   $('btnPull').addEventListener('click', function(){ if(confirm('从云端读取并合并到本机档案？')) cloudPull(); });
+
+  // ---------- 合并：从扫楼表导入（本机同一浏览器 localStorage） ----------
+  $('btnImportOld').addEventListener('click', function(){
+    var raw=[]; try{ raw=JSON.parse(localStorage.getItem('dv_visit_v1')||'[]'); }catch(e){ raw=[]; }
+    if(!raw.length){ alert('这台浏览器里没读到扫楼表数据。\n请先用安装扫楼表的那个浏览器打开本页再点（数据在本机，不跨浏览器）。'); return; }
+    var a=load(), add=0, skip=0;
+    raw.forEach(function(x){
+      var nm=String(x.name||'').trim(); if(!nm) return;
+      if(a.some(function(r){ return r.cust===nm; })){ skip++; return; }
+      var hist=(x.hist||[]).map(function(h){ return {date:h.d||'', which:'', text:(h.a||''), next:'', acts:String(h.a||'').split('/').filter(function(t){return t&&t!=='—';})}; });
+      if(x.note) hist.push({date:x.lastFollow||x.created||today(), which:'', text:'备注：'+x.note, next:'', acts:[]});
+      var ts=x.lastFollow||x.created||today();
+      var r={cust:nm, owner:x.designer||'', designer:x.designer||'', tel:'', addr1:'', addr2:x.addr||'', area:x.area||'',
+        has:'', rate:(x.state==='gaveup'?'没戏':(x.rate||'')), nextdate:x.next||'', acts:(x.acts||[]).slice(),
+        visits:hist, lastNext:'', me:'', _from:'扫楼表',
+        _at:(ts.indexOf('T')>0?ts:(ts+'T00:00:00.000Z'))};
+      a.push(r); add++;
+    });
+    save(a); renderList();
+    alert('扫楼表 '+raw.length+' 户：新增 '+add+' 户，重名跳过 '+skip+' 户。');
+    a.filter(function(r){return r._from==='扫楼表';}).forEach(function(r){
+      cloudUp(r).then(function(){ bar2('扫楼表 '+add+' 户已合并并上云','ok'); }).catch(function(e){ bar2('合并完成但上云失败：'+e.message,'bad'); });
+    });
+  });
 
   // ---------- 取大体位置（省市区，门牌手写） ----------
   document.querySelectorAll('.locbtn').forEach(function(b){
