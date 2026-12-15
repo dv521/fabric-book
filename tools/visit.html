@@ -84,7 +84,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216b</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216c</span></p>
 </header>
 
 <div id="viewList">
@@ -585,6 +585,7 @@ grant select, insert, update, delete on public.archive to anon;
   $('btnSearch').addEventListener('click', function(){ renderList(); $('q').blur(); });
   $('btnClearQ').addEventListener('click', function(){ $('q').value=''; renderList(); });
   $('q').addEventListener('keydown', function(e){ if(e.key==='Enter'){ renderList(); $('q').blur(); } });
+  renderList();
   cloudPing().then(function(ok){ if(ok && !load().length) cloudPull(true); });
 })();
 </script>
