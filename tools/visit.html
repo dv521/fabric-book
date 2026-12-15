@@ -89,7 +89,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218b</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218c</span></p>
 </header>
 
 <div id="viewList">
@@ -184,7 +184,6 @@ grant select, insert, update, delete on public.archive to anon;
       <label class="chip"><input type="radio" name="sample" value="调过 1 次"><span>调过 1 次</span></label>
       <label class="chip"><input type="radio" name="sample" value="调过多次"><span>调过多次</span></label>
     </div>
-    <div class="row"><label>样布编号</label><input type="text" id="sampleno" placeholder="样布／色卡编号"></div>
     <div class="row"><label>同行朋友</label><input type="text" id="friend" placeholder="共同认识的人"></div>
     <div class="row"><label>客户户籍</label><input type="text" id="hukou" placeholder="籍贯（拉近关系用）"></div>
     <div class="qh">有无合作</div>
@@ -193,13 +192,12 @@ grant select, insert, update, delete on public.archive to anon;
       <label class="chip"><input type="radio" name="has" value="在谈"><span>在谈</span></label>
       <label class="chip"><input type="radio" name="has" value="没有"><span>没有</span></label>
     </div>
-    <div class="row"><label>大货布编</label><input type="text" id="bulkno" placeholder="大货布号／缸号"></div>
     <div class="row"><label>合作工作室</label><input type="text" id="studio" placeholder="设计工作室"></div>
     <div class="row"><label>客户爱好</label><input type="text" id="hobby2" placeholder="喝茶／钓鱼／运动／孩子…（手填）"></div>
     <div class="qh">体量（万件／年）</div>
-    <div class="row num"><label>前年</label><input type="number" id="v24" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
-    <div class="row num"><label>去年</label><input type="number" id="v25" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
-    <div class="row num"><label>今年预计</label><input type="number" id="v26" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
+    <div class="row num"><label>24年</label><input type="number" id="v24" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
+    <div class="row num"><label>25年</label><input type="number" id="v25" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
+    <div class="row num"><label>26年（预计）</label><input type="number" id="v26" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
     <div class="row"><label>出生年月（属相）</label><input type="text" id="birth" placeholder="1988.06（属龙）"></div>
     <div class="row"><label>客户车辆</label><input type="text" id="car" placeholder="车型（看实力）"></div>
     <div class="qh">有无库存</div>
@@ -211,44 +209,14 @@ grant select, insert, update, delete on public.archive to anon;
     <div class="row"><label>业务员</label><input type="text" id="me" placeholder="填表人"></div>
   </div>
 
-  <h2>二、本次拜访</h2>
+  <h2>二、拜访内容</h2>
   <div class="card">
-    <div class="row"><label>日期</label><input type="date" id="vdate"></div>
-    <div class="qh">第几次</div>
-    <div class="chips">
-      <label class="chip"><input type="radio" name="visit" value="第一次"><span>第一次</span></label>
-      <label class="chip"><input type="radio" name="visit" value="第二次"><span>第二次</span></label>
-      <label class="chip"><input type="radio" name="visit" value="第三次"><span>第三次</span></label>
-      <label class="chip"><input type="radio" name="visit" value="第四次及以后"><span>第四次+</span></label>
-    </div>
-    <div class="qh">今天做了什么（可多选）</div>
-    <div class="chips">
-      <label class="chip"><input type="checkbox" name="act" value="打色"><span>打色</span></label>
-      <label class="chip"><input type="checkbox" name="act" value="加微"><span>加微</span></label>
-      <label class="chip"><input type="checkbox" name="act" value="寄样"><span>寄样</span></label>
-      <label class="chip"><input type="checkbox" name="act" value="寄色卡"><span>寄色卡</span></label>
-      <label class="chip"><input type="checkbox" name="act" value="改色"><span>改色</span></label>
-      <label class="chip"><input type="checkbox" name="act" value="下单"><span>下单</span></label>
-      <label class="chip"><input type="checkbox" name="act" value="报价"><span>报价</span></label>
-      <label class="chip"><input type="checkbox" name="act" value="只聊"><span>只聊</span></label>
-    </div>
-    <div class="qh">评级</div>
-    <div class="chips">
-      <label class="chip"><input type="radio" name="rate" value="有戏"><span>有戏</span></label>
-      <label class="chip"><input type="radio" name="rate" value="待观察"><span>待观察</span></label>
-      <label class="chip"><input type="radio" name="rate" value="没戏"><span>没戏</span></label>
-    </div>
-    <div class="qh">拜访内容（聊了什么、拿了什么、对方反应）</div>
-    <textarea id="vtext" placeholder="例：橱窗 15D 轻薄款，摸两块样；说现在用盛泽 14 块，怕交期；留 15D34F 一块，加了微信"></textarea>
-    <div class="qh">下一步</div>
-    <div class="chips">
-      <label class="chip"><input type="radio" name="next" value="留了样"><span>留了样</span></label>
-      <label class="chip"><input type="radio" name="next" value="加了微信"><span>加了微信</span></label>
-      <label class="chip"><input type="radio" name="next" value="发色卡"><span>发色卡</span></label>
-      <label class="chip"><input type="radio" name="next" value="约了时间"><span>约了时间</span></label>
-      <label class="chip"><input type="radio" name="next" value="待跟进"><span>待跟进</span></label>
-      <label class="chip"><input type="radio" name="next" value="没进展"><span>没进展</span></label>
-    </div>
+    <div class="qh">第一次拜访内容</div>
+    <textarea id="vtext1" placeholder="第一次上门聊了什么、拿了什么、对方反应"></textarea>
+    <div class="qh">第二次拜访内容</div>
+    <textarea id="vtext2" placeholder="第二次……"></textarea>
+    <div class="qh">第三次拜访内容</div>
+    <textarea id="vtext3" placeholder="第三次……"></textarea>
   </div>
 
   <button class="primary" id="btnSave2">保存到档案</button>
@@ -278,8 +246,8 @@ grant select, insert, update, delete on public.archive to anon;
 (function(){
   var $=function(i){return document.getElementById(i);};
   var KEY='visit_archive_v1';
-  var TEXT=['cust','owner','tel','addr1','addr2','hukou','birth','hobby2','car','me','oldtxt','other','peer','friend','studio','sampleno','bulkno','v24','v25','v26','vtext','vdate'];
-  var CHIP=['style','hobby','old','sample','has','stock','visit','next','rate'];
+  var TEXT=['cust','owner','tel','addr1','addr2','hukou','birth','hobby2','car','me','oldtxt','other','peer','friend','studio','v24','v25','v26','vtext1','vtext2','vtext3'];
+  var CHIP=['style','sample','has','stock'];
   function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
   function save(a){localStorage.setItem(KEY,JSON.stringify(a));}
@@ -415,11 +383,8 @@ grant select, insert, update, delete on public.archive to anon;
     var r=rec||{};
     TEXT.forEach(function(id){ $(id).value = r[id]||''; });
     CHIP.forEach(function(n){ setChip(n, r[n]||''); });
-    if(visitMode){ $('vdate').value=today(); $('vtext').value=''; clearChip('visit'); clearChip('next'); }
-    [].forEach.call(document.querySelectorAll('input[name="act"]'),function(el){ el.checked=(r.acts||[]).indexOf(el.value)>=0; });
-    if(visitMode){ [].forEach.call(document.querySelectorAll('input[name="act"]'),function(el){ el.checked=false; }); }
+    (r.visits||[]).forEach(function(v,i){ var t=$('vtext'+(i+1)); if(t) t.value=v.text||''; });
     if(!$('me').value) $('me').value='窦金龙';
-    if(!$('vdate').value) $('vdate').value=today();
     $('out').classList.remove('on'); $('txt').textContent='';
     window.__editing = r.cust||''; window.__visitMode = !!visitMode;
     $('viewList').style.display='none'; $('viewForm').classList.add('on'); document.body.classList.add('editing');
@@ -433,7 +398,6 @@ grant select, insert, update, delete on public.archive to anon;
     var r={visits:[]};
     TEXT.forEach(function(id){ r[id]=($(id).value||'').trim(); });
     CHIP.forEach(function(n){ var e=document.querySelector('input[name="'+n+'"]:checked'); r[n]=e?e.value:''; });
-    r.acts=[].map.call(document.querySelectorAll('input[name="act"]:checked'),function(el){return el.value;});
     return r;
   }
   function brief(r){
@@ -449,7 +413,7 @@ grant select, insert, update, delete on public.archive to anon;
     L.push('相似同行 '+v('peer')+'｜同行朋友 '+v('friend'));
     L.push('合作工作室 '+v('studio')+'｜调样 '+v('sample')+(r.sampleno?('（样布编号 '+r.sampleno+'）'):''));
     L.push('合作 '+v('has')+(r.bulkno?('（大货布编 '+r.bulkno+'）'):'')+'｜库存 '+v('stock'));
-    L.push('体量 前年 '+(r.v24||'—')+' 万件/年｜去年 '+(r.v25||'—')+' 万件/年｜今年预计 '+(r.v26||'—')+' 万件/年');
+    L.push('体量 24年 '+(r.v24||'—')+' 万件/年｜25年 '+(r.v25||'—')+' 万件/年｜26年（预计） '+(r.v26||'—')+' 万件/年');
     if(r.visits&&r.visits.length){
       r.visits.forEach(function(x,i){
         L.push('拜访'+(i+1)+(x.which?('·'+x.which):'')+(x.date?(' '+x.date):'')+'：'+(x.text||'—')+(x.acts&&x.acts.length?('　动作 '+x.acts.join('/')):'')+(x.next?('　下一步 '+x.next):''));
@@ -466,9 +430,15 @@ grant select, insert, update, delete on public.archive to anon;
     var a=load(), idx=-1;
     a.forEach(function(x,i){ if(x.cust===r.cust) idx=i; });
     var prev = idx>=0 ? a[idx] : null;
-    r.visits = prev&&prev.visits ? prev.visits.slice() : [];
-    if(r.vtext||(window.__visitMode&&r.acts.length)){ r.visits.push({date:r.vdate||today(), which:r.visit||'', text:r.vtext||'', next:r.next||'', acts:r.acts||[]}); }
-    r.lastNext = r.next||'';
+    var pv=(prev&&prev.visits)||[];
+    var wh=['第一次','第二次','第三次'];
+    r.visits=[];
+    [1,2,3].forEach(function(i){
+      var t=(r['vtext'+i]||'').trim(); if(!t) return;
+      var old0=pv[i-1]||{};
+      r.visits.push({date:old0.date||today(), which:wh[i-1], text:t, next:old0.next||'', acts:old0.acts||[]});
+    });
+    delete r.vtext1; delete r.vtext2; delete r.vtext3;
     r._at = new Date().toISOString();
     if(idx>=0) a[idx]=r; else a.unshift(r);
     save(a);
@@ -483,7 +453,7 @@ grant select, insert, update, delete on public.archive to anon;
 
   // ---------- 导出 / 导入 ----------
   function csv(){
-    var a=load(), head=['客户','负责人','电话','公司地址','档口地址','风格','户籍','出生','爱好','（旧）爱好补充','车辆','原供应商','异业','相似同行','同行朋友','合作工作室','调样情况','样布编号','有无合作','大货布编','库存','前年(万件/年)','去年(万件/年)','今年预计(万件/年)','拜访次数','最后一次日期','最后一次内容','下一步','业务员','评级'];
+    var a=load(), head=['客户','负责人','电话','公司地址','档口地址','风格','户籍','出生','爱好','（旧）爱好补充','车辆','原供应商','异业','相似同行','同行朋友','合作工作室','调样情况','样布编号','有无合作','大货布编','库存','24年(万件/年)','25年(万件/年)','26年预计(万件/年)','拜访次数','最后一次日期','最后一次内容','下一步','业务员','评级'];
     var lines=[head.join(',')];
     a.forEach(function(r){
       var n=(r.visits||[]).length, last=(r.visits||[])[n-1]||{};
