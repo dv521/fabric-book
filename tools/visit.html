@@ -73,6 +73,8 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
   <div class="row"><label>电话</label><input type="tel" id="tel" inputmode="tel" placeholder="手机／微信"></div>
   <div class="row"><label>公司地址</label><input type="text" id="addr1" placeholder="公司／工作室地址"></div>
   <div class="row"><label>档口地址</label><input type="text" id="addr2" placeholder="市场＋楼层＋铺号"></div>
+  <div class="row"><label>定位</label><input type="text" id="geo" placeholder="点右侧按钮取当前位置"><a href="javascript:void(0)" id="btnGeo" style="flex:0 0 auto;margin-left:8px;padding:8px 14px;border-radius:999px;background:#2f8fb5;color:#fff;text-decoration:none;font-size:13.5px;white-space:nowrap">取位置</a></div>
+  <div class="row" id="geoRow" style="display:none"><label>地图</label><a id="geoLink" href="#" target="_blank" rel="noopener" style="color:#12556f;font-size:13.5px">在地图里打开 ↗</a></div>
   <div class="qh">风格（选一个）</div>
   <div class="chips">
     <label class="chip"><input type="radio" name="style" value="通勤"><span>通勤</span></label>
@@ -92,7 +94,9 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
     <label class="chip"><input type="radio" name="hobby" value="麻将"><span>麻将</span></label>
     <label class="chip"><input type="radio" name="hobby" value="咖啡"><span>咖啡</span></label>
     <label class="chip"><input type="radio" name="hobby" value="旅游"><span>旅游</span></label>
+    <label class="chip"><input type="radio" name="hobby" value="其他"><span>其他</span></label>
   </div>
+  <div class="row"><label>爱好（填）</label><input type="text" id="hobby2" placeholder="没在上面就写这里"></div>
   <div class="row"><label>客户车辆</label><input type="text" id="car" placeholder="车型（看实力）"></div>
   <div class="row"><label>业务员</label><input type="text" id="me" placeholder="填表人"></div>
 </div>
@@ -117,6 +121,7 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
     <label class="chip"><input type="radio" name="sample" value="调过 1 次"><span>调过 1 次</span></label>
     <label class="chip"><input type="radio" name="sample" value="调过多次"><span>调过多次</span></label>
   </div>
+  <div class="row"><label>样布编号</label><input type="text" id="sampleno" placeholder="样布／色卡编号"></div>
 </div>
 
 <h2>三、生意体量</h2>
@@ -127,6 +132,7 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
     <label class="chip"><input type="radio" name="has" value="在谈"><span>在谈</span></label>
     <label class="chip"><input type="radio" name="has" value="没有"><span>没有</span></label>
   </div>
+  <div class="row"><label>大货布编</label><input type="text" id="bulkno" placeholder="大货布号／缸号"></div>
   <div class="qh">有无库存</div>
   <div class="chips">
     <label class="chip"><input type="radio" name="stock" value="有库存"><span>有库存</span></label>
@@ -134,9 +140,9 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
     <label class="chip"><input type="radio" name="stock" value="不清楚"><span>不清楚</span></label>
   </div>
   <div class="qh">体量（万元 ／ 米）</div>
-  <div class="row num"><label>24 年</label><input type="number" id="v24" inputmode="numeric" placeholder="万"><span>／</span><input type="number" id="v24b" class="small" inputmode="numeric" placeholder="米"></div>
-  <div class="row num"><label>25 年</label><input type="number" id="v25" inputmode="numeric" placeholder="万"><span>／</span><input type="number" id="v25b" class="small" inputmode="numeric" placeholder="米"></div>
-  <div class="row num"><label>26 年预计</label><input type="number" id="v26" inputmode="numeric" placeholder="万"><span>／</span><input type="number" id="v26b" class="small" inputmode="numeric" placeholder="米"></div>
+  <div class="row num"><label>前年</label><input type="number" id="v24" inputmode="numeric" placeholder="万"><span>／</span><input type="number" id="v24b" class="small" inputmode="numeric" placeholder="米"></div>
+  <div class="row num"><label>去年</label><input type="number" id="v25" inputmode="numeric" placeholder="万"><span>／</span><input type="number" id="v25b" class="small" inputmode="numeric" placeholder="米"></div>
+  <div class="row num"><label>今年预计</label><input type="number" id="v26" inputmode="numeric" placeholder="万"><span>／</span><input type="number" id="v26b" class="small" inputmode="numeric" placeholder="米"></div>
 </div>
 
 <h2>四、本次拜访</h2>
@@ -197,6 +203,19 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
   function pick(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
   function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
   $('vdate').value=today();
+  // 位置：取一次经纬度，写入定位字段并给地图链接
+  $('btnGeo').addEventListener('click', function(){
+    if(!navigator.geolocation){ $('geo').value='此浏览器不支持定位'; return; }
+    $('geo').value='正在定位…';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var la=pos.coords.latitude.toFixed(6), ln=pos.coords.longitude.toFixed(6);
+      $('geo').value=la+', '+ln+'（±'+Math.round(pos.coords.accuracy)+'m）';
+      $('geoLink').href='https://uri.amap.com/marker?position='+ln+','+la+'&name='+encodeURIComponent('客户位置');
+      $('geoRow').style.display='flex';
+    }, function(err){
+      $('geo').value='定位失败：'+(err.code===1?'没给权限':(err.code===2?'取不到位置':'超时'));
+    }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
+  });
   function vol(a,b){var x=v(a),y=v(b);return (x||'—')+' 万／'+(y||'—')+' 米';}
   function brief(){
     var L=[];
@@ -204,13 +223,14 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
     L.push('负责人 '+(v('owner')||'—')+'　电话 '+(v('tel')||'—'));
     L.push('公司地址 '+(v('addr1')||'—'));
     L.push('档口地址 '+(v('addr2')||'—'));
+    if(v('geo')) L.push('定位 '+v('geo'));
     L.push('风格 '+(pick('style')||'—')+'｜户籍 '+(v('hukou')||'—')+'｜出生 '+(v('birth')||'—'));
-    L.push('爱好 '+(pick('hobby')||'—')+'｜车辆 '+(v('car')||'—'));
+    L.push('爱好 '+(pick('hobby')||'—')+(v('hobby2')?('／'+v('hobby2')):'')+'｜车辆 '+(v('car')||'—'));
     L.push('原供应商 '+(pick('old')||'—')+'｜异业 '+(v('other')||'—'));
     L.push('相似同行 '+(v('peer')||'—')+'｜同行朋友 '+(v('friend')||'—'));
-    L.push('合作工作室 '+(v('studio')||'—')+'｜调样情况 '+(pick('sample')||'—'));
-    L.push('合作 '+(pick('has')||'—')+'｜库存 '+(pick('stock')||'—'));
-    L.push('体量：24 年 '+vol('v24','v24b')+'；25 年 '+vol('v25','v25b')+'；26 年预计 '+vol('v26','v26b'));
+    L.push('合作工作室 '+(v('studio')||'—')+'｜调样情况 '+(pick('sample')||'—')+(v('sampleno')?('（样布编号 '+v('sampleno')+'）'):''));
+    L.push('合作 '+(pick('has')||'—')+(v('bulkno')?('（大货布编 '+v('bulkno')+'）'):'')+'｜库存 '+(pick('stock')||'—'));
+    L.push('体量：前年 '+vol('v24','v24b')+'；去年 '+vol('v25','v25b')+'；今年预计 '+vol('v26','v26b'));
     L.push('本次拜访内容：'+((($('vtext').value||'').trim())||'—'));
     L.push('下一步：'+(pick('next')||'—'));
     L.push('业务员：'+(v('me')||'—'));
