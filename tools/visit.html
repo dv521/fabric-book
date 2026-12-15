@@ -83,7 +83,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1215g</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1215h</span></p>
 </header>
 
 <div id="viewList">
@@ -163,17 +163,7 @@ grant select, insert, update, delete on public.archive to anon;
     </div>
     <div class="row"><label>客户户籍</label><input type="text" id="hukou" placeholder="籍贯（拉近关系用）"></div>
     <div class="row"><label>出生年月</label><input type="text" id="birth" placeholder="1988.06（属龙）"></div>
-    <div class="qh">爱好（选一个）</div>
-    <div class="chips">
-      <label class="chip"><input type="radio" name="hobby" value="喝茶"><span>喝茶</span></label>
-      <label class="chip"><input type="radio" name="hobby" value="钓鱼"><span>钓鱼</span></label>
-      <label class="chip"><input type="radio" name="hobby" value="健身"><span>健身</span></label>
-      <label class="chip"><input type="radio" name="hobby" value="麻将"><span>麻将</span></label>
-      <label class="chip"><input type="radio" name="hobby" value="咖啡"><span>咖啡</span></label>
-      <label class="chip"><input type="radio" name="hobby" value="旅游"><span>旅游</span></label>
-      <label class="chip"><input type="radio" name="hobby" value="其他"><span>其他</span></label>
-    </div>
-    <div class="row"><label>爱好（填）</label><input type="text" id="hobby2" placeholder="没在上面就写这里"></div>
+    <div class="row"><label>客户爱好</label><input type="text" id="hobby2" placeholder="喝茶／钓鱼／运动／孩子…（手填）"></div>
     <div class="row"><label>客户车辆</label><input type="text" id="car" placeholder="车型（看实力）"></div>
     <div class="row"><label>业务员</label><input type="text" id="me" placeholder="填表人"></div>
   </div>
@@ -352,7 +342,7 @@ grant select, insert, update, delete on public.archive to anon;
     L.push('档口地址 '+v('addr2'));
     if(r.geo) L.push('定位 '+r.geo);
     L.push('风格 '+v('style')+'｜户籍 '+v('hukou')+'｜出生 '+v('birth'));
-    L.push('爱好 '+v('hobby')+(r.hobby2?('／'+r.hobby2):'')+'｜车辆 '+v('car'));
+    L.push('爱好 '+(r.hobby2||r.hobby||'—')+'｜车辆 '+v('car'));
     L.push('原供应商 '+v('oldtxt')+'｜异业 '+v('other'));
     L.push('相似同行 '+v('peer')+'｜同行朋友 '+v('friend'));
     L.push('合作工作室 '+v('studio')+'｜调样 '+v('sample')+(r.sampleno?('（样布编号 '+r.sampleno+'）'):''));
@@ -390,11 +380,11 @@ grant select, insert, update, delete on public.archive to anon;
 
   // ---------- 导出 / 导入 ----------
   function csv(){
-    var a=load(), head=['客户','负责人','电话','公司地址','档口地址','定位','风格','户籍','出生','爱好','爱好补充','车辆','原供应商','异业','相似同行','同行朋友','合作工作室','调样情况','样布编号','有无合作','大货布编','库存','24年(万件/年)','25年(万件/年)','26年预计(万件/年)','拜访次数','最后一次日期','最后一次内容','下一步','业务员'];
+    var a=load(), head=['客户','负责人','电话','公司地址','档口地址','定位','风格','户籍','出生','爱好','（旧）爱好补充','车辆','原供应商','异业','相似同行','同行朋友','合作工作室','调样情况','样布编号','有无合作','大货布编','库存','24年(万件/年)','25年(万件/年)','26年预计(万件/年)','拜访次数','最后一次日期','最后一次内容','下一步','业务员'];
     var lines=[head.join(',')];
     a.forEach(function(r){
       var n=(r.visits||[]).length, last=(r.visits||[])[n-1]||{};
-      var row=[r.cust,r.owner,r.tel,r.addr1,r.addr2,r.geo,r.style,r.hukou,r.birth,r.hobby,r.hobby2,r.car,(r.oldtxt||r.old||''),r.other,r.peer,r.friend,r.studio,r.sample,r.sampleno,r.has,r.bulkno,r.stock,r.v24,r.v25,r.v26,n,last.date||'',last.text||'',last.next||r.lastNext||'',r.me];
+      var row=[r.cust,r.owner,r.tel,r.addr1,r.addr2,r.geo,r.style,r.hukou,r.birth,(r.hobby2||r.hobby||''),'',r.car,(r.oldtxt||r.old||''),r.other,r.peer,r.friend,r.studio,r.sample,r.sampleno,r.has,r.bulkno,r.stock,r.v24,r.v25,r.v26,n,last.date||'',last.text||'',last.next||r.lastNext||'',r.me];
       lines.push(row.map(function(x){ x=String(x==null?'':x); return /[",\n]/.test(x)?('"'+x.replace(/"/g,'""')+'"'):x; }).join(','));
     });
     return lines.join('\r\n');
