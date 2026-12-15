@@ -394,21 +394,26 @@ textarea.io{min-height:120px;font-size:12.5px}
 
 
   // ---------- 云同步（Supabase · archive 表） ----------
-  var CLOUD={url:'https://ekzfvxlqaoylkfpcungh.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVremZ2eGxxYW95bGtmcGN1bmdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxOTczNTEsImV4cCI6MjEwODc3MzM1MX0.I2KdsLNSNWloF-vOppMyRLaid6PMTO_cLtEuaWlQnq0',table:'archive'};
+  var CLOUD={url:'https://ekzfvxlqaoylkfpcungh.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVremZ2eGxxYW95bGtmcGN1bmdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxOTczNTEsImV4cCI6MjEwODc3MzM1MX0.I2KdsLNSNWloF-vOppMyRLaid6PMTO_cLtEuaWlQnq0',table:'visits'};   // 迁到 archive 表时只改这一处
   function hdr(extra){ var h={'Content-Type':'application/json','apikey':CLOUD.key,'Authorization':'Bearer '+CLOUD.key}; if(extra) for(var k in extra) h[k]=extra[k]; return h; }
   function bar2(t,c){ var b=$('cloudBar'); if(!b) return; b.textContent=t; b.style.color=(c==='ok'?'#1a6b3c':(c==='bad'?'#a83232':'#7c8a97')); }
-  function rowOf(r){ return {client_id:r.cust, cust:r.cust, owner:r.owner||'', tel:r.tel||'', updated_at:(r._at||new Date().toISOString()), data:r}; }
+  function rowOf(r){
+    var last=(r.visits&&r.visits.length)?r.visits[r.visits.length-1]:{};
+    return {client_id:'arc:'+r.cust, name:r.cust, area:r.addr2||'', addr:r.addr1||'',
+            designer:r.owner||'', note:r.tel||'', created:last.date||null,
+            last_follow:last.date||null, hist:[{_arc:1, d:r._at||new Date().toISOString(), rec:r}]};
+  }
   function cloudUp(r){
     return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?on_conflict=client_id',{method:'POST',
       headers:hdr({'Prefer':'resolution=merge-duplicates,return=minimal'}), body:JSON.stringify(rowOf(r))})
       .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,80)); }); return true; });
   }
   function cloudDel(cust){
-    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?client_id=eq.'+encodeURIComponent(cust),{method:'DELETE',headers:hdr()})
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?client_id=eq.'+encodeURIComponent('arc:'+cust),{method:'DELETE',headers:hdr()})
       .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,80)); }); return true; });
   }
   function cloudPing(){
-    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?select=client_id&limit=1',{headers:hdr()})
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?select=client_id&client_id=like.arc:*&limit=50',{headers:hdr()})
       .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,60)); }); return res.json(); })
       .then(function(j){ bar2('云端已连接（'+j.length+' 条可读）；保存后自动上云','ok'); return true; })
       .catch(function(e){ bar2('云端未连上：'+e.message+'（archive 表还没建，点下面「建表 SQL」复制）','bad'); return false; });
@@ -423,14 +428,14 @@ textarea.io{min-height:120px;font-size:12.5px}
   }
   function cloudPull(){
     bar2('正在读云端…','warn');
-    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?select=*',{headers:hdr()})
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?select=client_id,hist&client_id=like.arc:*',{headers:hdr()})
       .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,60)); }); return res.json(); })
       .then(function(rows){
         var local=load(), map={};
         local.forEach(function(r){ map[r.cust]=r; });
         var add=0, upd=0;
         rows.forEach(function(x){
-          var r=x.data||{}; if(!r.cust) return;
+          var hh=(x.hist&&x.hist[0])||{}, r=hh.rec||x.data||{}; if(!r.cust) return;
           var cur=map[r.cust];
           if(!cur){ map[r.cust]=r; add++; }
           else if((r._at||'')>(cur._at||'')){ map[r.cust]=r; upd++; }
