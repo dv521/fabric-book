@@ -93,7 +93,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218o</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218p</span></p>
 </header>
 
 <div id="viewList">
@@ -463,11 +463,12 @@ grant select, insert, update, delete on public.archive to anon;
 
   // ---------- 导出 / 导入 ----------
   function csv(){
-    var a=load(), head=['客户','负责人','电话','公司地址','档口地址','风格','户籍','出生','爱好','（旧）爱好补充','车辆','原供应商','异业','相似同行','同行朋友','合作工作室','调样情况','样布编号','有无合作','大货布编','库存','前年(万件/年)','去年(万件/年)','今年预计(万件/年)','拜访次数','最后一次日期','最后一次内容','下一步','业务员','评级'];
+    var a=load(), head=['客户','负责人','电话','公司地址','档口地址','风格','原供应商','异业（辅料/羽绒）','相似同行','调样情况','同行朋友','客户户籍','有无合作','合作工作室','客户爱好','前年(万件/年)','去年(万件/年)','今年预计(万件/年)','出生年月（属相）','客户车辆','有无库存','业务员','评级','拜访次数','第一次拜访内容','第二次拜访内容','第三次拜访内容'];
     var lines=[head.join(',')];
     a.forEach(function(r){
       var n=(r.visits||[]).length, last=(r.visits||[])[n-1]||{};
-      var row=[r.cust,r.owner,r.tel,r.addr1,r.addr2,((r.style?(r.style+(r.styletxt?'／'+r.styletxt:'')):(r.styletxt||''))),r.hukou,r.birth,(r.hobby2||r.hobby||''),'',r.car,(r.oldtxt||r.old||''),r.other,r.peer,r.friend,r.studio,r.sample,r.sampleno,r.has,r.bulkno,r.stock,r.v24,r.v25,r.v26,n,last.date||'',last.text||'',last.next||r.lastNext||'',r.me,r.rate||''];
+      var vv=r.visits||[];
+      var row=[r.cust,r.owner,r.tel,r.addr1,r.addr2,r.style||'',(r.oldtxt||r.old||''),r.other,r.peer,r.sample||'',r.friend,r.hukou,r.has||'',r.studio,(r.hobby2||r.hobby||''),r.v24,r.v25,r.v26,r.birth,r.car,r.stock||'',r.me,r.rate||'',vv.length,(vv[0]&&vv[0].text)||'',(vv[1]&&vv[1].text)||'',(vv[2]&&vv[2].text)||''];
       lines.push(row.map(function(x){ x=String(x==null?'':x); return /[",\n]/.test(x)?('"'+x.replace(/"/g,'""')+'"'):x; }).join(','));
     });
     return lines.join('\r\n');
