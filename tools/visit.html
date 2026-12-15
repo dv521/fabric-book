@@ -101,7 +101,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216y</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216z</span></p>
 </header>
 
 <div id="viewList">
@@ -226,9 +226,9 @@ grant select, insert, update, delete on public.archive to anon;
       <label class="chip"><input type="radio" name="stock" value="不清楚"><span>不清楚</span></label>
     </div>
     <div class="qh">体量（万件／年）</div>
-    <div class="row num"><label>24年</label><input type="number" id="v24" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
-    <div class="row num"><label>25年</label><input type="number" id="v25" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
-    <div class="row num"><label>26年预计</label><input type="number" id="v26" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
+    <div class="row num"><label>前年</label><input type="number" id="v24" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
+    <div class="row num"><label>去年</label><input type="number" id="v25" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
+    <div class="row num"><label>预计今年</label><input type="number" id="v26" inputmode="numeric" placeholder="万件"><span>万件/年</span></div>
   </div>
 
   <h2>四、本次拜访</h2>
@@ -462,7 +462,7 @@ grant select, insert, update, delete on public.archive to anon;
     L.push('相似同行 '+v('peer')+'｜同行朋友 '+v('friend'));
     L.push('合作工作室 '+v('studio')+'｜调样 '+v('sample')+(r.sampleno?('（样布编号 '+r.sampleno+'）'):''));
     L.push('合作 '+v('has')+(r.bulkno?('（大货布编 '+r.bulkno+'）'):'')+'｜库存 '+v('stock'));
-    L.push('体量 24年 '+(r.v24||'—')+' 万件/年｜25年 '+(r.v25||'—')+' 万件/年｜26年预计 '+(r.v26||'—')+' 万件/年');
+    L.push('体量 前年 '+(r.v24||'—')+' 万件/年｜去年 '+(r.v25||'—')+' 万件/年｜预计今年 '+(r.v26||'—')+' 万件/年');
     if(r.visits&&r.visits.length){
       r.visits.forEach(function(x,i){
         L.push('拜访'+(i+1)+(x.which?('·'+x.which):'')+(x.date?(' '+x.date):'')+'：'+(x.text||'—')+(x.acts&&x.acts.length?('　动作 '+x.acts.join('/')):'')+(x.next?('　下一步 '+x.next):''));
@@ -496,7 +496,7 @@ grant select, insert, update, delete on public.archive to anon;
 
   // ---------- 导出 / 导入 ----------
   function csv(){
-    var a=load(), head=['客户','负责人','电话','公司地址','档口地址','风格','户籍','出生','爱好','（旧）爱好补充','车辆','原供应商','异业','相似同行','同行朋友','合作工作室','调样情况','样布编号','有无合作','大货布编','库存','24年(万件/年)','25年(万件/年)','26年预计(万件/年)','拜访次数','最后一次日期','最后一次内容','下一步','业务员','评级'];
+    var a=load(), head=['客户','负责人','电话','公司地址','档口地址','风格','户籍','出生','爱好','（旧）爱好补充','车辆','原供应商','异业','相似同行','同行朋友','合作工作室','调样情况','样布编号','有无合作','大货布编','库存','前年(万件/年)','去年(万件/年)','预计今年(万件/年)','拜访次数','最后一次日期','最后一次内容','下一步','业务员','评级'];
     var lines=[head.join(',')];
     a.forEach(function(r){
       var n=(r.visits||[]).length, last=(r.visits||[])[n-1]||{};
