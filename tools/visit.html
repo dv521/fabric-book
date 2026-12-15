@@ -89,7 +89,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218d</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218e</span></p>
 </header>
 
 <div id="viewList">
@@ -304,7 +304,8 @@ grant select, insert, update, delete on public.archive to anon;
         // 动作和正文相同（扫楼表历史里的「寄样/加微」）就不再重复一行
         if(actsStr && actsStr!==x.text) lines.push('动作：'+e(actsStr));
         if(x.next) lines.push('下一步：'+e(x.next));
-        var lb=/^备注/.test(x.text||'')?'备注':('第'+(i+1)+'次拜访内容');
+        var cn=['第一次','第二次','第三次','第四次','第五次','第六次','第七次','第八次'];
+        var lb=/^备注/.test(x.text||'')?'备注':((cn[i]||('第'+(i+1)+'次'))+'拜访内容');
         h+='<tr><td class="vt">'+lb+'</td><td colspan="6" class="vbox">'+lines.join('<br>')+'</td></tr>';
       });
     }
@@ -320,9 +321,9 @@ grant select, insert, update, delete on public.archive to anon;
    +'.pg{page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}'
    +'.vt{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:3px;text-align:center;vertical-align:middle;width:28px;background:#f3f3f3;font-weight:700;padding:6px 3px}'
    +'.vbox{height:150px;min-height:150px;vertical-align:top}.lbfull{text-align:left;height:36px;vertical-align:middle}'
-   +'.bar2{position:fixed;left:0;right:0;top:0;background:#2f8fb5;color:#fff;font:600 14px/1.4 inherit;padding:10px 14px;text-align:center;z-index:9}'
-   +'#pad{height:48px}'
-   +'@media print{body{background:#fff}.bar2,#pad{display:none}.paper{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}}';
+   +'.bar2{background:#2f8fb5;color:#fff;font:600 13px/1.5 inherit;padding:8px 10px;text-align:center}'
+   +'#pad{display:none}'
+   +'@media print{body{background:#fff}.bar2,#pad{display:none}.paper{width:170mm;min-height:0;margin:0;padding:0;box-shadow:none}}';
   function openPrint(html){
     var fit='<script>(function(){function fit(){var p=document.getElementById("paper");if(!p)return;var w=document.documentElement.clientWidth-10;var z=Math.min(1,w/794);p.style.zoom=z;}fit();window.addEventListener("resize",fit);})();<\/script>';
     var doc='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
