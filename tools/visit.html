@@ -426,9 +426,17 @@ grant select, insert, update, delete on public.archive to anon;
             last_follow:last.date||null, hist:[{_arc:1, d:r._at||new Date().toISOString(), rec:r}]};
   }
   function cloudUp(r){
-    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?on_conflict=client_id',{method:'POST',
-      headers:hdr({'Prefer':'resolution=merge-duplicates,return=minimal'}), body:JSON.stringify(rowOf(r))})
-      .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,80)); }); return true; });
+    var body=JSON.stringify(rowOf(r));
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table,{method:'POST',headers:hdr({'Prefer':'return=minimal'}),body:body})
+      .then(function(res){
+        if(res.ok) return true;
+        if(res.status===409){   // 已存在 → 改
+          return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?client_id=eq.'+encodeURIComponent('arc:'+r.cust),
+            {method:'PATCH',headers:hdr({'Prefer':'return=minimal'}),body:body})
+            .then(function(r2){ if(!r2.ok) return r2.text().then(function(t){ throw new Error('HTTP '+r2.status+' '+t.slice(0,80)); }); return true; });
+        }
+        return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,80)); });
+      });
   }
   function cloudDel(cust){
     return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?client_id=eq.'+encodeURIComponent('arc:'+cust),{method:'DELETE',headers:hdr()})
