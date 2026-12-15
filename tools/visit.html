@@ -72,22 +72,50 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
   <div class="row"><label>电话</label><input type="tel" id="tel" inputmode="tel" placeholder="手机／微信"></div>
   <div class="row"><label>公司地址</label><input type="text" id="addr1" placeholder="公司／工作室地址"></div>
   <div class="row"><label>档口地址</label><input type="text" id="addr2" placeholder="市场＋楼层＋铺号"></div>
-  <div class="row"><label>风格</label><input type="text" id="style" placeholder="通勤／街头／轻奢／户外／童装"></div>
+  <div class="qh">风格（选一个）</div>
+  <div class="chips">
+    <label class="chip"><input type="radio" name="style" value="通勤"><span>通勤</span></label>
+    <label class="chip"><input type="radio" name="style" value="街头／潮牌"><span>街头／潮牌</span></label>
+    <label class="chip"><input type="radio" name="style" value="轻奢"><span>轻奢</span></label>
+    <label class="chip"><input type="radio" name="style" value="户外"><span>户外</span></label>
+    <label class="chip"><input type="radio" name="style" value="童装"><span>童装</span></label>
+    <label class="chip"><input type="radio" name="style" value="其他"><span>其他</span></label>
+  </div>
   <div class="row"><label>客户户籍</label><input type="text" id="hukou" placeholder="籍贯（拉近关系用）"></div>
   <div class="row"><label>出生年月</label><input type="text" id="birth" placeholder="如 1988.06（属龙）"></div>
-  <div class="row"><label>客户爱好</label><input type="text" id="hobby" placeholder="喝茶／钓鱼／健身…"></div>
+  <div class="qh">爱好（可多选）</div>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" class="hob" value="喝茶"><span>喝茶</span></label>
+    <label class="chip"><input type="checkbox" class="hob" value="钓鱼"><span>钓鱼</span></label>
+    <label class="chip"><input type="checkbox" class="hob" value="健身"><span>健身</span></label>
+    <label class="chip"><input type="checkbox" class="hob" value="麻将"><span>麻将</span></label>
+    <label class="chip"><input type="checkbox" class="hob" value="咖啡"><span>咖啡</span></label>
+    <label class="chip"><input type="checkbox" class="hob" value="旅游"><span>旅游</span></label>
+  </div>
   <div class="row"><label>客户车辆</label><input type="text" id="car" placeholder="车型（看实力）"></div>
   <div class="row"><label>业务员</label><input type="text" id="me" placeholder="填表人"></div>
 </div>
 
 <h2>二、供应商与同行</h2>
 <div class="card">
-  <div class="row"><label>原供应商</label><input type="text" id="old" placeholder="平湖／盛泽／…"></div>
+  <div class="qh">原供应商在哪</div>
+  <div class="chips">
+    <label class="chip"><input type="radio" name="old" value="平湖"><span>平湖</span></label>
+    <label class="chip"><input type="radio" name="old" value="盛泽"><span>盛泽</span></label>
+    <label class="chip"><input type="radio" name="old" value="柯桥"><span>柯桥</span></label>
+    <label class="chip"><input type="radio" name="old" value="广东"><span>广东</span></label>
+    <label class="chip"><input type="radio" name="old" value="其他／不清楚"><span>其他／不清楚</span></label>
+  </div>
   <div class="row"><label>异业</label><input type="text" id="other" placeholder="辅料／羽绒厂"></div>
   <div class="row"><label>相似同行</label><input type="text" id="peer" placeholder="同类档口"></div>
   <div class="row"><label>同行朋友</label><input type="text" id="friend" placeholder="共同认识的人"></div>
   <div class="row"><label>合作工作室</label><input type="text" id="studio" placeholder="设计工作室"></div>
-  <div class="row"><label>调样情况</label><input type="text" id="sample" placeholder="调过什么样、几块"></div>
+  <div class="qh">调样情况</div>
+  <div class="chips">
+    <label class="chip"><input type="radio" name="sample" value="没调过"><span>没调过</span></label>
+    <label class="chip"><input type="radio" name="sample" value="调过 1 次"><span>调过 1 次</span></label>
+    <label class="chip"><input type="radio" name="sample" value="调过多次"><span>调过多次</span></label>
+  </div>
 </div>
 
 <h2>三、生意体量</h2>
@@ -168,6 +196,7 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
   function pick(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
   function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
   $('vdate').value=today();
+  function hobbies(){return [].map.call(document.querySelectorAll('.hob:checked'),function(x){return x.value;});}
   function vol(a,b){var x=v(a),y=v(b);return (x||'—')+' 万／'+(y||'—')+' 米';}
   function brief(){
     var L=[];
@@ -175,11 +204,11 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
     L.push('负责人 '+(v('owner')||'—')+'　电话 '+(v('tel')||'—'));
     L.push('公司地址 '+(v('addr1')||'—'));
     L.push('档口地址 '+(v('addr2')||'—'));
-    L.push('风格 '+(v('style')||'—')+'｜户籍 '+(v('hukou')||'—')+'｜出生 '+(v('birth')||'—'));
-    L.push('爱好 '+(v('hobby')||'—')+'｜车辆 '+(v('car')||'—'));
-    L.push('原供应商 '+(v('old')||'—')+'｜异业 '+(v('other')||'—'));
+    L.push('风格 '+(pick('style')||'—')+'｜户籍 '+(v('hukou')||'—')+'｜出生 '+(v('birth')||'—'));
+    L.push('爱好 '+(hobbies().join('、')||'—')+'｜车辆 '+(v('car')||'—'));
+    L.push('原供应商 '+(pick('old')||'—')+'｜异业 '+(v('other')||'—'));
     L.push('相似同行 '+(v('peer')||'—')+'｜同行朋友 '+(v('friend')||'—'));
-    L.push('合作工作室 '+(v('studio')||'—')+'｜调样情况 '+(v('sample')||'—'));
+    L.push('合作工作室 '+(v('studio')||'—')+'｜调样情况 '+(pick('sample')||'—'));
     L.push('合作 '+(pick('has')||'—')+'｜库存 '+(pick('stock')||'—'));
     L.push('体量：24 年 '+vol('v24','v24b')+'；25 年 '+vol('v25','v25b')+'；26 年预计 '+vol('v26','v26b'));
     L.push('本次拜访内容：'+((($('vtext').value||'').trim())||'—'));
