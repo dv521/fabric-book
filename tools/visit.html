@@ -24,11 +24,12 @@ h2{font-size:13px;color:var(--grey);letter-spacing:.07em;margin:0 0 10px;font-we
 .row input{flex:1 1 auto;min-width:0;padding:8px 10px;border:1px solid #cfdde9;border-radius:8px;font:inherit;font-size:14.5px;background:#fff}
 .row.num span{flex:0 0 10px;color:var(--grey)}
 .row.num input.small{flex:0 0 68px;width:68px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0}
 .chip{position:relative;display:inline-block}
 .chip input{position:absolute;opacity:0;width:1px;height:1px}
-.chip span{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid #dbe9f3;background:#f4f9fc;color:#2b3d4a;font-size:13.8px}
+.chip span{display:inline-block;padding:11px 17px;border-radius:999px;border:1px solid #dbe9f3;background:#f4f9fc;color:#2b3d4a;font-size:14.5px;line-height:1.2;min-height:44px;min-width:64px;text-align:center}
 .chip input:checked + span{background:#2f8fb5;border-color:#2f8fb5;color:#fff;font-weight:600}
+.chip input:active + span{opacity:.8}
 .qh{font-size:13px;color:#12556f;margin:12px 0 6px;font-weight:700}
 textarea{width:100%;min-height:92px;padding:10px;border:1px solid #cfdde9;border-radius:10px;font:inherit;font-size:14.5px;background:#fff;resize:vertical}
 button.primary{display:block;width:100%;margin:12px 0 8px;padding:14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:600 16px/1.2 inherit}
