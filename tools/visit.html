@@ -323,7 +323,7 @@ grant select, insert, update, delete on public.archive to anon;
    +'.vbox{height:150px;min-height:150px;vertical-align:top}.lbfull{text-align:left;height:36px;vertical-align:middle}'
    +'.bar2{background:#2f8fb5;color:#fff;font:600 13px/1.5 inherit;padding:8px 10px;text-align:center}'
    +'#pad{display:none}'
-   +'@media print{body{background:#fff}.bar2,#pad{display:none}.paper{width:170mm;min-height:0;margin:0;padding:0;box-shadow:none}}';
+   +'@media print{body{background:#fff}.bar2,#pad{display:none}.paper{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}}';
   function openPrint(html){
     var fit='<script>(function(){function fit(){var p=document.getElementById("paper");if(!p)return;var w=document.documentElement.clientWidth-10;var z=Math.min(1,w/794);p.style.zoom=z;}fit();window.addEventListener("resize",fit);})();<\/script>';
     var doc='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
