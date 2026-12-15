@@ -84,7 +84,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216a</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216b</span></p>
 </header>
 
 <div id="viewList">
@@ -352,7 +352,7 @@ grant select, insert, update, delete on public.archive to anon;
     if(visitMode){ [].forEach.call(document.querySelectorAll('input[name="act"]'),function(el){ el.checked=false; }); }
     if(!$('vdate').value) $('vdate').value=today();
     $('out').classList.remove('on'); $('txt').textContent='';
-    window.__editing = r.cust||'';
+    window.__editing = r.cust||''; window.__visitMode = !!visitMode;
     $('viewList').style.display='none'; $('viewForm').classList.add('on'); document.body.classList.add('editing');
     window.scrollTo(0,0);
   }
@@ -399,7 +399,7 @@ grant select, insert, update, delete on public.archive to anon;
     a.forEach(function(x,i){ if(x.cust===r.cust) idx=i; });
     var prev = idx>=0 ? a[idx] : null;
     r.visits = prev&&prev.visits ? prev.visits.slice() : [];
-    if(r.vtext||r.acts.length){ r.visits.push({date:r.vdate||today(), which:r.visit||'', text:r.vtext||'', next:r.next||'', acts:r.acts||[]}); }
+    if(r.vtext||(window.__visitMode&&r.acts.length)){ r.visits.push({date:r.vdate||today(), which:r.visit||'', text:r.vtext||'', next:r.next||'', acts:r.acts||[]}); }
     r.lastNext = r.next||'';
     r._at = new Date().toISOString();
     if(idx>=0) a[idx]=r; else a.unshift(r);
