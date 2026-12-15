@@ -96,7 +96,29 @@ textarea.io{min-height:120px;font-size:12.5px}
     <button class="ghost" id="btnPull" style="margin:0">从云端恢复</button>
   </div>
   <div id="cloudBar" style="font-size:12.5px;color:#7c8a97;margin:-4px 0 8px">云端：未检查</div>
-  <div style="margin:-2px 0 12px"><button class="ghost" id="btnSql" style="margin:0;padding:9px;font-size:13px">建表 SQL（云端未建时点我复制）</button></div>
+  <div style="margin:-2px 0 12px"><button class="ghost" id="btnSql" style="margin:0;padding:9px;font-size:13px">建表 SQL（备用：点我复制）</button></div>
+  <textarea id="sqlText" style="position:absolute;left:-9999px;top:0;opacity:0" readonly>-- 客户电子档案库：新建 archive 表（在 Supabase → SQL Editor 里粘贴后点 Run）
+create table if not exists public.archive (
+  client_id   text primary key,
+  cust        text,
+  owner       text,
+  tel         text,
+  updated_at  timestamptz default now(),
+  data        jsonb not null
+);
+
+alter table public.archive enable row level security;
+
+drop policy if exists "archive anon all" on public.archive;
+create policy "archive anon all"
+  on public.archive
+  for all
+  to anon
+  using (true)
+  with check (true);
+
+grant select, insert, update, delete on public.archive to anon;
+</textarea>
   <div class="list" id="list"></div>
   <div id="importBox" style="display:none" class="card">
     <div class="qh">备份 / 导入（粘贴 JSON 后点导入）</div>
@@ -484,6 +506,7 @@ textarea.io{min-height:120px;font-size:12.5px}
     if(navigator.clipboard){navigator.clipboard.writeText(sql).then(function(){ b.textContent='SQL 已复制，去 Supabase → SQL Editor 粘贴 Run'; setTimeout(function(){b.textContent='建表 SQL（云端未建时点我复制）';},2600); });}
     else{ document.getElementById('sqlText').select(); document.execCommand('copy'); b.textContent='SQL 已复制'; setTimeout(function(){b.textContent='建表 SQL（云端未建时点我复制）';},2000); }
   });
+  cloudPing();
 })();
 </script>
 </body>
