@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#f4f8fb">
-<title>陌拜记录 · 五类必采信息＋怎么问｜dv面料手记</title>
+<title>陌拜记录 · 只记 9 件事｜dv面料手记</title>
 <style>
-:root{--ink:#111d27;--paper:#f4f8fb;--red:#c62828;--blue:#2f8fb5;--grey:#7c8a97;--line:#e3ebf2;--ok:#1a6b3c;--warn:#a15c00}
+:root{--ink:#111d27;--paper:#f4f8fb;--blue:#2f8fb5;--grey:#7c8a97;--line:#e3ebf2}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
 .wrap{max-width:700px;margin:0 auto;padding:0 14px 44px}
@@ -20,34 +20,30 @@ h2{font-size:13px;color:var(--grey);letter-spacing:.07em;margin:0 0 10px;font-we
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px}
 .row{display:flex;align-items:center;padding:8px 0;border-bottom:1px dashed #eef3f8;font-size:14.5px}
 .row:last-child{border-bottom:0}
-.row label{flex:1 1 auto;min-width:0;margin-right:8px;color:#2b2620}
-.row input,.row select{flex:0 0 auto;width:132px;max-width:46%;padding:8px 6px;border:1px solid #cfdde9;border-radius:8px;background:#fff;font:inherit;font-size:14.5px;color:inherit}
-.row input.wide{width:150px}
-.row .u{flex:0 0 34px;margin-left:6px;color:var(--grey);font-size:12.5px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0}
-.chips label{display:flex;align-items:center;gap:6px;background:#f4f9fc;border:1px solid #dbe9f3;border-radius:999px;padding:7px 12px;font-size:13.5px;color:#2b3d4a}
-.chips input{width:16px;height:16px;accent-color:#2f8fb5}
-.how{font-size:12.8px;color:var(--grey);margin:2px 0 10px;line-height:1.6}
-.how b{color:#12556f}
+.row label{flex:0 0 58px;color:#2b2620}
+.row input{flex:1 1 auto;min-width:0;padding:8px 10px;border:1px solid #cfdde9;border-radius:8px;font:inherit;font-size:14.5px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0}
+.chip{position:relative;display:inline-block}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid #dbe9f3;background:#f4f9fc;color:#2b3d4a;font-size:13.8px}
+.chip input:checked + span{background:#2f8fb5;border-color:#2f8fb5;color:#fff;font-weight:600}
+.qh{font-size:13px;color:#12556f;margin:12px 0 6px;font-weight:700}
+.qh:first-child{margin-top:2px}
 button.primary{display:block;width:100%;margin:12px 0 8px;padding:14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:600 16px/1.2 inherit}
 button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid #cfdde9;border-radius:12px;background:#fff;color:#2b2620;font:600 14px/1.2 inherit}
 .out{display:none;background:#0f1c26;color:#e9f2f8;border-radius:14px;padding:14px;margin:12px 0}
 .out.on{display:block}
 .out pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.65 inherit;margin:0}
 .out .t{font-size:13px;color:#9fb6c6;margin-bottom:8px}
-.tips{background:#fff8ee;border:1px solid #f0dfc4;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px;color:#7a5b23}
-.tips b{color:#8a4a00}
-.q{background:#fff;border:1px solid var(--line);border-right:0;border-top:0;border-bottom:0;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:9px 12px;margin:8px 0;font-size:14px}
-.q .say{color:#111d27;font-weight:600}
+.tips{background:#fff8ee;border:1px solid #f0dfc4;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:13.6px;color:#7a5b23}
+.q{background:#fff;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:9px 12px;margin:8px 0;font-size:14px}
+.q .say{font-weight:600}
 .q .why{color:var(--grey);font-size:12.8px;margin-top:3px}
 .q .no{color:#a0522d;font-size:12.8px;margin-top:2px}
-h3.st{font-size:14px;color:#12556f;margin:16px 0 6px;font-weight:700}
-ol.tk,ul.tk{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.7}
-ol.tk b,ul.tk b{color:#12556f}
 .recs{font-size:13.5px;color:#3f4b57}
 .recs .r{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed #e6eef4}
-.recs .r b{font-weight:600}
 .recs .r button{border:1px solid #cfdde9;background:#fff;border-radius:8px;padding:4px 10px;font:inherit;font-size:12.5px;color:#12556f}
+ul.tk{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.75}
 .qrrow{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:18px 0 8px}
 .qrcell{margin:0;text-align:center}
 .qrcell img{width:86px;height:86px;border-radius:10px;border:1px solid #e6eef4;object-fit:cover;display:block}
@@ -65,211 +61,128 @@ ol.tk b,ul.tk b{color:#12556f}
 <a class="tool-share" href="javascript:void(0)" id="btnShare">分享</a>
 <div class="wrap">
 <header>
-  <h1>陌拜记录 · 该收什么、怎么聊出来</h1>
-  <p>陌拜回来 10 分钟填完 → 自动生成客户简报 + 跟进计划；数据只存本机，不上传</p>
+  <h1>陌拜记录 · 只记 9 件事</h1>
+  <p>点选为主，不写字 · 出门 10 分钟填完，自动出简报＋跟进日期</p>
 </header>
 
-<div class="tips"><b>用法：</b>① 进店前扫一眼「怎么问」那几条，记 3 句就够；② 现场只记<b>打勾和数字</b>，别写字；③ 出门 10 分钟内填完本页 → 点「生成客户简报」→ 复制发自己微信；④ 按自动跟进计划（D+1 / D+3 / D+7）在日历里设提醒。</div>
+<div class="tips"><b>九件事：</b>谁 · 什么身份 · 做什么款 · 什么价位 · 现用什么布 · 月用量 · 痛点 · 谁定样 · 下一步。其余留到第二次问。</div>
 
-<h2>一、到访信息</h2>
+<h2>一、谁</h2>
 <div class="card">
-  <div class="row"><label>日期</label><input type="date" id="d_date"></div>
-  <div class="row"><label>档口／公司</label><input type="text" id="d_shop" placeholder="例：五德 1 幢 9 层"></div>
-  <div class="row"><label>位置／铺号</label><input type="text" id="d_loc" placeholder="市场 + 楼层"></div>
-  <div class="row"><label>联系人</label><input type="text" id="d_name" placeholder="姓 + 称呼"></div>
-  <div class="row"><label>身份</label><select id="d_role"><option value="">选</option><option>老板</option><option>设计师</option><option>采购／跟单</option><option>店长／店员</option><option>不确定</option></select></div>
-  <div class="row"><label>加到微信</label><select id="d_wx"><option value="">选</option><option>加了</option><option>没加（给了名片）</option><option>没加（被拒）</option></select></div>
-</div>
-
-<h2>二、他在做什么款（决定你拿什么布）</h2>
-<div class="card">
-  <div class="row"><label>品类</label><select id="p_type"><option value="">选</option><option>轻薄羽绒服</option><option>羽绒马甲</option><option>棉服／夹克</option><option>其他</option></select></div>
-  <div class="row"><label>客群</label><select id="p_who"><option value="">选</option><option>女款</option><option>男款</option><option>童装</option><option>男女都有</option></select></div>
-  <div class="row"><label>价位带</label><select id="p_price"><option value="">选</option><option>300 以下</option><option>300–600</option><option>600–1000</option><option>1000 以上</option><option>不知道</option></select></div>
-  <div class="row"><label>上市时间</label><select id="p_season"><option value="">选</option><option>已在卖</option><option>1 个月内</option><option>1–3 个月</option><option>明年春夏</option><option>没定</option></select></div>
-  <div class="row"><label>现用成分</label><select id="f_comp"><option value="">选</option><option>锦纶（N）</option><option>涤纶（P）</option><option>混纺</option><option>不知道</option></select></div>
-  <div class="row"><label>现用规格</label><select id="f_spec"><option value="">选</option><option>15D</option><option>20D</option><option>30D</option><option>40D 以上</option><option>不知道</option></select></div>
-  <div class="row"><label>克重</label><input type="number" id="f_gsm" inputmode="numeric"><span class="u">g/㎡</span></div>
-  <div class="row"><label>门幅</label><input type="number" id="f_width" inputmode="numeric"><span class="u">cm</span></div>
-  <div class="row"><label>现拿货价</label><input type="number" id="f_cost" inputmode="decimal"><span class="u">元/米</span></div>
-  <div class="row"><label>现在几家供应商</label><select id="f_supp"><option value="">选</option><option>1 家（独家）</option><option>2–3 家</option><option>3 家以上</option><option>不知道</option></select></div>
-  <div class="row"><label>店内 SKU／款数</label><select id="s_sku"><option value="">选</option><option>10 款以内</option><option>10–30 款</option><option>30 款以上</option><option>看不到</option></select></div>
-  <div class="row"><label>主色系</label><input type="text" id="s_color" placeholder="黑/米白/雾蓝…"></div>
-  <div class="row"><label>做不做出口</label><select id="s_exp"><option value="">选</option><option>做出口</option><option>只做内销</option><option>不知道</option></select></div>
-  <div class="row"><label>账期／付款</label><select id="s_pay"><option value="">选</option><option>现款</option><option>月结 30 天</option><option>月结 60 天以上</option><option>不清楚</option></select></div>
-  <div class="row"><label>打样周期</label><input type="number" id="s_make" inputmode="numeric"><span class="u">天</span></div>
-</div>
-<p class="how"><b>怎么聊出来：</b>「你们这一季轻薄款卖得怎么样？大概什么价位带？」→ 价位一问，成分和克重基本能猜；不要直接问"你们用什么布"，改成「我手上有一块 15D 的，你看看跟你们现在用的像不像」——把布递过去，他自己会说。</p>
-
-<h2>三、采购行为</h2>
-<div class="card">
-  <div class="row"><label>月用量</label><input type="number" id="b_qty" inputmode="numeric"><span class="u">米</span></div>
-  <div class="row"><label>翻单频率</label><select id="b_rep"><option value="">选</option><option>每月翻</option><option>每季翻</option><option>一年一次</option><option>看款</option><option>不知道</option></select></div>
-  <div class="row"><label>是否打样</label><select id="b_sample"><option value="">选</option><option>打样</option><option>直接大货</option><option>看情况</option></select></div>
-  <div class="row"><label>交期要求</label><input type="number" id="b_lead" inputmode="numeric"><span class="u">天</span></div>
-  <div class="row"><label>起订量敏感</label><select id="b_moq"><option value="">选</option><option>很敏感（几千元起做）</option><option>一般</option><option>不敏感</option></select></div>
-</div>
-
-<h2>四、痛点（多选，勾中最刺的那 2–3 个）</h2>
-<div class="card">
-  <div class="chips">
-    <label><input type="checkbox" class="pain" value="钻绒／防绒">钻绒／防绒</label>
-    <label><input type="checkbox" class="pain" value="手感（硬／响／滑）">手感</label>
-    <label><input type="checkbox" class="pain" value="起皱／回弹">起皱／回弹</label>
-    <label><input type="checkbox" class="pain" value="色差／缸差">色差／缸差</label>
-    <label><input type="checkbox" class="pain" value="色牢度">色牢度</label>
-    <label><input type="checkbox" class="pain" value="交期不准">交期不准</label>
-    <label><input type="checkbox" class="pain" value="价格高">价格高</label>
-    <label><input type="checkbox" class="pain" value="三防洗几次就没了">三防不耐洗</label>
-    <label><input type="checkbox" class="pain" value="抗静电">抗静电</label>
-    <label><input type="checkbox" class="pain" value="门幅空差／补货">门幅空差</label>
-    <label><input type="checkbox" class="pain" value="其他">其他</label>
+  <div class="row"><label>档口</label><input type="text" id="shop" placeholder="例：五德 1 幢 9 层"></div>
+  <div class="row"><label>联系人</label><input type="text" id="name" placeholder="姓 + 称呼"></div>
+  <div class="qh">身份</div>
+  <div class="chips" id="role">
+    <label class="chip"><input type="radio" name="role" value="老板"><span>老板</span></label>
+    <label class="chip"><input type="radio" name="role" value="设计师"><span>设计师</span></label>
+    <label class="chip"><input type="radio" name="role" value="采购／跟单"><span>采购／跟单</span></label>
+    <label class="chip"><input type="radio" name="role" value="店员"><span>店员</span></label>
   </div>
 </div>
-<p class="how"><b>怎么聊出来：</b>别问「有什么问题」，要问「上一次退货／返工是因为什么？」「洗完之后客户有没有回来找过？」——人只会讲具体的事，不会主动说缺点。</p>
 
-<h2>五、决策链 &amp; 竞争</h2>
+<h2>二、在做什么款</h2>
 <div class="card">
-  <div class="row"><label>谁定样</label><select id="k_sample"><option value="">选</option><option>老板娘／老板</option><option>设计师</option><option>采购</option><option>销售反馈</option><option>不清楚</option></select></div>
-  <div class="row"><label>谁定色</label><select id="k_color"><option value="">选</option><option>老板</option><option>设计师</option><option>客户／买手</option><option>不清楚</option></select></div>
-  <div class="row"><label>谁谈价</label><select id="k_price"><option value="">选</option><option>老板</option><option>采购</option><option>老板娘</option><option>不清楚</option></select></div>
-  <div class="row"><label>现用哪家</label><input type="text" id="k_who" placeholder="品牌/产地，如 平湖／盛泽"></div>
-  <div class="row"><label>没换的原因</label><select id="k_why"><option value="">选</option><option>价格</option><option>关系／账期</option><option>品质稳</option><option>交期稳</option><option>没想过／没空试</option><option>还不知道</option></select></div>
-</div>
-<p class="how"><b>怎么聊出来：</b>「你们现在这块布是谁家在供？合作多久了？」「换供应商最担心什么？」——问"担心什么"比问"为什么不用我"好答十倍。</p>
-
-<h2>六、本次下一步（离店前定一个动作）</h2>
-<div class="card">
-  <div class="chips">
-    <label><input type="checkbox" class="nx" value="留样（哪几块）">留样（哪几块）</label>
-    <label><input type="checkbox" class="nx" value="加微信">加微信</label>
-    <label><input type="checkbox" class="nx" value="发色卡">发色卡</label>
-    <label><input type="checkbox" class="nx" value="约时间再来">约时间再来</label>
-    <label><input type="checkbox" class="nx" value="报价">报价</label>
-    <label><input type="checkbox" class="nx" value="等他找">等他找我</label>
+  <div class="qh">品类</div>
+  <div class="chips" id="type">
+    <label class="chip"><input type="radio" name="type" value="轻薄羽绒服"><span>轻薄羽绒服</span></label>
+    <label class="chip"><input type="radio" name="type" value="羽绒马甲"><span>羽绒马甲</span></label>
+    <label class="chip"><input type="radio" name="type" value="棉服／夹克"><span>棉服／夹克</span></label>
   </div>
-  <div class="row"><label>约的时间／备注</label><input type="text" id="n_note" class="wide" placeholder="几天后、找谁"></div>
+  <div class="qh">价位带</div>
+  <div class="chips" id="price">
+    <label class="chip"><input type="radio" name="price" value="300 以下"><span>300 以下</span></label>
+    <label class="chip"><input type="radio" name="price" value="300–600"><span>300–600</span></label>
+    <label class="chip"><input type="radio" name="price" value="600–1000"><span>600–1000</span></label>
+    <label class="chip"><input type="radio" name="price" value="1000 以上"><span>1000 以上</span></label>
+  </div>
+  <div class="qh">现用什么布</div>
+  <div class="chips" id="fab">
+    <label class="chip"><input type="radio" name="fab" value="锦纶 15D"><span>锦纶 15D</span></label>
+    <label class="chip"><input type="radio" name="fab" value="锦纶 20D"><span>锦纶 20D</span></label>
+    <label class="chip"><input type="radio" name="fab" value="锦纶 30D+"><span>锦纶 30D+</span></label>
+    <label class="chip"><input type="radio" name="fab" value="涤纶"><span>涤纶</span></label>
+    <label class="chip"><input type="radio" name="fab" value="不知道"><span>不知道</span></label>
+  </div>
+  <div class="qh">月用量</div>
+  <div class="chips" id="qty">
+    <label class="chip"><input type="radio" name="qty" value="500 米以内"><span>500 米内</span></label>
+    <label class="chip"><input type="radio" name="qty" value="500–2000 米"><span>500–2000</span></label>
+    <label class="chip"><input type="radio" name="qty" value="2000 米以上"><span>2000 米以上</span></label>
+    <label class="chip"><input type="radio" name="qty" value="不知道"><span>不知道</span></label>
+  </div>
 </div>
 
-<button class="primary" id="run">生成客户简报</button>
-<button class="ghost" id="save">保存到本机记录</button>
+<h2>三、痛点（勾 1–3 个最刺的）</h2>
+<div class="card">
+  <div class="chips" id="pain">
+    <label class="chip"><input type="checkbox" class="pain" value="钻绒"><span>钻绒</span></label>
+    <label class="chip"><input type="checkbox" class="pain" value="手感"><span>手感</span></label>
+    <label class="chip"><input type="checkbox" class="pain" value="起皱"><span>起皱</span></label>
+    <label class="chip"><input type="checkbox" class="pain" value="色差／缸差"><span>色差／缸差</span></label>
+    <label class="chip"><input type="checkbox" class="pain" value="色牢度"><span>色牢度</span></label>
+    <label class="chip"><input type="checkbox" class="pain" value="交期"><span>交期</span></label>
+    <label class="chip"><input type="checkbox" class="pain" value="价格"><span>价格</span></label>
+    <label class="chip"><input type="checkbox" class="pain" value="三防不耐洗"><span>三防不耐洗</span></label>
+  </div>
+</div>
+
+<h2>四、谁定样 · 下一步</h2>
+<div class="card">
+  <div class="qh">谁定样</div>
+  <div class="chips" id="dec">
+    <label class="chip"><input type="radio" name="dec" value="老板／老板娘"><span>老板</span></label>
+    <label class="chip"><input type="radio" name="dec" value="设计师"><span>设计师</span></label>
+    <label class="chip"><input type="radio" name="dec" value="采购"><span>采购</span></label>
+    <label class="chip"><input type="radio" name="dec" value="不清楚"><span>不清楚</span></label>
+  </div>
+  <div class="qh">下一步（只选一个）</div>
+  <div class="chips" id="next">
+    <label class="chip"><input type="radio" name="next" value="留了样"><span>留了样</span></label>
+    <label class="chip"><input type="radio" name="next" value="加了微信"><span>加了微信</span></label>
+    <label class="chip"><input type="radio" name="next" value="发色卡"><span>发色卡</span></label>
+    <label class="chip"><input type="radio" name="next" value="约了时间"><span>约了时间</span></label>
+    <label class="chip"><input type="radio" name="next" value="没进展"><span>没进展</span></label>
+  </div>
+  <div class="row" style="margin-top:6px"><label>备注</label><input type="text" id="note" placeholder="一句话，可不填"></div>
+</div>
+
+<button class="primary" id="run">生成简报</button>
+<button class="ghost" id="save">存到本机</button>
 
 <div class="out" id="out">
-  <div class="t">可复制发到自己微信的文件</div>
+  <div class="t">复制发给自己微信</div>
   <pre id="txt"></pre>
   <button class="ghost" id="copy" style="margin-top:10px">复制简报</button>
 </div>
 
-<h2>七、聊天怎么展开：八步打法（照着走，不冷场）</h2>
-
-<h3 class="st">0｜进店前 30 秒（准备）</h3>
+<h2>五、聊天怎么展开（四步就够）</h2>
 <div class="card">
-  <div class="q"><div class="say">手上只拿两样：两块有差异的布（例如 15D 30 g 与 20D 40 g）＋一张名片。</div><div class="why">拿布进店＝给东西，不是要东西；不用先介绍自己。</div></div>
-  <div class="q"><div class="say">先看门口三样：模特／挂样是什么款、价签价位、主打色。看完再开口。</div><div class="why">一开口就说到她店里的款，比任何开场白都有效。</div></div>
-  <div class="q"><div class="say">目标只定一个：拿到对方微信，或约到下一次。</div><div class="why">第一次陌拜不求解单。想卖货，十分钟就出局。</div></div>
+  <div class="q"><div class="say">① 开场：「我看你们橱窗那件是 15D 的轻薄款吧？我带了块同规格的，你摸一下。」</div><div class="why">先证明你懂行，再给样。别说「我是做面料的，要不要看看」。</div></div>
+  <div class="q"><div class="say">② 给样：「这块偏薄，做无胆款要看充绒量。」＋「你们现在用的克重多少？」</div><div class="why">主动说缺点最可信；她的回答就是你要的数。</div></div>
+  <div class="q"><div class="say">③ 探需：「轻薄款卖哪一档价位？大概一个月用多少米？」</div><div class="why">价位定档次，用量定值不值得跟。</div></div>
+  <div class="q"><div class="say">④ 收尾：「这块留给你比一比，加个微信，我回去把色卡发你。」</div><div class="why">留样＋加微信＋定具体日期，三件事必做。</div></div>
 </div>
 
-<h3 class="st">1｜开场 15 秒（按身份选一句）</h3>
+<h2>六、三句话术，专问痛点</h2>
 <div class="card">
-  <div class="q"><div class="say">对设计师：「我看你们橱窗那件是 15D 的轻薄款吧？我带了块同规格的，你摸一下手感。」</div><div class="why">先证明你懂行（说出规格），再给样。</div><div class="no">别说：「你好，我是做面料的，要不要看看？」（等于推销，直接被拒）</div></div>
-  <div class="q"><div class="say">对老板／老板娘：「你们这一季轻薄款走得怎么样？我这边做羽绒服面料的，晋江自己染整。」</div><div class="why">先问他的生意，再报自己；「自己染整」是记忆点。</div></div>
-  <div class="q"><div class="say">对店员：「你帮我看看，你们店哪个款卖得最好？我不找老板，就想问问顾客都在意什么。」</div><div class="why">店员最知道顾客抱怨什么；低打扰，也最容易拿到一手信息。</div></div>
+  <div class="q"><div class="say">「上一次退货／返工，是因为什么？」</div><div class="why">人只会讲具体的事，不会说「我有什么问题」。</div></div>
+  <div class="q"><div class="say">「洗完之后，客户有没有回来找过？」</div><div class="why">问出三防、色牢度、防绒的真实体感。</div></div>
+  <div class="q"><div class="say">「换供应商，你最担心什么？」</div><div class="why">比「为什么不用我」好答十倍。</div></div>
 </div>
 
-<h3 class="st">2｜破冰：三个安全话题（从她店里的东西说起）</h3>
-<div class="card">
-  <div class="q"><div class="say">① 陈列：「这排是今年新款吧？这个浅灰蓝卖得好吗？」</div><div class="why">聊她花心思的东西，人愿意讲。</div></div>
-  <div class="q"><div class="say">② 天气：「今年冷得晚，轻薄款是不是压到十一月才动？」</div><div class="why">天气是天然话题，也自然带出售卖节奏与补货时间。</div></div>
-  <div class="q"><div class="say">③ 上新：「你们多久上一次新？上新的样是谁定？」</div><div class="why">自然过渡到决策链。</div></div>
-</div>
-
-<h3 class="st">3｜给样：把布递出去的四个动作</h3>
-<div class="card">
-  <div class="q"><div class="say">动作一：摊在手上，不递名片先递布——「你先摸一下这块。」</div><div class="why">手感自己会说话；她摸了就会比较。</div></div>
-  <div class="q"><div class="say">动作二：主动说缺点——「这块偏薄，如果做无胆的，得看你的充绒量。」</div><div class="why">敢说缺点的人才可信；也逼出她的真实标准。</div></div>
-  <div class="q"><div class="say">动作三：要她的标准——「你们现在用的那款，克重多少、门幅多少？」</div><div class="why">她回答的同时，你的记录表就填掉了三格。</div></div>
-  <div class="q"><div class="say">动作四：留钩——「这块你要不要留一块？回去跟你们现在用的比一比。」</div><div class="why">留样是她欠你的一次回话；下次跟进有理由。</div></div>
-</div>
-
-<h3 class="st">4｜探需 5 问：从生意问到规格</h3>
-<div class="card">
-  <div class="q"><div class="say">问 1（价位）：「你们轻薄款主要卖给哪一档？三百多，还是六百以上？」</div><div class="why">价位 → 面料档次，一问就框定。</div></div>
-  <div class="q"><div class="say">问 2（用量）：「一款大概做多少件？一个月大概用多少米？」</div><div class="why">用量＝你在她心里的分量；也判断是否值得跟进。</div></div>
-  <div class="q"><div class="say">问 3（频率）：「是每月翻，还是一季一次？」</div><div class="why">翻单频率高＝现金流快、交付要求高。</div></div>
-  <div class="q"><div class="say">问 4（来源）：「你们现在在哪拿？平湖还是盛泽？」</div><div class="why">产地决定竞争方式：平湖近、盛泽便宜。</div></div>
-  <div class="q"><div class="say">问 5（标准）：「你们验货看哪几项？防绒几根、色牢度几级？」</div><div class="why">把她的技术门槛问到数字，后面才好对报告。</div></div>
-</div>
-
-<h3 class="st">5｜追问痛点：四把钩子（只能从具体事件问出来）</h3>
-<div class="card">
-  <div class="q"><div class="say">钩子一（最近一次）：「上一次退货或返工，是因为什么？」</div><div class="why">人只会讲具体的事，不会主动说缺点。</div></div>
-  <div class="q"><div class="say">钩子二（谁反馈）：「是你们的客户回来找，还是下面门店反映？」</div><div class="why">分清是品质问题还是销售问题。</div></div>
-  <div class="q"><div class="say">钩子三（损失）：「那一批后来怎么处理的？补货还是折价？」</div><div class="why">量出痛点值多少钱，就是你方案的价格锚。</div></div>
-  <div class="q"><div class="say">钩子四（洗后）：「洗完之后有没有来找过？掉色、跑绒、不防水？」</div><div class="why">把三防、色牢度、防绒三项全勾出来。</div></div>
-</div>
-
-<h3 class="st">6｜决策链与竞争（别问"为什么不用我"）</h3>
-<div class="card">
-  <div class="q"><div class="say">「样是谁定？色卡谁签字？价格最后谁拍板？」</div><div class="why">设计师定样、老板定色定价——下次知道找谁。</div></div>
-  <div class="q"><div class="say">「你们现在这块布是谁家在供？合作多久了？」</div><div class="why">拿到竞争信息，不评论。</div></div>
-  <div class="q"><div class="say">「换供应商，你最担心什么？」</div><div class="why">比「为什么不用我」好答十倍；答案就是你的切入话术。</div></div>
-</div>
-
-<h3 class="st">7｜收尾：离店前必做三件事</h3>
-<div class="card">
-  <div class="q"><div class="say">① 加微信（先扫她，别只给名片）：「我回去把那两个色的色卡发你。」</div><div class="why">给一个"为什么加"的理由。</div></div>
-  <div class="q"><div class="say">② 定下一次：「我周三把样寄到，你看完我们再聊。」</div><div class="why">把模糊的"以后联系"变成一个具体日期。</div></div>
-  <div class="q"><div class="say">③ 门口回看：把店名、位置、她说的三个数字记进本页。</div><div class="why">走出十步就忘；当场记 60 秒，胜过回公司回忆。</div></div>
-</div>
-
-<h3 class="st">8｜说话技巧 8 条（决定她愿不愿意说）</h3>
-<div class="card">
-  <ol class="tk">
-    <li><b>留白 3 秒</b>：问完别抢话。沉默三秒，对方会自己补细节。</li>
-    <li><b>复述确认</b>：「你是说现在用的是 20D、36 克的？」——她纠正你，你就得到准数。</li>
-    <li><b>二选一</b>：「你们是做轻薄，还是也做马甲？」比"你们做什么"好答。</li>
-    <li><b>先给样，后问价</b>：空手问价＝被防；手里有布＝同行聊天。</li>
-    <li><b>不当场报价</b>：「价格我回去按你的用量算，今天先对规格。」</li>
-    <li><b>叫姓氏 + 称呼</b>： designers 叫「X 老师」，老板叫「X 总」。</li>
-    <li><b>控制时长</b>：首次 10–15 分钟，她忙就走；留样比说服有用。</li>
-    <li><b>说一个具体数</b>：「15D34F，36 克，143 门幅」——报得出数字的才像行家。</li>
-  </ol>
-</div>
-
-<h3 class="st">9｜冷场与被拒，六种接法</h3>
-<div class="card">
-  <div class="q"><div class="say">「我现在很忙」→「不耽误，就一块布，你摸一下，我留个样就走。」</div></div>
-  <div class="q"><div class="say">「我们有固定供应商」→「理解，大部分都固定。我就留一块样，哪天要对比一下手感，你能想到我。」</div></div>
-  <div class="q"><div class="say">「你留个资料就行」→「好，我放一张名片和一块样，上面写了色号；加个微信，我回去发色卡。」</div></div>
-  <div class="q"><div class="say">「你们价格高」→「看跟谁比。同样 15D，有的按 10 块卖，有的按 14 块；你现用的是哪一档？」</div></div>
-  <div class="q"><div class="say">对方沉默／只点头 → 停下推销，改问：「你们今年遇到最头疼的是哪一批货？」</div></div>
-  <div class="q"><div class="say">被赶走 → 「不好意思打扰，这块样留给你；我下周再来。」留下样，下次不陌生。</div></div>
-</div>
-
-<h3 class="st">10｜六个禁忌</h3>
+<h2>七、四个禁忌</h2>
 <div class="card">
   <ul class="tk">
+    <li>不空手进店；不先递传单（先递布）。</li>
     <li>不贬低同行（说别家不好＝她自己选错了）。</li>
-    <li>不追问她供应商名字之外的事（客户名、价格、订单）。</li>
-    <li>不在门口大声报价格（有同行和顾客）。</li>
-    <li>不空手进店、不塞传单、不留一堆资料。</li>
-    <li>不承诺做不到的交期与价格。</li>
-    <li>不加微信后当天群发广告（先发她留的样、再发色卡）。</li>
+    <li>不在门口大声报价；第一次不当场报价。</li>
+    <li>不加微信当天就群发广告（先发她要的色卡）。</li>
   </ul>
 </div>
 
 <h2>八、本机记录（最近 10 条）</h2>
-<div class="q"><div class="say">「我手上有一块 15D 的布，你摸摸看，跟你们现在用的像不像？」</div><div class="why">先给样、不推销；对方一摸就会说出他现用的是什么。</div><div class="no">别说：你们现在用什么布？多少钱一米？</div></div>
-<div class="q"><div class="say">「你们这一季轻薄款卖得怎么样？大概在什么价位带？」</div><div class="why">价位带 → 推成分、克重、门幅；比直接问规格好答。</div></div>
-<div class="q"><div class="say">「上一次退货／返工，是因为什么？」</div><div class="why">痛点只能从具体事件里问出来，不能从"有什么问题"问出来。</div></div>
-<div class="q"><div class="say">「洗完之后，客户有没有回来找过？」</div><div class="why">引出三防、色牢度、防绒三项的真实体感。</div></div>
-<div class="q"><div class="say">「你们现在是哪家在供？合作多久了？」</div><div class="why">拿到竞争信息；别贬低同行，只问"换了最担心什么"。</div></div>
-<div class="q"><div class="say">「样品是谁定？色卡谁签字？」</div><div class="why">决策链；问出来才知道下次找谁。</div></div>
-<div class="q"><div class="say">「我这边有块 118 雨云灰，要不要留一块给你比一比？」</div><div class="why">离店前定下一个具体动作——留样、加微信、约时间。</div></div>
-
-<h2>八、本机记录（最近 10 条）</h2>
 <div class="card"><div class="recs" id="recs">还没有记录。</div></div>
-<p class="note">数据存在这台手机浏览器里（localStorage），不上传、换手机或清缓存会丢；重要的请复制简报另存。微信内置浏览器与 Safari 存储不互通——别在微信里填。</p>
+<p class="note">只存本机浏览器（localStorage），不上传；换手机或清缓存会丢。重要记录请复制简报另存。微信内置浏览器与 Safari 存储不互通，别在微信里填。</p>
 
 <div class="qrrow">
   <figure class="qrcell"><img src="../assets/img/wechat-qr.jpg?v=3" alt="微信二维码：TT纺织 窦金龙"><figcaption>微信 · 窦金龙</figcaption></figure>
@@ -289,69 +202,47 @@ ol.tk b,ul.tk b{color:#12556f}
 <script>
 (function(){
   var $=function(i){return document.getElementById(i);};
-  var ids=['d_date','d_shop','d_loc','d_name','d_role','d_wx','p_type','p_who','p_price','p_season','f_comp','f_spec','f_gsm','f_width','f_cost','f_supp','b_qty','b_rep','b_sample','b_lead','b_moq','k_sample','k_color','k_price','k_who','k_why','n_note','s_sku','s_color','s_exp','s_pay','s_make'];
-  function today(){var d=new Date();var m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);return d.getFullYear()+'-'+m+'-'+dd;}
-  $('d_date').value=today();
-  function v(id){return ($(id).value||'').trim();}
-  function checked(cls){return [].map.call(document.querySelectorAll('.'+cls+':checked'),function(x){return x.value;});}
-  function plusDays(n){var d=new Date();d.setDate(d.getDate()+n);var m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);return m+'-'+dd;}
+  function pick(name){var el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:'';}
+  function pains(){return [].map.call(document.querySelectorAll('.pain:checked'),function(x){return x.value;});}
+  function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function plus(n){var d=new Date();d.setDate(d.getDate()+n);return ('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
   function brief(){
-    var L=[], shop=v('d_shop')||'（档口未填）', date=v('d_date')||today();
-    L.push('【陌拜简报】'+date+' · '+shop+(v('d_loc')?'（'+v('d_loc')+'）':''));
-    L.push('联系人：'+(v('d_name')||'—')+'｜身份：'+(v('d_role')||'—')+'｜微信：'+(v('d_wx')||'—'));
-    L.push('');
-    L.push('做什么款：'+(v('p_type')||'—')+'／'+(v('p_who')||'—')+'／价位 '+(v('p_price')||'—')+'／上市 '+(v('p_season')||'—'));
-    L.push('现用布：'+(v('f_comp')||'—')+' '+(v('f_spec')||'—')+(v('f_gsm')?(' · '+v('f_gsm')+' g/㎡'):'')+(v('f_width')?(' · '+v('f_width')+' cm'):'')+(v('f_cost')?(' · '+v('f_cost')+' 元/米'):''));
-    L.push('供应商：'+(v('f_supp')||'—')+'｜SKU '+(v('s_sku')||'—')+'｜主色 '+(v('s_color')||'—'));
-    L.push('出口：'+(v('s_exp')||'—')+'｜账期 '+(v('s_pay')||'—')+'｜打样周期 '+(v('s_make')?('约 '+v('s_make')+' 天'):'—'));
-    L.push('');
-    L.push('采购：月用量 '+(v('b_qty')?('约 '+v('b_qty')+' 米'):'—')+'／翻单 '+(v('b_rep')||'—')+'／'+(v('b_sample')||'—')+'／交期 '+(v('b_lead')?('约 '+v('b_lead')+' 天'):'—')+'／起订 '+(v('b_moq')||'—'));
-    L.push('痛点：'+(checked('pain').join('、')||'—'));
-    L.push('决策链：定样 '+(v('k_sample')||'—')+'｜定色 '+(v('k_color')||'—')+'｜谈价 '+(v('k_price')||'—'));
-    L.push('竞争：现用 '+(v('k_who')||'—')+'｜没换原因 '+(v('k_why')||'—'));
-    L.push('');
-    L.push('下一步：'+(checked('nx').join('、')||'—')+(v('n_note')?('（'+v('n_note')+'）'):''));
-    L.push('跟进：D+1 '+plusDays(1)+' 发色卡／D+3 '+plusDays(3)+' 问手感／D+7 '+plusDays(7)+' 约样或报价');
-    L.push('');
-    L.push('待补：'+gaps());
+    var shop=($('shop').value||'').trim()||'（未填档口）', nm=($('name').value||'').trim(), L=[];
+    L.push('【陌拜】'+today()+' · '+shop+(nm?(' · '+nm):''));
+    L.push('身份 '+(pick('role')||'—')+'｜品类 '+(pick('type')||'—')+'｜价位 '+(pick('price')||'—'));
+    L.push('现用布 '+(pick('fab')||'—')+'｜月用量 '+(pick('qty')||'—'));
+    L.push('痛点 '+(pains().join('、')||'—'));
+    L.push('谁定样 '+(pick('dec')||'—')+'｜下一步 '+(pick('next')||'—'));
+    var n=($('note').value||'').trim(); if(n) L.push('备注 '+n);
+    L.push('跟进：D+1 '+plus(1)+' 发色卡／D+3 '+plus(3)+' 问手感／D+7 '+plus(7)+' 约样或报价');
+    var g=[]; if(!pick('price'))g.push('价位'); if(!pick('fab'))g.push('什么布'); if(!pick('qty'))g.push('月用量'); if(!pains().length)g.push('痛点'); if(!pick('next'))g.push('下一步');
+    L.push('待补：'+(g.length?g.join('、'):'无'));
     return L.join('\n');
   }
-  function gaps(){
-    var g=[];
-    if(!v('p_price')) g.push('价位带');
-    if(!v('f_comp')) g.push('现用成分');
-    if(!checked('pain').length) g.push('痛点');
-    if(!v('k_sample')) g.push('谁定样');
-    if(!checked('nx').length) g.push('下一步动作');
-    return g.length? g.join('、') : '无（信息基本齐了）';
-  }
-  function render(){
-    var t=brief(); $('txt').textContent=t; $('out').classList.add('on');
-  }
-  $('run').addEventListener('click', function(){ render(); window.scrollTo({top:document.getElementById('out').offsetTop-40,behavior:'smooth'}); });
+  $('run').addEventListener('click', function(){ $('txt').textContent=brief(); $('out').classList.add('on'); window.scrollTo({top:$('out').offsetTop-40,behavior:'smooth'}); });
   $('copy').addEventListener('click', function(){
-    var t=$('txt').textContent, b=$('copy');
+    var t=$('txt').textContent,b=$('copy');
     if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制简报';},1500);});}
     else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();b.textContent='已复制';setTimeout(function(){b.textContent='复制简报';},1500);}
   });
-  // 本机记录
-  var KEY='rd_records_v1';
+  var KEY='visit_records_v1';
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
-  function saveRec(){ var a=load(); a.unshift({t:v('d_date')||today(), shop:v('d_shop')||'未填档口', txt:brief()}); if(a.length>10)a=a.slice(0,10); localStorage.setItem(KEY,JSON.stringify(a)); renderRecs(); }
   function renderRecs(){
-    var a=load(), box=$('recs'); if(!a.length){box.textContent='还没有记录。';return;}
+    var a=load(),box=$('recs'); if(!a.length){box.textContent='还没有记录。';return;}
     box.innerHTML='';
     a.forEach(function(r){
       var d=document.createElement('div'); d.className='r';
-      var b=document.createElement('b'); b.textContent=r.t+' '+r.shop;
+      var b=document.createElement('b'); b.textContent=r.t+' '+(r.shop||'');
       var btn=document.createElement('button'); btn.textContent='打开';
-      btn.addEventListener('click',function(){ $('txt').textContent=r.txt; $('out').classList.add('on'); window.scrollTo({top:document.getElementById('out').offsetTop-40,behavior:'smooth'}); });
+      btn.addEventListener('click',function(){ $('txt').textContent=r.txt; $('out').classList.add('on'); window.scrollTo({top:$('out').offsetTop-40,behavior:'smooth'}); });
       d.appendChild(b); d.appendChild(btn); box.appendChild(d);
     });
   }
-  $('save').addEventListener('click', saveRec);
+  $('save').addEventListener('click', function(){
+    var a=load(); a.unshift({t:today(),shop:($('shop').value||'未填'),txt:brief()}); if(a.length>10)a=a.slice(0,10);
+    localStorage.setItem(KEY,JSON.stringify(a)); renderRecs(); $('save').textContent='已保存'; setTimeout(function(){$('save').textContent='存到本机';},1500);
+  });
   renderRecs();
-  // 分享
   var url=location.href.split('#')[0];
   $('surl').textContent=url;
   $('btnShare').addEventListener('click',function(){$('sbox').classList.add('on');});
