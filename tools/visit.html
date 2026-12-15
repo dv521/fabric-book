@@ -67,6 +67,8 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
 .qrcell figcaption{font-size:12px;color:#7a8794;margin-top:6px;white-space:nowrap}
 .foot{margin-top:22px;font-size:11.5px;color:#93a1ad;text-align:center}
 .note{font-size:12.5px;color:var(--grey);line-height:1.7;margin-top:12px}
+body.editing .tool-share{display:none}
+.qh+.chips{margin-bottom:2px}
 .share-box{position:fixed;left:16px;right:16px;bottom:24px;z-index:10001;background:#fff;border:1px solid #cfdde9;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(18,32,44,.18);font:14px/1.6 inherit;display:none}
 .share-box.on{display:block}
 .share-box .u{word-break:break-all;color:#12556f;background:#f4f9fc;border-radius:8px;padding:8px 10px}
@@ -81,7 +83,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1215e</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1215f</span></p>
 </header>
 
 <div id="viewList">
@@ -335,10 +337,10 @@ grant select, insert, update, delete on public.archive to anon;
     if(!$('vdate').value) $('vdate').value=today();
     $('out').classList.remove('on'); $('txt').textContent='';
     window.__editing = r.cust||'';
-    $('viewList').style.display='none'; $('viewForm').classList.add('on');
+    $('viewList').style.display='none'; $('viewForm').classList.add('on'); document.body.classList.add('editing');
     window.scrollTo(0,0);
   }
-  function closeForm(){ $('viewForm').classList.remove('on'); $('viewList').style.display='block'; renderList(); window.scrollTo(0,0); }
+  function closeForm(){ document.body.classList.remove('editing'); $('viewForm').classList.remove('on'); $('viewList').style.display='block'; renderList(); window.scrollTo(0,0); }
   $('btnBack').addEventListener('click', closeForm);
   $('btnNew').addEventListener('click', function(){ openForm(null,true); });
 
