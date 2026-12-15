@@ -416,14 +416,12 @@ grant select, insert, update, delete on public.archive to anon;
 
 
   // ---------- 云同步（Supabase · archive 表） ----------
-  var CLOUD={url:'https://ekzfvxlqaoylkfpcungh.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVremZ2eGxxYW95bGtmcGN1bmdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxOTczNTEsImV4cCI6MjEwODc3MzM1MX0.I2KdsLNSNWloF-vOppMyRLaid6PMTO_cLtEuaWlQnq0',table:'visits'};   // 迁到 archive 表时只改这一处
+  var CLOUD={url:'https://ekzfvxlqaoylkfpcungh.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVremZ2eGxxYW95bGtmcGN1bmdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxOTczNTEsImV4cCI6MjEwODc3MzM1MX0.I2KdsLNSNWloF-vOppMyRLaid6PMTO_cLtEuaWlQnq0',table:'archive'};
   function hdr(extra){ var h={'Content-Type':'application/json','apikey':CLOUD.key,'Authorization':'Bearer '+CLOUD.key}; if(extra) for(var k in extra) h[k]=extra[k]; return h; }
   function bar2(t,c){ var b=$('cloudBar'); if(!b) return; b.textContent=t; b.style.color=(c==='ok'?'#1a6b3c':(c==='bad'?'#a83232':'#7c8a97')); }
   function rowOf(r){
-    var last=(r.visits&&r.visits.length)?r.visits[r.visits.length-1]:{};
-    return {client_id:'arc:'+r.cust, name:r.cust, area:r.addr2||'', addr:r.addr1||'',
-            designer:r.owner||'', note:r.tel||'', created:last.date||null,
-            last_follow:last.date||null, hist:[{_arc:1, d:r._at||new Date().toISOString(), rec:r}]};
+    return {client_id:r.cust, cust:r.cust, owner:r.owner||'', tel:r.tel||'',
+            updated_at:(r._at||new Date().toISOString()), data:r};
   }
   function cloudUp(r){
     var body=JSON.stringify(rowOf(r));
@@ -431,7 +429,7 @@ grant select, insert, update, delete on public.archive to anon;
       .then(function(res){
         if(res.ok) return true;
         if(res.status===409){   // 已存在 → 改
-          return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?client_id=eq.'+encodeURIComponent('arc:'+r.cust),
+          return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?client_id=eq.'+encodeURIComponent(r.cust),
             {method:'PATCH',headers:hdr({'Prefer':'return=minimal'}),body:body})
             .then(function(r2){ if(!r2.ok) return r2.text().then(function(t){ throw new Error('HTTP '+r2.status+' '+t.slice(0,80)); }); return true; });
         }
@@ -439,11 +437,11 @@ grant select, insert, update, delete on public.archive to anon;
       });
   }
   function cloudDel(cust){
-    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?client_id=eq.'+encodeURIComponent('arc:'+cust),{method:'DELETE',headers:hdr()})
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?client_id=eq.'+encodeURIComponent(cust),{method:'DELETE',headers:hdr()})
       .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,80)); }); return true; });
   }
   function cloudPing(){
-    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?select=client_id&client_id=like.arc:*&limit=50',{headers:hdr()})
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?select=client_id&limit=1000',{headers:hdr()})
       .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,60)); }); return res.json(); })
       .then(function(j){ bar2('云端已连接（'+j.length+' 条可读）；保存后自动上云','ok'); return true; })
       .catch(function(e){ bar2('云端未连上：'+e.message+'（archive 表还没建，点下面「建表 SQL」复制）','bad'); return false; });
@@ -458,14 +456,14 @@ grant select, insert, update, delete on public.archive to anon;
   }
   function cloudPull(){
     bar2('正在读云端…','warn');
-    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?select=client_id,hist&client_id=like.arc:*',{headers:hdr()})
+    return fetch(CLOUD.url+'/rest/v1/'+CLOUD.table+'?select=client_id,data,updated_at',{headers:hdr()})
       .then(function(res){ if(!res.ok) return res.text().then(function(t){ throw new Error('HTTP '+res.status+' '+t.slice(0,60)); }); return res.json(); })
       .then(function(rows){
         var local=load(), map={};
         local.forEach(function(r){ map[r.cust]=r; });
         var add=0, upd=0;
         rows.forEach(function(x){
-          var hh=(x.hist&&x.hist[0])||{}, r=hh.rec||x.data||{}; if(!r.cust) return;
+          var r=x.data||{}; if(!r.cust) return;
           var cur=map[r.cust];
           if(!cur){ map[r.cust]=r; add++; }
           else if((r._at||'')>(cur._at||'')){ map[r.cust]=r; upd++; }
