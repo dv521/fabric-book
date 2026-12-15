@@ -68,6 +68,7 @@ button.ghost{display:block;width:100%;margin:6px 0;padding:12px;border:1px solid
 .foot{margin-top:22px;font-size:11.5px;color:#93a1ad;text-align:center}
 .note{font-size:12.5px;color:var(--grey);line-height:1.7;margin-top:12px}
 body.editing .tool-share{display:none}
+.locbtn{flex:0 0 auto;margin-left:8px;padding:8px 14px;border-radius:999px;background:#2f8fb5;color:#fff;text-decoration:none;font-size:13.5px;white-space:nowrap}
 .qh+.chips{margin-bottom:2px}
 .share-box{position:fixed;left:16px;right:16px;bottom:24px;z-index:10001;background:#fff;border:1px solid #cfdde9;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(18,32,44,.18);font:14px/1.6 inherit;display:none}
 .share-box.on{display:block}
@@ -83,7 +84,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1215i</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1215j</span></p>
 </header>
 
 <div id="viewList">
@@ -148,8 +149,9 @@ grant select, insert, update, delete on public.archive to anon;
     <div class="row"><label>客户</label><input type="text" id="cust" placeholder="档口／公司名（档案标题）"></div>
     <div class="row"><label>负责人</label><input type="text" id="owner" placeholder="姓名"></div>
     <div class="row"><label>电话</label><input type="tel" id="tel" inputmode="tel" placeholder="手机／微信"></div>
-    <div class="row"><label>公司地址</label><input type="text" id="addr1" placeholder="公司／工作室地址"></div>
-    <div class="row"><label>档口地址</label><input type="text" id="addr2" placeholder="市场＋楼层＋铺号"></div>
+    <div class="row"><label>公司地址</label><input type="text" id="addr1" placeholder="公司／工作室地址"><a href="javascript:void(0)" class="locbtn" data-for="addr1">取位置</a></div>
+    <div class="row"><label>档口地址</label><input type="text" id="addr2" placeholder="市场＋楼层＋铺号"><a href="javascript:void(0)" class="locbtn" data-for="addr2">取位置</a></div>
+    <div class="note" style="margin:-4px 0 8px">点「取位置」自动填到 省／市／区，街道门牌定位不到的自己接着写。</div>
     <div class="qh">风格（选一个）</div>
     <div class="chips">
       <label class="chip"><input type="radio" name="style" value="通勤"><span>通勤</span></label>
@@ -477,6 +479,32 @@ grant select, insert, update, delete on public.archive to anon;
   }
   $('btnSync').addEventListener('click', function(){ syncAll(); });
   $('btnPull').addEventListener('click', function(){ if(confirm('从云端读取并合并到本机档案？')) cloudPull(); });
+
+  // ---------- 取大体位置（省市区，门牌手写） ----------
+  document.querySelectorAll('.locbtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      var inp=document.getElementById(b.dataset.for);
+      if(!navigator.geolocation){ inp.placeholder='此浏览器不支持定位'; return; }
+      var old=b.textContent; b.textContent='定位中…';
+      navigator.geolocation.getCurrentPosition(function(pos){
+        var la=pos.coords.latitude, ln=pos.coords.longitude;
+        fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+la+'&longitude='+ln+'&localityLanguage=zh')
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            var parts=[], seen={};
+            [d.principalSubdivision,d.city,d.locality].forEach(function(x){ if(x&&!seen[x]){seen[x]=1;parts.push(x);} });
+            var area=parts.join('')||'';
+            var cur=(inp.value||'').trim();
+            if(!cur) inp.value=area;
+            else if(area && cur.indexOf(area)<0) inp.value=area+' '+cur;
+            b.textContent='已填大致位置（门牌请补）'; setTimeout(function(){b.textContent=old;},1800);
+          })
+          .catch(function(){ b.textContent='定位成功但地名取不到，请手写'; setTimeout(function(){b.textContent=old;},1800); });
+      }, function(err){
+        b.textContent=(err.code===1?'没给定位权限':'定位失败'); setTimeout(function(){b.textContent=old;},1600);
+      }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
+    });
+  });
 
   // ---------- 复制 ----------
   $('copy').addEventListener('click', function(){
