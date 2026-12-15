@@ -100,7 +100,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216k</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216l</span></p>
 </header>
 
 <div id="viewList">
@@ -408,13 +408,14 @@ grant select, insert, update, delete on public.archive to anon;
    +'.sub{text-align:center;font-size:10pt;margin-bottom:3mm}.pg{page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}'
    +'.vt{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:3px;text-align:center;vertical-align:middle;width:26px;background:#f3f3f3;font-weight:700;padding:6px 3px}'
    +'.vbox{height:120px;min-height:120px;vertical-align:top}.lbfull{text-align:left;height:36px;vertical-align:middle}'
-   +'@media screen{body{background:#fff;padding:14px}.pg{max-width:190mm;margin:0 auto 18px}}'
+   +'@media screen{body{background:#fff;padding:14px}.pg{max-width:190mm;margin:0 auto 18px;overflow-x:auto}}'
+   +'@media screen and (max-width:700px){body{padding:8px}.pg{padding:0}table{font-size:9pt}td{padding:3px 4px;line-height:1.5}.lb{white-space:normal}.vt{width:17px;letter-spacing:1px;font-size:9pt;padding:4px 1px}h1{font-size:16pt;margin-bottom:2mm}.sub{font-size:8.5pt}.vbox{height:86px;min-height:86px}.bar2{font-size:12px;padding:8px 8px;line-height:1.6}#pad{height:62px}}'
    +'.bar2{position:fixed;left:0;right:0;top:0;background:#2f8fb5;color:#fff;font:600 14px/1.4 inherit;padding:10px 14px;text-align:center}'
    +'@media print{.bar2{display:none}body{padding:0}}#pad{height:46px}@media print{#pad{display:none}}';
   function openPrint(html){
     var doc='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
       +'<title>客户拜访记录表</title><style>'+PRINTCSS+'</style></head><body>'
-      +'<div class="bar2">预览 · 确认无误后点 <button onclick="window.print()" style="border:0;border-radius:8px;padding:5px 12px;font:700 14px inherit;background:#fff;color:#12556f;margin-left:6px">打印 / 存为 PDF</button>　或 右上角菜单 → 打印</div><div id="pad"></div>'
+      +'<div class="bar2">预览　<button onclick="window.print()" style="border:0;border-radius:8px;padding:4px 10px;font:700 13px inherit;background:#fff;color:#12556f;margin:0 4px">打印 / 存为 PDF</button>　或右上角菜单→打印</div><div id="pad"></div>'
       +html+'</body></html>';
     var w=null;
     try{ w=window.open('','_blank'); }catch(e){}
