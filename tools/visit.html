@@ -525,7 +525,7 @@ grant select, insert, update, delete on public.archive to anon;
   $('btnSearch').addEventListener('click', function(){ renderList(); $('q').blur(); });
   $('btnClearQ').addEventListener('click', function(){ $('q').value=''; renderList(); });
   $('q').addEventListener('keydown', function(e){ if(e.key==='Enter'){ renderList(); $('q').blur(); } });
-  cloudPing();
+  cloudPing().then(function(ok){ if(ok && !load().length) cloudPull(true); });
 })();
 </script>
 </body>
