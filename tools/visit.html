@@ -89,7 +89,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218l</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1218m</span></p>
 </header>
 
 <div id="viewList">
@@ -242,8 +242,12 @@ grant select, insert, update, delete on public.archive to anon;
     function subseq(text,q){ var i=0; for(var k=0;k<text.length&&i<q.length;k++){ if(text[k]===q[i]) i++; } return i===q.length; }
     function hit(r){
       // 全字段模糊：拆词，每个词要么是子串，要么是顺序子序列（如「五德9」命中「五德1幢9层」）
-      var bag=[r.cust,r.owner,r.tel,r.addr1,r.addr2,r.styletxt,r.style,r.has,r.oldtxt,r.old,r.hobby,r.hobby2,r.sampleno,r.bulkno,r.studio,r.note,r.peer,r.friend,r.other,r.me]
-        .concat((r.visits||[]).map(function(v){return v.text||'';})).join(' ').toLowerCase();
+      // 全字段（含评级、调样、库存、体量、拜访内容…）拼成一段文字
+      var bag=Object.keys(r).filter(function(k){return k!=='_at'&&k!=='_from'&&k!=='visits';})
+        .map(function(k){ var v=r[k]; return (v==null||typeof v==='object')?'':String(v); })
+        .concat((r.visits||[]).map(function(v){return (v.text||'')+(v.acts&&v.acts.length?(' '+v.acts.join(' ')):'');}))
+        .concat(Object.keys(r).filter(function(k){return r[k]&&typeof r[k]==='object'&&k!=='visits';}).map(function(k){return JSON.stringify(r[k]);}))
+        .join(' ').toLowerCase();
       var toks=kw.split(/\s+/).filter(Boolean);
       for(var i=0;i<toks.length;i++){
         var t=toks[i];
