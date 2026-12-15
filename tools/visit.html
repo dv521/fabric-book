@@ -100,7 +100,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216h</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 数据存本机 <span style="opacity:.7">· v1216i</span></p>
 </header>
 
 <div id="viewList">
@@ -409,8 +409,8 @@ grant select, insert, update, delete on public.archive to anon;
   function openPrint(html){
     var doc='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
       +'<title>客户拜访记录表</title><style>'+PRINTCSS+'</style></head><body>'
-      +'<div class="bar2">要打印：点右上角菜单 →「打印」或「存为 PDF」；没弹出就点这里 <a href="javascript:window.print()" style="color:#fff;text-decoration:underline">再试一次</a></div><div id="pad"></div>'
-      +html+'<script>setTimeout(function(){try{window.print()}catch(e){}},500)<\/script></body></html>';
+      +'<div class="bar2">预览 · 确认无误后点 <button onclick="window.print()" style="border:0;border-radius:8px;padding:5px 12px;font:700 14px inherit;background:#fff;color:#12556f;margin-left:6px">打印 / 存为 PDF</button>　或 右上角菜单 → 打印</div><div id="pad"></div>'
+      +html+'</body></html>';
     var w=null;
     try{ w=window.open('','_blank'); }catch(e){}
     if(w){ try{ w.document.open(); w.document.write(doc); w.document.close(); return; }catch(e){} }
