@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12202c">
+<title>外贸起步工具包 · Export Starter Kit（中英双语）</title>
+<style>
+:root{--ink:#111d27;--ink2:#3f4b57;--mut:#7c8a97;--line:#e6eef4;--bg:#f4f8fb;--brand:#2f8fb5;--red:#A8352B;--ok:#14603c}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB",sans-serif;padding-bottom:40px}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px}
+header{background:#12202c;color:#fff;padding:18px 16px calc(14px + env(safe-area-inset-top));margin:0 -14px 12px}
+header h1{margin:0;font-size:19px}
+header p{margin:5px 0 0;font-size:12.5px;color:#a9bccb}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;margin-bottom:12px}
+h2{font-size:13px;color:var(--mut);letter-spacing:.07em;margin:0 0 10px;font-weight:700}
+h3{font-size:14.5px;margin:12px 0 6px;color:var(--ink)}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;font-size:13.8px;line-height:1.6;padding:6px 0;border-bottom:1px dashed #eef3f8}
+.kv:last-of-type{border-bottom:0}
+.kv .k{color:var(--mut);font-size:12.5px}
+.kv .v b{color:var(--ink)}
+.en{font-size:12.8px;color:#5b6875;line-height:1.55}
+.tmpl{background:#f8fbfd;border:1px dashed #cfdde9;border-radius:10px;padding:11px 12px;font-size:13.4px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.tmpl b{color:#12556f}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+button{border:0;border-radius:10px;padding:9px 13px;font-size:13px;font-weight:650;font-family:inherit;background:#eef6fb;color:#12556f}
+button.c{background:#1f6f95;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.2px;line-height:1.55}
+th{text-align:left;background:#f8fbfd;color:var(--ink2);font-weight:650;padding:7px 8px;border:1px solid var(--line)}
+td{padding:7px 8px;border:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+td b{color:var(--ink)}
+.tip{background:#f8fbfd;border:1px dashed #cfdde9;border-radius:10px;padding:10px 12px;font-size:12.8px;color:var(--ink2);line-height:1.75}
+.tip b{color:#12556f}
+.warn{background:#fdf6f5;border:1px solid #f0d8d4;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.75;color:#7c2d1f}
+.cm{color:var(--mut);font-size:12px;margin:8px 2px 2px;line-height:1.6}
+.qrrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px auto 8px;max-width:340px}
+.qrcell{margin:0;text-align:center;background:#fff;border:1px solid #e6eef4;border-radius:12px;padding:10px 4px 8px}
+.qrcell img{width:84px;height:84px;margin:0 auto;border-radius:6px;border:0;object-fit:contain;display:block;cursor:zoom-in}
+.qrcell figcaption{font-size:12px;color:#7a8794;margin-top:6px;white-space:nowrap}
+#qrZoom{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:10002;padding:20px}
+#qrZoom.on{display:flex}
+#qrZoom img{width:min(78vw,320px);height:min(78vw,320px);background:#fff;border-radius:8px;padding:10px;object-fit:contain}
+#qrZoom p{color:#fff;margin:14px 0 0;font-size:14px}
+.qrIds{font-size:12.5px;color:#7c8a97;text-align:center;margin:-2px 0 12px;line-height:1.9}.qrIds b{color:#12556f}.qrIds .copywx{border:1px solid #cfdde9;background:#fff;border-radius:8px;padding:3px 10px;font:inherit;font-size:12.5px;color:#12556f;margin-left:4px}
+.foot{color:var(--mut);font-size:11.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 2px 0}
+@media(max-width:520px){.kv{grid-template-columns:96px 1fr;font-size:13.4px}}
+@media print{
+  @page{size:A4;margin:10mm 8mm}
+  body{background:#fff;font-size:9.6px;line-height:1.4}
+  .wrap{max-width:none;padding:0}
+  header{background:#fff;color:#111d27;border-bottom:2px solid #111d27;padding:0 0 5px;margin:0 0 8px}
+  header p{color:#555}
+  section{border:0;padding:0;margin:0 0 8px;break-inside:avoid}
+  .kv{font-size:9.2px;padding:2px 0;grid-template-columns:80px 1fr}
+  .en{font-size:8.8px}
+  .tmpl{font-size:9px;padding:5px 7px}
+  table{font-size:9px} th,td{padding:3px 5px}
+  .tip,.warn{font-size:9px;padding:5px 7px}
+  .btns,.qrrow,.qrIds,#qrZoom{display:none!important}
+  .foot{font-size:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>外贸起步工具包 · Export Starter Kit</h1>
+    <p>15D34F 轻薄尼龙 · 产品卡／报价单模板／开发信／90 天行动表 · 中英双语，手机可看、A4 可打印</p>
+  </header>
+
+  <section>
+    <h2>一 · 产品卡（中英双语）Product Card</h2>
+
+    <h3>中文</h3>
+    <div class="kv"><div class="k">品名</div><div class="v"><b>15D34F 轻薄尼龙绸</b>（轻薄羽绒服面布）</div></div>
+    <div class="kv"><div class="k">成分</div><div class="v">100% 锦纶（尼龙 6 / PA6）</div></div>
+    <div class="kv"><div class="k">规格</div><div class="v">15D × 34F，<b>36 g/㎡</b>，有效门幅 <b>143 cm</b>，单丝约 0.44 旦</div></div>
+    <div class="kv"><div class="k">可选整理</div><div class="v">三防（防泼水／拒油／防污）、轧光、涂层、贴膜、无胆防绒</div></div>
+    <div class="kv"><div class="k">用途</div><div class="v">轻薄羽绒服、排骨羽绒、时装羽绒面布</div></div>
+    <div class="kv"><div class="k">起订量</div><div class="v">约 300 kg／色（染缸起定量，经验值）；小单另议</div></div>
+    <div class="kv"><div class="k">交期</div><div class="v">常规 20–32 天；旺季 35–50 天（经验值，以排单为准）</div></div>
+    <div class="kv"><div class="k">报价口径</div><div class="v">FOB 上海／宁波，美元／米；有效期 7–15 天</div></div>
+    <div class="kv"><div class="k">参考价</div><div class="v">约 11 元／米（2026 年口径，美元按当日报价换算）</div></div>
+
+    <h3>English</h3>
+    <div class="kv"><div class="k">Product</div><div class="v"><b>15D34F Lightweight Nylon Taffeta</b> — shell fabric for lightweight down jackets</div></div>
+    <div class="kv"><div class="k">Composition</div><div class="v">100% Nylon (PA6)</div></div>
+    <div class="kv"><div class="k">Specification</div><div class="v">15D × 34F, <b>36 g/m²</b>, cuttable width <b>143 cm</b>, approx. 0.44 denier per filament</div></div>
+    <div class="kv"><div class="k">Finishing</div><div class="v">Water / oil / stain repellent (3-proof), calendering, coating, film lamination, down-proof without lining</div></div>
+    <div class="kv"><div class="k">Use</div><div class="v">Lightweight down jackets, quilted down, fashion down shells</div></div>
+    <div class="kv"><div class="k">MOQ</div><div class="v">Approx. 300 kg per color (dye-vat minimum, experience value); small orders negotiable</div></div>
+    <div class="kv"><div class="k">Lead time</div><div class="v">20–32 days regular; 35–50 days peak season (experience value, subject to booking)</div></div>
+    <div class="kv"><div class="k">Price basis</div><div class="v">FOB Shanghai / Ningbo, USD per meter; validity 7–15 days</div></div>
+    <div class="kv"><div class="k">Indicative price</div><div class="v">About RMB 11 / m (2026 basis; converted at the day’s rate)</div></div>
+    <p class="cm">「经验值」项不是标准条款，报给客户前请以本厂实数替换；检测报告按 GB/T 14272-2021、GB/T 12705 等出具。</p>
+  </section>
+
+  <section>
+    <h2>二 · 报价单模板（8 个字段，中英对照）Quote Sheet</h2>
+    <div class="btns"><button class="c" onclick="copyEl('qt')">复制英文报价</button></div>
+    <div class="tmpl" id="qt">QUOTATION
+
+Item: 15D34F Lightweight Nylon Taffeta (down jacket shell)
+Composition: 100% Nylon (PA6)
+Spec: 15D × 34F | 36 g/m² | Cuttable width 143 cm
+Finish: [plain / calendered / 3-proof / coating / film / down-proof]
+Price: USD ___ / m, FOB [Shanghai / Ningbo]
+MOQ: ___ kg per color
+Lead time: ___ days after order confirmation
+Packing: roll packing, ___ m per roll
+Payment: T/T 30% deposit, 70% before shipment
+Validity: 7–15 days
+Sample: swatch cards free; courier collect
+Note: Tests available: GB/T 14272-2021, GB/T 12705 (down-proof)</div>
+    <table style="margin-top:10px">
+      <thead><tr><th style="width:30%">字段</th><th>写什么</th></tr></thead>
+      <tbody>
+        <tr><td><b>Item / Spec</b></td><td>品名＋D/F＋克重＋<b>有效门幅</b>（cuttable width，不是含边门幅）</td></tr>
+        <tr><td><b>Price basis</b></td><td>FOB 上海／宁波；写清 USD/m 还是 USD/kg；不含税／含税另注</td></tr>
+        <tr><td><b>MOQ</b></td><td>kg／色；低于起订写加价</td></tr>
+        <tr><td><b>Lead time</b></td><td>从定金到账或色卡确认起算，写清起算点</td></tr>
+        <tr><td><b>Payment</b></td><td>首单 T/T 30/70；不熟客户加信保或即期 L/C；不接受赊账</td></tr>
+        <tr><td><b>Validity</b></td><td>7–15 天；原料波动写调价条款</td></tr>
+        <tr><td><b>Packing</b></td><td>卷装、每卷米数、毛净重</td></tr>
+        <tr><td><b>Sample</b></td><td>样卡免费、运费到付；打样费可大货返还</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>三 · 首封开发信（英文 + 中文对照）First Cold Email</h2>
+    <div class="btns"><button class="c" onclick="copyEl('em')">复制英文开发信</button></div>
+    <div class="tmpl" id="em">Subject: 15D34F lightweight down-proof nylon — 36 g/m², 143 cm
+
+Hi [Name],
+
+I’m [Your name] from TT Textile. We are a fabric mill in Jinjiang, Fujian, with our own dyeing and finishing lines.
+
+We supply 15D34F lightweight nylon taffeta for down jackets: 100% nylon, 36 g/m², cuttable width 143 cm, 0.44 denier filaments. It can be finished plain, calendered, coated or film-laminated for down-proof use without lining, and with water / oil / stain repellent treatment.
+
+If you have a style in mind, I can send a swatch and a quote (FOB, USD/m) within one working day. Would a few sample cards be useful?
+
+Best regards,
+[Your name]
+TT Textile
+Email: [your@email.com]</div>
+    <h3>中文对照（自己留底，不要发客户）</h3>
+    <div class="tmpl" style="background:#fff">主题：15D34F 轻薄防绒尼龙 — 36 g/㎡，143 cm
+
+您好 [姓名]：
+
+我是 TT 纺织的 [姓名]。我们在福建晋江，有自己的染整产线。
+
+我们供应羽绒服用的 15D34F 轻薄尼龙绸：100% 锦纶，36 g/㎡，有效门幅 143 cm，单丝 0.44 旦。可做本白、轧光、涂层、贴膜（可不用胆布直接防绒），也可做三防整理。
+
+您若有正在做的款，我可以在一个工作日内寄样卡并报价（FOB，美元/米）。需要先寄几张样卡吗？
+
+顺祝商祺，
+[姓名] · TT 纺织</div>
+    <p class="cm">发信前替换方括号里的内容；不要写「best price」「100% down-proof」这类绝对话；附一页 PDF 产品卡即可，别塞大附件。</p>
+  </section>
+
+  <section>
+    <h2>四 · 90 天行动表（一个人做）90-day Plan</h2>
+    <table>
+      <thead><tr><th style="width:18%">时间</th><th>做什么</th><th style="width:26%">产出</th></tr></thead>
+      <tbody>
+        <tr><td><b>第 1–2 周</b></td><td>选 1 个市场（越南／孟加拉／中东）＋1 个产品；把产品卡和报价模板填成本厂实数；准备英文样卡</td><td>1 页产品卡＋1 份报价单</td></tr>
+        <tr><td><b>第 3–4 周</b></td><td>办资质：营业执照增项、海关备案（或找代理）；开外币账户；确认收款方式</td><td>能收美元、能出口</td></tr>
+        <tr><td><b>第 5–8 周</b></td><td>每天 2 小时找客户：Google 搜成衣厂、领英、B2B 平台、展会名录；每天 10 封开发信</td><td>50 个有效联系人</td></tr>
+        <tr><td><b>第 9–12 周</b></td><td>寄样 → 报价 → 追单；用同一套 PI；跑通首单（哪怕 1 缸）</td><td>首单出货、流程走完一遍</td></tr>
+      </tbody>
+    </table>
+    <div class="tip" style="margin-top:10px">
+      <b>每天固定动作：</b>早上 30 分钟发信／回信 → 下午 30 分钟跟样和报价 → 晚上把每个询盘记进表格（客户、国家、款式、报价、下一步、跟进日）。<br>
+      <b>首年只做：</b>现款（T/T 30/70）、小单、单色单规格。不赊账、不压整柜。
+    </div>
+  </section>
+
+  <section>
+    <h2>五 · 别踩的坑（外贸版）</h2>
+    <div class="warn">
+      ① <b>FOB 还是 CIF 要写清</b>：写的 FOB 上海结果报成含运费，白亏一截。<br>
+      ② <b>门幅写「有效门幅」</b>：cuttable width 143 cm，布边不算；含边门幅会被客户抓。<br>
+      ③ <b>价格有效期</b>：锦纶与染费都在动，7–15 天，过期重报。<br>
+      ④ <b>不承诺绝对防绒</b>：说「down-proof finish, tested per GB/T 12705」并给报告，不说 100%。<br>
+      ⑤ <b>合规</b>：欧盟客户会问 REACH / PFAS；再生料要 GRS 的 TC 证书，光有 logo 不算。
+    </div>
+  </section>
+
+  <div class="qrrow">
+    <figure class="qrcell"><img src="../assets/img/wechat-qr.jpg?v=3" alt="微信二维码：TT纺织 窦金龙"><figcaption>微信 · 窦金龙</figcaption></figure>
+    <figure class="qrcell"><img src="../assets/img/douyin-qr.jpg?v=3" alt="抖音二维码：dv面料手记 抖音号 90405142813"><figcaption>抖音</figcaption></figure>
+    <figure class="qrcell"><img src="../assets/img/xhs-qr.jpg?v=2" alt="小红书二维码：dv面料手记"><figcaption>小红书</figcaption></figure>
+  </div>
+  <div class="foot">
+    <span>TT纺织 · 窦金龙 · 微信 dv13588355444</span>
+    <span>dv面料手记 · 工具卡</span>
+  </div>
+</div>
+<div id="qrZoom"><img id="qrZoomImg" alt="二维码"><p>长按二维码识别 · 点空白处关闭</p></div>
+<script>
+function copyEl(id){
+  var t=document.getElementById(id).innerText.trim();
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){alert('已复制')}).catch(function(){alert(t)})}
+  else{alert(t)}
+}
+(function(){
+  var z=document.getElementById('qrZoom'), zi=document.getElementById('qrZoomImg');
+  document.querySelectorAll('.qrcell img').forEach(function(im){im.addEventListener('click',function(){zi.src=im.src;z.classList.add('on')})});
+  z.addEventListener('click',function(e){if(e.target.id!=='qrZoomImg')z.classList.remove('on')});
+  var row=document.querySelector('.qrrow');
+  if(row){var d=document.createElement('div');d.className='qrIds';d.innerHTML='长按识别不了就直接搜：<b>微信 dv13588355444</b>　｜　抖音号 90405142813　｜　小红书号 dv13588355444';row.parentNode.insertBefore(d,row.nextSibling)}
+})();
+</script>
+</body>
+</html>
