@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12202c">
+<title>面料采购表 · 编号/色号/大货价/门幅/克重/交期</title>
+<style>
+:root{--ink:#111d27;--ink2:#3f4b57;--mut:#7c8a97;--line:#e6eef4;--bg:#f4f8fb;--brand:#2f8fb5;--red:#A8352B;--ok:#14603c}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC","Hiragino Sans GB",sans-serif;padding-bottom:40px}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px}
+header{background:#12202c;color:#fff;padding:18px 16px calc(14px + env(safe-area-inset-top));margin:0 -14px 12px}
+header h1{margin:0;font-size:19px}
+header p{margin:5px 0 0;font-size:12.5px;color:#a9bccb}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--ink2);font-weight:650;margin:10px 0 5px}
+label small{font-weight:400;color:var(--mut);font-size:12px;margin-left:4px}
+input,select,textarea{max-width:100%;width:100%;padding:12px;border:1px solid #cfdde9;border-radius:10px;font-size:16px;font-family:inherit;background:#fbfdff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2>*,.row3>*{min-width:0}
+html,body{overflow-x:hidden}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btns{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:16px}
+button{border:0;border-radius:12px;padding:14px;font-size:15.5px;font-weight:650;font-family:inherit}
+.primary{background:#1f6f95;color:#fff}
+.ghost{background:#eef6fb;color:#12556f}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.bar button{padding:9px 13px;font-size:13.5px;border-radius:10px;background:#eef6fb;color:#12556f}
+.bar .del{background:#fdf0ee;color:var(--red)}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.item .h{font-size:15.5px;font-weight:700}
+.item .h span{font-weight:400;color:var(--mut);font-size:12.5px;margin-left:6px}
+.item .kv{display:grid;grid-template-columns:92px 1fr;gap:4px 8px;font-size:13.6px;color:var(--ink2);margin-top:8px}
+.item .kv i{font-style:normal;color:var(--mut);font-size:12.5px}
+.empty{color:var(--mut);font-size:13.5px;text-align:center;padding:18px 0}
+.tip{background:#f8fbfd;border:1px dashed #cfdde9;border-radius:10px;padding:10px 12px;font-size:12.8px;color:var(--ink2);line-height:1.75}
+.tip b{color:#12556f}
+.msg{font-size:13px;color:var(--ok);min-height:18px;margin-top:8px}
+.foot{color:var(--mut);font-size:11.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 2px 0}
+.qrrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px auto 8px;max-width:340px}
+.qrcell{margin:0;text-align:center;background:#fff;border:1px solid #e6eef4;border-radius:12px;padding:10px 4px 8px}
+.qrcell img{width:84px;height:84px;margin:0 auto;border-radius:6px;border:0;object-fit:contain;display:block;cursor:zoom-in}
+.qrcell figcaption{font-size:12px;color:#7a8794;margin-top:6px;white-space:nowrap}
+#qrZoom{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:10002;padding:20px}
+#qrZoom.on{display:flex}
+#qrZoom img{width:min(78vw,320px);height:min(78vw,320px);background:#fff;border-radius:8px;padding:10px;object-fit:contain}
+#qrZoom p{color:#fff;margin:14px 0 0;font-size:14px}
+.qrIds{font-size:12.5px;color:#7c8a97;text-align:center;margin:-2px 0 12px;line-height:1.9}.qrIds b{color:#12556f}.qrIds .copywx{border:1px solid #cfdde9;background:#fff;border-radius:8px;padding:3px 10px;font:inherit;font-size:12.5px;color:#12556f;margin-left:4px}
+@media(max-width:420px){.row3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>面料采购表</h1>
+    <p>一款一行：编号、色号、大货价、有效门幅、克重、成份、缩率、库存、现货、交期、起订量</p>
+  </header>
+
+  <div class="card">
+    <div class="row2">
+      <div><label>编号</label><input id="code" placeholder="如 2501-1"></div>
+      <div><label>色号</label><input id="color" placeholder="如 藏青 / 2610"></div>
+    </div>
+
+    <label>大货价 <small>梭织报足米（元/米），针织报净重（元/kg）</small></label>
+    <div class="row2">
+      <select id="ptype"><option>梭织 · 元/米（足米）</option><option>针织 · 元/kg（净重）</option></select>
+      <input id="price" inputmode="decimal" placeholder="单价值">
+    </div>
+
+    <div class="row2">
+      <div><label>有效门幅 <small>cm，针孔一边进去 1 cm 算</small></label><input id="width" inputmode="decimal" placeholder="如 143"></div>
+      <div><label>克重 <small>g/㎡</small></label><input id="gsm" inputmode="decimal" placeholder="如 36"></div>
+    </div>
+
+    <div class="row2">
+      <div><label>成份</label><input id="comp" placeholder="如 100% 锦纶"></div>
+      <div><label>缩率 <small>%</small></label><input id="shrink" placeholder="如 经 3 / 纬 1"></div>
+    </div>
+
+    <div class="row2">
+      <div><label>调样颜色有多少米库存 <small>米</small></label><input id="stock" placeholder="如 米白 12 米"></div>
+      <div><label>是否长期做现货</label>
+        <select id="spot"><option>请选择</option><option>长期现货</option><option>部分现货</option><option>不做现货</option></select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div><label>如果没货做货几天 <small>天</small></label><input id="lead" inputmode="numeric" placeholder="如 15 天"></div>
+      <div><label>要不要起订量 <small>无 / 多少起</small></label><input id="moq" placeholder="如 无 / 300 kg 起"></div>
+    </div>
+
+    <label>备注 <small>可选</small></label>
+    <input id="note" placeholder="染缸、批号、是否含税等">
+
+    <div class="btns">
+      <button class="primary" onclick="save()">保存这条</button>
+      <button class="ghost" onclick="resetForm()">清空</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card">
+    <div class="bar">
+      <button onclick="exportCSV()">导出 CSV</button>
+      <button onclick="copyLast()">复制上一条</button>
+      <button onclick="render()">刷新列表</button>
+    </div>
+    <div id="list"></div>
+  </div>
+
+  <div class="card">
+    <div class="tip">
+      <b>填表口径：</b>梭织报价写「足米」价；针织写「净重」价（元/kg）。有效门幅按<b>针孔一边进去 1 cm</b> 算，别报含针孔边的幅宽。缩率写清经向/纬向，没测就先空着。<br>
+      <b>三端可用</b>：iPhone / 安卓 / 电脑浏览器都能开，字段自适应屏幕。<b>数据只存本机</b>（这个浏览器），换手机或清缓存会丢；从微信里点开的数据与 Safari / Chrome 不互通，建议用系统浏览器打开，并定期点「导出 CSV」备份。
+    </div>
+  </div>
+
+  <div class="qrrow">
+    <figure class="qrcell"><img src="../assets/img/wechat-qr.jpg?v=3" alt="微信二维码：TT纺织 窦金龙"><figcaption>微信 · 窦金龙</figcaption></figure>
+    <figure class="qrcell"><img src="../assets/img/douyin-qr.jpg?v=3" alt="抖音二维码：dv面料手记 抖音号 90405142813"><figcaption>抖音</figcaption></figure>
+    <figure class="qrcell"><img src="../assets/img/xhs-qr.jpg?v=2" alt="小红书二维码：dv面料手记"><figcaption>小红书</figcaption></figure>
+  </div>
+
+  <div class="foot">
+    <span>TT纺织 · 窦金龙 · 微信 dv13588355444</span>
+    <span>dv面料手记 · 工具卡</span>
+  </div>
+</div>
+<div id="qrZoom"><img id="qrZoomImg" alt="二维码"><p>长按二维码识别 · 点空白处关闭</p></div>
+
+<script>
+var KEY='dv_fq_v1';
+function $(id){return document.getElementById(id)}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function saveList(a){localStorage.setItem(KEY,JSON.stringify(a))}
+function save(){
+  var d={t:new Date().toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),
+    code:$('code').value.trim(),color:$('color').value.trim(),ptype:$('ptype').value,price:$('price').value.trim(),
+    width:$('width').value.trim(),gsm:$('gsm').value.trim(),comp:$('comp').value.trim(),shrink:$('shrink').value.trim(),
+    stock:$('stock').value.trim(),spot:$('spot').value,lead:$('lead').value.trim(),moq:$('moq').value.trim(),note:$('note').value.trim()};
+  if(!d.code && !d.price){$('msg').textContent='至少填编号或价格';$('msg').style.color='#A8352B';return}
+  var a=load(); a.unshift(d); saveList(a); render(); resetForm();
+  $('msg').style.color='#14603c'; $('msg').textContent='已保存（本机共 '+a.length+' 条）';
+  setTimeout(function(){$('msg').textContent=''},2500);
+}
+function resetForm(){['code','color','price','width','gsm','comp','shrink','stock','lead','moq','note'].forEach(function(i){$(i).value=''});$('spot').value='请选择'}
+function del(i){if(!confirm('删掉这条？'))return;var a=load();a.splice(i,1);saveList(a);render()}
+function esc(s){return (s||'').replace(/</g,'&lt;')}
+function render(){
+  var a=load(), box=$('list');
+  if(!a.length){box.innerHTML='<div class="empty">还没有记录，上面填完点「保存这条」</div>';return}
+  box.innerHTML=a.map(function(d,i){
+    var pr=d.price?('¥'+esc(d.price)+'　'+esc(d.ptype)):'—';
+    return '<div class="item"><div class="h">'+esc(d.code||'未编号')+'<span>'+esc(d.color||'')+' · '+esc(d.t)+'</span></div>'+
+    '<div class="kv">'+
+    '<i>大货价</i><div>'+pr+'</div>'+
+    '<i>有效门幅</i><div>'+esc(d.width||'—')+' cm</div>'+
+    '<i>克重</i><div>'+esc(d.gsm||'—')+' g/㎡</div>'+
+    '<i>成份</i><div>'+esc(d.comp||'—')+'</div>'+
+    '<i>缩率</i><div>'+esc(d.shrink||'—')+'%</div>'+
+    '<i>调样库存</i><div>'+esc(d.stock||'—')+'</div>'+
+    '<i>做现货</i><div>'+esc(d.spot==='请选择'?'—':d.spot)+'</div>'+
+    '<i>没货做货</i><div>'+esc(d.lead||'—')+'</div>'+
+    '<i>起订量</i><div>'+esc(d.moq||'—')+'</div>'+
+    (d.note?'<i>备注</i><div>'+esc(d.note)+'</div>':'')+
+    '</div><div class="bar"><button class="del" onclick="del('+i+')">删掉</button></div></div>';
+  }).join('');
+}
+function csvCell(s){s=(s==null?'':String(s));return '"'+s.replace(/"/g,'""')+'"'}
+function exportCSV(){
+  var a=load(); if(!a.length){alert('还没有记录');return}
+  var head=['时间','编号','色号','大货价','计价方式','有效门幅cm','克重g/㎡','成份','缩率','调样库存','是否现货','做货天数','起订量','备注'];
+  var rows=a.map(function(d){return [d.t,d.code,d.color,d.price,d.ptype,d.width,d.gsm,d.comp,d.shrink,d.stock,d.spot,d.lead,d.moq,d.note].map(csvCell).join(',')});
+  var csv='\ufeff'+head.map(csvCell).join(',')+'\r\n'+rows.join('\r\n');
+  var b=new Blob([csv],{type:'text/csv;charset=utf-8'});var u=URL.createObjectURL(b);
+  var x=document.createElement('a');x.href=u;x.download='面料采购表_'+new Date().toISOString().slice(0,10)+'.csv';x.click();
+  setTimeout(function(){URL.revokeObjectURL(u)},1500);
+}
+function copyLast(){
+  var a=load(); if(!a.length){alert('还没有记录');return}
+  var d=a[0];
+  var t=(d.code||'')+(d.color?' '+d.color:'')+'\n'+
+    '大货价：'+(d.price||'—')+' '+d.ptype+'\n'+
+    '有效门幅：'+(d.width||'—')+' cm\n克重：'+(d.gsm||'—')+' g/㎡\n成份：'+(d.comp||'—')+'\n缩率：'+(d.shrink||'—')+'%\n调样库存：'+(d.stock||'—')+'\n现货：'+(d.spot==='请选择'?'—':d.spot)+'\n做货：'+(d.lead||'—')+'\n起订量：'+(d.moq||'—');
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){alert('已复制上一条，可直接粘微信')})}
+  else{alert(t)}
+}
+(function(){
+  render();
+  var z=$('qrZoom'), zi=$('qrZoomImg');
+  document.querySelectorAll('.qrcell img').forEach(function(im){im.addEventListener('click',function(){zi.src=im.src;z.classList.add('on')})});
+  z.addEventListener('click',function(e){if(e.target.id!=='qrZoomImg')z.classList.remove('on')});
+  var row=document.querySelector('.qrrow');
+  if(row){var d=document.createElement('div');d.className='qrIds';d.innerHTML='长按识别不了就直接搜：<b>微信 dv13588355444</b>　｜　抖音号 90405142813　｜　小红书号 dv13588355444';row.parentNode.insertBefore(d,row.nextSibling)}
+})();
+</script>
+</body>
+</html>
