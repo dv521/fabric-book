@@ -212,11 +212,14 @@ async function tryOpen(pw){
     extra=loadExtra();
     try{
       const rows=await cloudLoad();
+      const cloudHas=new Set(rows.map(r=>r&&r.data?String(r.data.c):""));
+      const localOnly=extra.filter(x=>!cloudHas.has(String(x.c)));
       const map=new Map(extra.map(x=>[String(x.c),x]));
       rows.forEach(r=>{ if(r&&r.data&&r.data.c!==undefined) map.set(String(r.data.c), r.data); });
       extra=Array.from(map.values()).sort((a,b)=>String(a.c).localeCompare(String(b.c)));
       saveExtra(extra);
-      setSync("云端已同步（"+rows.length+" 条改动）"+hhmm());
+      for(const x of localOnly){ try{ await cloudUpsert(x); }catch(e){} }
+      setSync("云端已同步（"+rows.length+" 条改动）"+hhmm()+(localOnly.length?" · 本机 "+localOnly.length+" 条已补传":""));
     }catch(e){ setSync("云端未连（只存本机）：要先在 Supabase 建 price_items 表"); }
     render();
   }catch(e){document.getElementById("err").textContent="口令不对";}
