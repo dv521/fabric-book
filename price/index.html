@@ -171,11 +171,13 @@ function render(){
   const L=document.getElementById("list");
   if(!rows.length){L.innerHTML='<div class="card">没找到，换个色号或名字试试</div>';return}
   L.innerHTML=rows.map(d=>{
-    const ps=[];
-    if(d.s!==undefined)ps.push(`<span class="p single">${d.tag||"压无胆"}<b>${money(d.s)}</b></span>`);
-    if(d.f!==undefined)ps.push(`<span class="p film">覆膜<b>${money(d.f)}</b></span>`);
-    if(d.sp)ps.push(`<span class="p special">${d.sp.replace(/（([0-9.]+)）/g,"<i class='sell'>（$1）</i>")}</span>`);
-    if(d.cost!==undefined)ps.push(`<span class="p special">成本<b>${money(d.cost)}</b></span>`);
+    const show=v=>(v===undefined||v===null||v==="")?"—":(typeof v==="number"?money(v):v);
+    const ps=[
+      `<span class="p single">压<b>${show(d.s)}</b></span>`,
+      `<span class="p film">覆<b>${show(d.f)}</b></span>`,
+      `<span class="p special">涂<b>${show(d.sp)}</b></span>`,
+      `<span class="p special">成本<b>${show(d.cost)}</b></span>`
+    ];
     return `<div class="card" data-c="${String(d.c).replace(/"/g,"&quot;")}"><div class="code"><span class="now">${d.c}</span>${d.a?`<span class="alias">原号 ${d.a}</span>`:""}${d.spec?`<div class="spec">${d.spec}</div>`:""}${d.n?`<div class="note" style="margin-top:2px">${d.n}</div>`:""}${d.legacy?`<div class="note" style="margin-top:2px;color:#b0a795">另一张表（压无胆/覆膜）</div>`:""}</div>
       <div><div class="prices">${ps.join("")}</div>${d.spec?`<div class="spec">${d.spec}</div>`:""}${d.note?`<div class="note">${d.note}</div>`:""}</div></div>`;
   }).join("");
