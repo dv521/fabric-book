@@ -101,7 +101,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:18px 14px 26px;
   <h3 id="sheetTitle">新增品种</h3>
   <div class="row"><label>色号<input id="f_c" placeholder="如 2699"></label><label>名称<input id="f_n" placeholder="如 云丝锦，可空"></label></div>
   <div class="row"><label>别名（红字）<input id="f_a" placeholder="如 2501，可不填"></label><label></label></div>
-  <div class="row"><label>压无胆<input id="f_s" inputmode="decimal" placeholder="11.5"></label><label>售价（括号内）<input id="f_sell" inputmode="decimal" placeholder="10.5"></label><label>覆膜<input id="f_f" inputmode="decimal" placeholder="白膜写：8.5 白膜"></label></div>
+  <div class="row"><label>压无胆<input id="f_s" inputmode="decimal" placeholder="11.5"></label><label>覆膜<input id="f_f" inputmode="decimal" placeholder="白膜写：8.5 白膜"></label></div>
   <div class="row"><label>涂层（另起一行）<input id="f_sp" placeholder="如 压无胆 11.8 / 无胆 OPP 13"></label></div>
   <div class="actions"><button class="warn" id="del" style="display:none">删除这条</button><button id="cancel">取消</button><button class="pri" id="save">保存</button></div>
   <p class="hint" id="hint">点底下任何一张卡，就能改它的名字和价格。保存后自动传到云端，换手机打开也是最新的。</p>
@@ -112,7 +112,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:18px 14px 26px;
 </div>
 
 <script>
-const SALT="3Fdthqb2gZwvFKfzqaSx/g==", IV="VQ1W43eVzWx6TAc+9hnWpg==", CT="FnZNTSSG41d+hUD65HA6st7knETZuVfMH1q7Bh75dcw0tkLYNOqkesocBhoSPrVhrKQUlKDkFd4DTdhxTb32AZw97DVSL6hqTRreYHuOfpgqFHaBjeORm8EWh9GYjqUJZ8Blqzw9PBML5t/3mc/ym055a5sjuPo8Ux7CmJ/mRBHGDovW9yYmwICMPdCAFIeSB/LpyQDuxNxqvjNYcjnNhBk431OH2fNZOZGrhoarh0gFdoHeIxJThVHIhv8CTUHelbpzmfzj8BQLywSBP+xODp9YmtGloGtglagIGnk86bMmR6vrrIwVRSpg5ps1yAFi05JpTuYOBGI4GPvy/MsOy/u1JqrLAEmihLhJ/NdE8DSn681UNCobOawrxa53OAecfrTyzdlePp+hL7rgw+q9nJXs4K1jSnSZoixOVMiZ4NgXDafN97R4/A7vYzJW+pelbKf3HFRCDBHE74wT1/Yz6WebDSTos6GbUKbNYgyzy+wDevTCDQJRHYdfXx4FY51UhPJ/8zGYNltRLREYJuh1y21VHXoF+41YQFgji/nESlJZIGziEv7GrfTqUhNZP3rs2WwJwD6+jeCouRI4yZD3/Gm/QrgKRSkd+AMtbc/6i2OM885M+z51YizHTW5BM0/wiBOLFXIm8WakosOBBucNms3Qtgb1dLuYwldZ+IooE1oYjujBCREFkfqC63xAqaAhE2GKSm1I+9yVkq2FVL9tkm9/6meokckht/MHoKuJG0ZoalKIlqgxmxams+5AcWYxWGK+fjCcbWB3y6kuJdXVjZkk8LUcSbNbo/J/tUP4EUrU07+EgXt1+IdSCRI81mk0OEet7T4COq+Z2BPUJfX13pBSO0Jm39ic1dxQ0o4OIwSSIXUDmxdCjQyPyY1OxHa6JuTK0utCiyTPIgGiN6PMx6h1q/2VKiShoMxnuoxU5LPxZBJ7qBJqUTLruiW9bSs9FJ7cfBXim8uTCQjcPAlOziMZpwuy06ANfdQF+Qu0DLTtZ7pXfXcAa65wfFNX7rT5pubQdmbK54RrLs644ULnIlqA219ACTXGxB6ChI/uPcsXzDODag45Qkm0e818McLEiwhmo07L0zRD+6Y4fQovtx7+sR379bPTdHcvBk7+j/601dNYSwOipZikccB1b8U9cDTp9I2zhdSWmlM/RzmLFA==";
+const SALT="3Fdthqb2gZwvFKfzqaSx/g==", IV="meX4tuAz4FjHwEkyN9WZeA==", CT="8STN1972tQcLv2HuefvGoS5AqlBqh+w+D/AyNUC43DS+z3mZ7GblLi7JNguTqvDsO8B0O2s/WNA9BoshiIlgpAxKTm+sWdk36qSIZvbvFhr+28J55RrlE0V5bSxMAHSszLH9+lgpWDXlWotVV6iFeRXLm/JYdiaBiY4uUYUE4MPJcairIyyO0a+PkH1QLQ23bq5YgCwDJ8E55RqK6NkDgL3vPJ9pR1ItjrxhbNtMzbdc0q95tOFoqeW76nf73Xcx09SWB1FLzdRnM+BuqFE8x4JT8FTYC5EZ2zFMYh8ri0JAWDTeIdI1PFkklC+RbHE2Hvl8G43RVjSOvThLFDwqa97LYPjc6/t73OHqehfL5/HqdrIwmz0ag9zdCiKbWLJamzZ9YJv4/Rg6Y9Y0nZ56vg3Ns1swIPvG07ovFXJ/a7wroa3f8dfmL8HDo4mTsCKm9/ugr0mAPmiwUejmLIdul6XF0eEqwLQpLPozTFiCcWw557qQrKN+7/lOMdGn+f1RGsO6b87z3vEmK/nl+M6qLI/ctBF9VLr3uGEXzxrl/F3epfWVjQv/hvsE/xgMYlxK0QigDebImV6CaxYMAgf0fdyB+YV8jHhPtNn7v+9qSdkynHjEkPDvA9LroIhwHR3gpmBYs+4jHkQPVPkXU7ocHRZg390zWNZDitpFao1Oa9Gs/yGy8RgmfJvyMXjfakHUhcjTtClQUW5O2TeDXWryqQToFasvuTmvLYvltjxgLUlc1j1eYOTMsB/mqmHU7O5r+GiQLpM05AwVQee0HgaTkH0+moWqjBFUTPBQqQb5tJqbTs+PIgNYN632ye5kn8v2+T40t2ztA7KsguNDK6Vu0u+NBkv5s/iVmmN+Db+L1g403sR/cyNcUmYGL2D5FVtyTDPxdBOuYL/974P6Rv+L6ehvgWn/pagihmsIcdF6olE=";
 const CLOUD={url:"https://ekzfvxlqaoylkfpcungh.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVremZ2eGxxYW95bGtmcGN1bmdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxOTczNTEsImV4cCI6MjEwODc3MzM1MX0.I2KdsLNSNWloF-vOppMyRLaid6PMTO_cLtEuaWlQnq0"};
 const TBL="price_items";
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -171,7 +171,7 @@ function render(){
   if(!rows.length){L.innerHTML='<div class="card">没找到，换个色号或名字试试</div>';return}
   L.innerHTML=rows.map(d=>{
     const ps=[];
-    if(d.s!==undefined)ps.push(`<span class="p single">${d.tag||"压无胆"}<b>${money(d.s)}</b>${d.sell!==undefined?`<i style="font-style:normal;color:#ce2e20">（${money(d.sell)}）</i>`:""}</span>`);
+    if(d.s!==undefined)ps.push(`<span class="p single">${d.tag||"压无胆"}<b>${money(d.s)}</b></span>`);
     if(d.f!==undefined)ps.push(`<span class="p film">覆膜<b>${money(d.f)}</b></span>`);
     if(d.sp)ps.push(`<span class="p special">${d.sp.replace(/（([0-9.]+)）/g,"<i class='sell'>（$1）</i>")}</span>`);
     return `<div class="card" data-c="${String(d.c).replace(/"/g,"&quot;")}"><div class="code"><span class="now">${d.c}</span>${d.a?`<span class="alias">原号 ${d.a}</span>`:""}${d.spec?`<div class="spec">${d.spec}</div>`:""}${d.n?`<div class="note" style="margin-top:2px">${d.n}</div>`:""}${d.legacy?`<div class="note" style="margin-top:2px;color:#b0a795">另一张表（压无胆/覆膜）</div>`:""}</div>
@@ -180,7 +180,7 @@ function render(){
 }
 function setSync(t){const e=document.getElementById("sync"); if(e)e.textContent=t}
 const hhmm=()=>new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"});
-const F=["f_c","f_n","f_a","f_s","f_sell","f_f","f_sp"];
+const F=["f_c","f_n","f_a","f_s","f_f","f_sp"];
 function openSheet(rec){
   editing=rec?rec.c:null;
   F.forEach(id=>document.getElementById(id).value="");
@@ -191,7 +191,7 @@ function openSheet(rec){
     document.getElementById("f_c").value=v(rec.c); document.getElementById("f_c").readOnly=true;
     document.getElementById("f_c").style.background="#f1ebdd";
     document.getElementById("f_n").value=v(rec.n); document.getElementById("f_a").value=v(rec.a);
-    document.getElementById("f_s").value=v(rec.s); document.getElementById("f_sell").value=v(rec.sell);
+    document.getElementById("f_s").value=v(rec.s);
     document.getElementById("f_f").value=v(rec.f); document.getElementById("f_sp").value=v(rec.sp);
   }else{
     document.getElementById("f_c").readOnly=false; document.getElementById("f_c").style.background="";
@@ -240,7 +240,6 @@ document.getElementById("save").addEventListener("click",async()=>{
   const nm=document.getElementById("f_n").value.trim(); if(nm) rec.n=nm;
   const a=document.getElementById("f_a").value.trim(); if(a) rec.a=a;
   const s=num(document.getElementById("f_s").value); if(s!==undefined) rec.s=s;
-  const sell=num(document.getElementById("f_sell").value); if(sell!==undefined) rec.sell=sell;
   const f=num(document.getElementById("f_f").value); if(f!==undefined) rec.f=f;
   const sp=document.getElementById("f_sp").value.trim(); if(sp){rec.sp=sp;rec.cat="special"}
   const ex=extra.slice(); const i=ex.findIndex(x=>String(x.c)===rec.c);
