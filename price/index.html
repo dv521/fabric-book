@@ -179,7 +179,7 @@ function render(){
       `<span class="p special">成本<b>${show(d.cost)}</b></span>`
     ];
     return `<div class="card" data-c="${String(d.c).replace(/"/g,"&quot;")}"><div class="code"><span class="now">${d.c}</span>${d.a?`<span class="alias">原号 ${d.a}</span>`:""}${d.spec?`<div class="spec">${d.spec}</div>`:""}${d.n?`<div class="note" style="margin-top:2px">${d.n}</div>`:""}${d.legacy?`<div class="note" style="margin-top:2px;color:#b0a795">另一张表（压无胆/覆膜）</div>`:""}</div>
-      <div><div class="prices">${ps.join("")}</div>${d.spec?`<div class="spec">${d.spec}</div>`:""}${d.note?`<div class="note">${d.note}</div>`:""}</div></div>`;
+      <div><div class="prices">${ps.join("")}</div>${d.note?`<div class="note">${d.note}</div>`:""}</div></div>`;
   }).join("");
 }
 function setSync(t){const e=document.getElementById("sync"); if(e)e.textContent=t}
