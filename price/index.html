@@ -192,8 +192,7 @@ function openSheet(rec){
   document.getElementById("del").style.display=rec?"":"none";
   if(rec){
     const v=(x)=>x===undefined||x===null?"":x;
-    document.getElementById("f_c").value=v(rec.c); document.getElementById("f_c").readOnly=true;
-    document.getElementById("f_c").style.background="#f1ebdd";
+    document.getElementById("f_c").value=v(rec.c); document.getElementById("f_c").readOnly=false; document.getElementById("f_c").style.background="";
     document.getElementById("f_n").value=v(rec.n); document.getElementById("f_w").value=v(rec.w); document.getElementById("f_k").value=v(rec.k); document.getElementById("f_g").value=v(rec.g);
     document.getElementById("f_s").value=v(rec.s);
     document.getElementById("f_f").value=v(rec.f); document.getElementById("f_sp").value=v(rec.sp); document.getElementById("f_cost").value=v(rec.cost);
@@ -249,9 +248,17 @@ document.getElementById("save").addEventListener("click",async()=>{
   const f=num(document.getElementById("f_f").value); if(f!==undefined) rec.f=f;
   const sp=document.getElementById("f_sp").value.trim(); if(sp){rec.sp=sp;rec.cat="special"}
   const cost=num(document.getElementById("f_cost").value); if(cost!==undefined) rec.cost=cost;
-  const old0=merged().find(d=>String(d.c)===rec.c);
-  if(old0){ ["tag","spec","legacy","note"].forEach(k=>{ if(old0[k]!==undefined&&rec[k]===undefined) rec[k]=old0[k]; }); if(rec.cat===undefined&&old0.cat) rec.cat=old0.cat; }
-  const ex=extra.slice(); const i=ex.findIndex(x=>String(x.c)===rec.c);
+  const prevC=editing;
+  const old0=merged().find(d=>String(d.c)===String(prevC||rec.c));
+  if(old0){ ["tag","spec","legacy","note","a"].forEach(k=>{ if(old0[k]!==undefined&&rec[k]===undefined) rec[k]=old0[k]; }); if(rec.cat===undefined&&old0.cat) rec.cat=old0.cat; }
+  let ex=extra.slice();
+  if(prevC && String(prevC)!==rec.c){
+    ex=ex.filter(x=>String(x.c)!==String(prevC));
+    if(DATA.some(d=>String(d.c)===String(prevC))) ex.push({c:prevC,_del:true});
+    try{ if(DATA.some(d=>String(d.c)===String(prevC))) await cloudUpsert({c:prevC,_del:true}); else await cloudDelete(prevC); }catch(e){}
+    editing=rec.c;
+  }
+  const i=ex.findIndex(x=>String(x.c)===rec.c);
   if(i>=0)ex[i]=rec; else ex.push(rec);
   saveExtra(ex); document.getElementById("sheet").classList.remove("on"); render();
   F.forEach(id=>document.getElementById(id).value=""); document.getElementById("f_c").readOnly=false;
