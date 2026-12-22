@@ -99,7 +99,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:18px 14px 26px;
 <button class="fab" id="fab">＋</button>
 <div class="sheet" id="sheet"><div class="panel">
   <h3 id="sheetTitle">新增品种</h3>
-  <div class="row"><label>色号<input id="f_c"></label><label>名称<input id="f_n"></label></div>
+  <div class="row"><label>色号<input id="f_c"></label><label>名称<input id="f_n" placeholder="如 云丝锦"></label></div>
   <div class="row"><label>别名（红字）<input id="f_a"></label><label></label></div>
   <div class="row"><label>压无胆<input id="f_s" inputmode="decimal"></label><label>覆膜<input id="f_f" inputmode="decimal"></label></div>
   <div class="row"><label>涂层（另起一行）<input id="f_sp"></label><label>成本价<input id="f_cost" inputmode="decimal"></label></div>
@@ -245,6 +245,8 @@ document.getElementById("save").addEventListener("click",async()=>{
   const f=num(document.getElementById("f_f").value); if(f!==undefined) rec.f=f;
   const sp=document.getElementById("f_sp").value.trim(); if(sp){rec.sp=sp;rec.cat="special"}
   const cost=num(document.getElementById("f_cost").value); if(cost!==undefined) rec.cost=cost;
+  const old0=merged().find(d=>String(d.c)===rec.c);
+  if(old0){ ["tag","spec","legacy","note"].forEach(k=>{ if(old0[k]!==undefined&&rec[k]===undefined) rec[k]=old0[k]; }); if(rec.cat===undefined&&old0.cat) rec.cat=old0.cat; }
   const ex=extra.slice(); const i=ex.findIndex(x=>String(x.c)===rec.c);
   if(i>=0)ex[i]=rec; else ex.push(rec);
   saveExtra(ex); document.getElementById("sheet").classList.remove("on"); render();
