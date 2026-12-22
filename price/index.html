@@ -151,6 +151,7 @@ let DATA=[],extra=[],cat="all",editing=null;
 const LS="tt_price_extra";
 function loadExtra(){try{const a=JSON.parse(localStorage.getItem(LS)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
 function saveExtra(a){extra=a;localStorage.setItem(LS,JSON.stringify(a))}
+function clean(x){ if(!x||x._del) return x; delete x.sell; delete x.t1; delete x.t2; if(x.sp) x.sp=String(x.sp).replace(/（[0-9.]+）/g,""); return x; }
 function merged(){
   const del=new Set(extra.filter(x=>x._del).map(x=>x.c));
   const map=new Map(DATA.filter(d=>!del.has(d.c)).map(d=>[d.c,d]));
@@ -204,14 +205,14 @@ async function tryOpen(pw){
     sessionStorage.setItem("pw",pw);
     document.getElementById("lock").style.display="none";
     document.getElementById("app").style.display="";
-    extra=loadExtra();
+    extra=loadExtra().map(clean);
     try{
       const rows=await cloudLoad();
       const cloudHas=new Set(rows.map(r=>r&&r.data?String(r.data.c):""));
       const localOnly=extra.filter(x=>!cloudHas.has(String(x.c)));
       const map=new Map(extra.map(x=>[String(x.c),x]));
-      rows.forEach(r=>{ if(r&&r.data&&r.data.c!==undefined) map.set(String(r.data.c), r.data); });
-      extra=Array.from(map.values()).sort((a,b)=>String(a.c).localeCompare(String(b.c)));
+      rows.forEach(r=>{ if(r&&r.data&&r.data.c!==undefined) map.set(String(r.data.c), clean(r.data)); });
+      extra=Array.from(map.values()).map(clean).sort((a,b)=>String(a.c).localeCompare(String(b.c)));
       saveExtra(extra);
       for(const x of localOnly){ try{ await cloudUpsert(x); }catch(e){} }
       setSync("云端已同步（"+rows.length+" 条改动）"+hhmm()+(localOnly.length?" · 本机 "+localOnly.length+" 条已补传":""));
