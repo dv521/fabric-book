@@ -97,7 +97,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1224b</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1224c</span></p>
 </header>
 
 <div id="viewList">
@@ -358,7 +358,7 @@ grant select, insert, update, delete on public.archive to anon;
    +'#pad{display:none}'
    +'@media print{body{background:#fff}.bar2,#pad{display:none}.paper{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}.pg{width:210mm;height:297mm;padding:10mm;box-sizing:border-box;overflow:hidden;margin:0;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}}';
   function openPrint(html){
-    var fit='<script>(function(){function fit(){var p=document.getElementById("paper");if(!p)return;var w=document.documentElement.clientWidth-10;var z=Math.min(1,w/794);p.style.zoom=z;}fit();window.addEventListener("resize",fit);})();<\/script>';
+    var fit='<script>(function(){function fit(){var p=document.getElementById("paper");if(!p)return;var w=document.documentElement.clientWidth-10;var z=Math.min(1,w/794);p.style.zoom=z;}fit();window.addEventListener("resize",fit);function autofit(){var ps=document.querySelectorAll(".pg");for(var i=0;i<ps.length;i++){var pg=ps[i],t=pg.querySelector("table");if(!t)continue;var fs=10.5;for(var k=0;k<12;k++){if(t.scrollHeight<=pg.clientHeight-6)break;fs-=0.5;t.style.fontSize=fs+"pt";t.style.lineHeight="1.32";}}}window.addEventListener("beforeprint",autofit);setTimeout(autofit,300);})();<\/script>';
     var doc='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
       +'<title>客户拜访记录表</title><style>'+PRINTCSS+'</style></head><body>'
       +'<div class="bar2">A4 预览　<button onclick="window.print()" style="border:0;border-radius:8px;padding:4px 10px;font:700 13px inherit;background:#fff;color:#12556f;margin:0 4px">打印 / 存为 PDF</button>　或右上角菜单→打印</div><div id="pad"></div>'
