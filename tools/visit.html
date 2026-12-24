@@ -97,7 +97,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1223a</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1224b</span></p>
 </header>
 
 <div id="viewList">
@@ -158,6 +158,9 @@ grant select, insert, update, delete on public.archive to anon;
   <div class="bar">
     <button id="btnBack">← 返回档案库</button>
     <button class="go" id="btnSave">保存到档案</button>
+  </div>
+  <div id="draftHint" style="display:none;margin:8px 2px;padding:8px 12px;border-radius:10px;background:#fff7e6;border:1px solid #f0dcae;color:#7a5b12;font-size:13px">
+    已恢复上次没保存的草稿（每打一个字都会自动存本机；保存后自动清）。<button type="button" id="btnDropDraft" style="margin-left:8px;padding:3px 10px;border:1px solid #d8c08a;background:#fff;border-radius:8px;font:inherit;cursor:pointer">丢掉草稿</button>
   </div>
 
   <h2>一、客户档案（按纸质表顺序）</h2>
@@ -384,12 +387,29 @@ grant select, insert, update, delete on public.archive to anon;
       openPrint(a.map(function(r){return '<div class="pg">'+buildPrint(r)+'</div>';}).join(''));
     });
   }
+  var DKEY='visit_draft_v1';
+  function loadDraft(){ try{ return JSON.parse(localStorage.getItem(DKEY)||'null'); }catch(e){ return null; } }
+  function clearDraft(){ try{ localStorage.removeItem(DKEY); }catch(e){} var h=$('draftHint'); if(h) h.style.display='none'; }
+  function saveDraftNow(){ try{
+      var d={key:(window.__editing||''), data:{}, at:new Date().toISOString()};
+      TEXT.forEach(function(id){ d.data[id]=($(id).value||''); });
+      [1,2,3].forEach(function(i){ var t=$('vtext'+i); if(t) d.data['vtext'+i]=t.value||''; });
+      localStorage.setItem(DKEY, JSON.stringify(d));
+    }catch(e){} }
+  var draftTimer=null;
+  function scheduleDraft(){ clearTimeout(draftTimer); draftTimer=setTimeout(saveDraftNow, 300); }
+
   function openForm(rec, visitMode){
     var r=rec||{};
     TEXT.forEach(function(id){ $(id).value = r[id]||''; });
     CHIP.forEach(function(n){ setChip(n, r[n]||''); });
     (r.visits||[]).forEach(function(v,i){ var t=$('vtext'+(i+1)); if(t) t.value=v.text||''; });
     if(!$('me').value) $('me').value='窦金龙';
+    var d0=loadDraft();
+    if(d0 && d0.data && (String(d0.key||'')===String(r.cust||''))){
+      for(var k in d0.data){ if(k==='vtext1'||k==='vtext2'||k==='vtext3'){ var tt=$(k); if(tt) tt.value=d0.data[k]||''; continue; } var el=$(k); if(el && (k!=='cust'||!r.cust)) el.value=d0.data[k]||''; }
+      var hint=$('draftHint'); if(hint) hint.style.display='block';
+    }
     $('out').classList.remove('on'); $('txt').textContent='';
     window.__editing = r.cust||''; window.__visitMode = !!visitMode;
     $('viewList').style.display='none'; $('viewForm').classList.add('on'); document.body.classList.add('editing');
@@ -447,7 +467,7 @@ grant select, insert, update, delete on public.archive to anon;
     delete r.vtext1; delete r.vtext2; delete r.vtext3;
     r._at = new Date().toISOString();
     if(idx>=0) a[idx]=r; else a.unshift(r);
-    save(a);
+    save(a); clearDraft(); window.__editing=r.cust||'';
     cloudUp(r).then(function(){ bar2('已上云 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}),'ok'); }).catch(function(e){ bar2('上云失败：'+e.message+'（已存本地）','bad'); });
     $('txt').textContent=brief(r); $('out').classList.add('on');
     window.scrollTo({top:$('out').offsetTop-60,behavior:'smooth'});
@@ -630,7 +650,14 @@ grant select, insert, update, delete on public.archive to anon;
   $('btnSearch').addEventListener('click', function(){ renderList(); $('q').blur(); });
   $('btnClearQ').addEventListener('click', function(){ $('q').value=''; renderList(); });
   $('q').addEventListener('keydown', function(e){ if(e.key==='Enter'){ renderList(); $('q').blur(); } });
+  $('viewForm').addEventListener('input', scheduleDraft);
+  $('viewForm').addEventListener('change', scheduleDraft);
+  if($('btnDropDraft')) $('btnDropDraft').addEventListener('click', function(){ if(confirm('丢掉这份没保存的草稿？')){ clearDraft(); } });
   renderList();
+  (function(){ var d=loadDraft(); if(!d || !d.data) return;
+    var arr=load(), hit=null; arr.forEach(function(r){ if(String(r.cust||'')===String(d.key||'')) hit=r; });
+    openForm(hit||null, true);
+  })();
   cloudPing().then(function(ok){ if(ok && !load().length) cloudPull(true); });
 })();
 </script>
