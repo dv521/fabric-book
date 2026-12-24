@@ -97,7 +97,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1224i</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1224j</span></p>
 </header>
 
 <div id="viewList">
@@ -364,7 +364,7 @@ grant select, insert, update, delete on public.archive to anon;
   function openPrint(html){
     var fit='<script>(function(){'
   +'function fit(){var p=document.getElementById("paper");if(!p)return;var w=document.documentElement.clientWidth;var z=Math.min(1,(w-10)/794);p.style.zoom=z;p.style.marginLeft=Math.max(0,Math.round((w-z*794)/2))+"px";}'
-  +'function autofit(){var ps=document.querySelectorAll(".pg");for(var i=0;i<ps.length;i++){var pg=ps[i];var t=pg.querySelector("table");if(!t)continue;var fs=10.5;for(var k=0;k<12;k++){if(t.scrollHeight<=pg.clientHeight-6)break;fs-=0.5;t.style.fontSize=fs+"pt";t.style.lineHeight="1.32";}}}'
+  +'function autofit(){var ps=document.querySelectorAll(".pg");var minFs=10.5;var list=[];for(var i=0;i<ps.length;i++){var pg=ps[i];var t=pg.querySelector("table");if(!t)continue;t.style.fontSize="";var ok=false;for(var k=0;k<12;k++){t.style.fontSize=minFs+"pt";t.style.lineHeight="1.32";if(t.scrollHeight<=pg.clientHeight-6){ok=true;break;}minFs-=0.5;}if(!ok)minFs=7.5;list.push(t);}for(var j=0;j<list.length;j++){list[j].style.fontSize=minFs+"pt";list[j].style.lineHeight="1.32";}}'
   +'function fillpage(){var ps=document.querySelectorAll(".pg");for(var i=0;i<ps.length;i++){var pg=ps[i];var t=pg.querySelector("table");if(!t)continue;var cs=getComputedStyle(pg);var padT=parseFloat(cs.paddingTop)||0;var padB=parseFloat(cs.paddingBottom)||0;var avail=pg.clientHeight-padT-padB;var used=t.getBoundingClientRect().height;var extra=avail-used-45;var bs=pg.querySelectorAll(".vbox");if(!bs.length)continue;if(extra>4){var add=extra/bs.length;for(var k=0;k<bs.length;k++){bs[k].style.height=(bs[k].getBoundingClientRect().height+add)+"px";}}'
   +'var over=t.getBoundingClientRect().bottom-(pg.getBoundingClientRect().bottom-padB-12);if(over>0){var cut=over/bs.length;for(var m=0;m<bs.length;m++){var h2=bs[m].getBoundingClientRect().height-cut;if(h2<40)h2=40;bs[m].style.height=h2+"px";}}}}'
   +'fit();window.addEventListener("resize",fit);window.addEventListener("beforeprint",autofit);setTimeout(function(){fillpage();autofit();fit();},200);'
