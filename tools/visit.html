@@ -97,7 +97,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1224c</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1224d</span></p>
 </header>
 
 <div id="viewList">
@@ -340,6 +340,9 @@ grant select, insert, update, delete on public.archive to anon;
         var lb=/^备注/.test(x.text||'')?'备注':((cn[i]||('第'+(i+1)+'次'))+'拜访内容');
         h+='<tr><td class="vt">'+lb+'</td><td colspan="6" class="vbox">'+lines.join('<br>')+'</td></tr>';
       });
+      var realN=0; vs.forEach(function(x){ if(!/^备注/.test(x.text||'')) realN++; });
+      var CN=['一','二','三'];
+      for(var kk=realN+1; kk<=3; kk++) h+='<tr><td class="vt">第'+CN[kk-1]+'次拜访内容</td><td colspan="6" class="vbox"></td></tr>';
     }
     if(r.remark) h+='<tr><td class="vt">备注</td><td colspan="6" class="vbox">'+e(r.remark)+'</td></tr>';
     h+='<tr><td class="lbfull" colspan="7">业务员：'+e(r.me||'窦金龙')+'　　　　　　　　　　打印日期：'+e(today())+'</td></tr>';
@@ -347,6 +350,7 @@ grant select, insert, update, delete on public.archive to anon;
     return h;
   }
   var PRINTCSS='@page{size:A4 portrait;margin:0}'
+   +'@media screen{.paper{width:auto;padding:0;background:transparent;box-shadow:none;min-height:0}.pg{width:794px;height:1123px;overflow:hidden;padding:34px 30px;box-sizing:border-box;background:#fff;margin:0 auto 12px;box-shadow:0 2px 12px rgba(0,0,0,.12)}}'
    +'*{box-sizing:border-box}body{margin:0;background:#e9eef2;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
    +'.paper{width:794px;min-height:1123px;margin:0 auto;background:#fff;padding:34px 30px;box-shadow:0 2px 12px rgba(0,0,0,.12)}'
    +'table{width:100%;border-collapse:collapse;font-size:10.5pt;color:#000}td{border:1px solid #000;padding:5px 7px;vertical-align:top;line-height:1.45}'
@@ -358,7 +362,7 @@ grant select, insert, update, delete on public.archive to anon;
    +'#pad{display:none}'
    +'@media print{body{background:#fff}.bar2,#pad{display:none}.paper{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}.pg{width:210mm;height:297mm;padding:10mm;box-sizing:border-box;overflow:hidden;margin:0;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}}';
   function openPrint(html){
-    var fit='<script>(function(){function fit(){var p=document.getElementById("paper");if(!p)return;var w=document.documentElement.clientWidth-10;var z=Math.min(1,w/794);p.style.zoom=z;}fit();window.addEventListener("resize",fit);function autofit(){var ps=document.querySelectorAll(".pg");for(var i=0;i<ps.length;i++){var pg=ps[i],t=pg.querySelector("table");if(!t)continue;var fs=10.5;for(var k=0;k<12;k++){if(t.scrollHeight<=pg.clientHeight-6)break;fs-=0.5;t.style.fontSize=fs+"pt";t.style.lineHeight="1.32";}}}window.addEventListener("beforeprint",autofit);setTimeout(autofit,300);})();<\/script>';
+    var fit='<script>(function(){function fit(){var p=document.getElementById("paper");if(!p)return;var w=document.documentElement.clientWidth-10;var z=Math.min(1,w/794);p.style.zoom=z;}fit();window.addEventListener("resize",fit);function autofit(){var ps=document.querySelectorAll(".pg");for(var i=0;i<ps.length;i++){var pg=ps[i],t=pg.querySelector("table");if(!t)continue;var fs=10.5;for(var k=0;k<12;k++){if(t.scrollHeight<=pg.clientHeight-6)break;fs-=0.5;t.style.fontSize=fs+"pt";t.style.lineHeight="1.32";}}}function fillpage(){var ps=document.querySelectorAll(".pg");for(var i=0;i<ps.length;i++){var pg=ps[i],t=pg.querySelector("table");if(!t)continue;var cs=getComputedStyle(pg);var padB=parseFloat(cs.paddingBottom)||0,padT=parseFloat(cs.paddingTop)||0;var avail=pg.clientHeight-padT-padB;var used=t.getBoundingClientRect().height;var extra=avail-used-40;if(extra>4){var bs=pg.querySelectorAll(".vbox");if(!bs.length)continue;var add=extra/bs.length;for(var k=0;k<bs.length;k++){bs[k].style.height=(bs[k].getBoundingClientRect().height+add)+"px";}}}window.addEventListener("beforeprint",autofit);setTimeout(function(){fillpage();autofit();},150);setTimeout(function(){fillpage();autofit();},600);})();<\/script>';
     var doc='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
       +'<title>客户拜访记录表</title><style>'+PRINTCSS+'</style></head><body>'
       +'<div class="bar2">A4 预览　<button onclick="window.print()" style="border:0;border-radius:8px;padding:4px 10px;font:700 13px inherit;background:#fff;color:#12556f;margin:0 4px">打印 / 存为 PDF</button>　或右上角菜单→打印</div><div id="pad"></div>'
