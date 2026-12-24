@@ -97,7 +97,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1224k</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1224l</span></p>
 </header>
 
 <div id="viewList">
@@ -190,7 +190,7 @@ grant select, insert, update, delete on public.archive to anon;
     <div class="row"><label>客户车辆</label><input type="text" id="car" placeholder="车型（看实力）"></div>
     <div class="row"><label>有无库存</label><input type="text" id="stock" placeholder="手填（如 有／无）"></div>
     <div class="row"><label>业务员</label><input type="text" id="me" placeholder="填表人"></div>
-    <div class="row"><label>备注</label><input type="text" id="remark" placeholder="备注（手填）"></div>
+    <div class="row" style="align-items:flex-start"><label style="padding-top:9px">备注</label><textarea id="remark" rows="2" placeholder="备注（手填）" style="flex:1 1 auto;min-width:0;padding:8px 10px;border:1px solid #cfdde9;border-radius:8px;font:inherit;font-size:14.5px;background:#fff;line-height:1.5;resize:none;overflow:hidden"></textarea></div>
   </div>
 
   <h2>二、拜访内容</h2>
@@ -397,6 +397,8 @@ grant select, insert, update, delete on public.archive to anon;
       openPrint(a.map(function(r){return '<div class="pg">'+buildPrint(r)+'</div>';}).join(''));
     });
   }
+  function growRemark(){ var t=$('remark'); if(!t) return; t.style.height='auto'; t.style.height=Math.max(44,t.scrollHeight+2)+'px'; }
+  document.addEventListener('input', function(ev){ if(ev.target && ev.target.id==='remark') growRemark(); });
   var DKEY='visit_draft_v1';
   function loadDraft(){ try{ return JSON.parse(localStorage.getItem(DKEY)||'null'); }catch(e){ return null; } }
   function clearDraft(){ try{ localStorage.removeItem(DKEY); }catch(e){} var h=$('draftHint'); if(h) h.style.display='none'; }
@@ -418,11 +420,11 @@ grant select, insert, update, delete on public.archive to anon;
     var d0=loadDraft();
     if(d0 && d0.data && (String(d0.key||'')===String(r.cust||''))){
       for(var k in d0.data){ if(k==='vtext1'||k==='vtext2'||k==='vtext3'){ var tt=$(k); if(tt) tt.value=d0.data[k]||''; continue; } var el=$(k); if(el && (k!=='cust'||!r.cust)) el.value=d0.data[k]||''; }
-      var hint=$('draftHint'); if(hint) hint.style.display='block';
+      var hint=$('draftHint'); if(hint) hint.style.display='block'; setTimeout(growRemark,40);
     }
     $('out').classList.remove('on'); $('txt').textContent='';
     window.__editing = r.cust||''; window.__visitMode = !!visitMode;
-    $('viewList').style.display='none'; $('viewForm').classList.add('on'); document.body.classList.add('editing');
+    $('viewList').style.display='none'; $('viewForm').classList.add('on'); document.body.classList.add('editing'); setTimeout(growRemark,30);
     window.scrollTo(0,0);
   }
   function closeForm(){ document.body.classList.remove('editing'); $('viewForm').classList.remove('on'); $('viewList').style.display='block'; renderList(); window.scrollTo(0,0); }
@@ -663,7 +665,7 @@ grant select, insert, update, delete on public.archive to anon;
   $('viewForm').addEventListener('input', scheduleDraft);
   $('viewForm').addEventListener('change', scheduleDraft);
   if($('btnDropDraft')) $('btnDropDraft').addEventListener('click', function(){ if(confirm('丢掉这份没保存的草稿？')){ clearDraft(); } });
-  renderList();
+  renderList(); setTimeout(growRemark,60);
   (function(){ var d=loadDraft(); if(!d || !d.data) return;
     var arr=load(), hit=null; arr.forEach(function(r){ if(String(r.cust||'')===String(d.key||'')) hit=r; });
     openForm(hit||null, true);
