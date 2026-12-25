@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12202c">
+<title>销售 3.0 对照卡 · 1.0 卖产品 / 2.0 卖方案 / 3.0 卖结果</title>
+<style>
+:root{--ink:#111d27;--ink2:#3f4b57;--mut:#7c8a97;--line:#e6eef4;--bg:#f4f8fb;--brand:#2f8fb5;--red:#A8352B}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB",sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px 40px}
+header{background:#12202c;color:#fff;padding:18px 16px calc(14px + env(safe-area-inset-top));margin:0 -14px 14px}
+header h1{margin:0;font-size:19px}
+header p{margin:5px 0 0;font-size:12.5px;color:#a9bccb}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin-bottom:12px}
+h2{font-size:13px;color:var(--mut);letter-spacing:.07em;margin:0 0 10px;font-weight:700}
+.q{font-size:15.5px;line-height:1.75;color:var(--ink);margin:8px 0 0}
+.q b{color:#12556f}
+.q i{font-style:normal;color:var(--red);font-weight:700;margin-right:6px}
+.small{font-size:12.6px;color:var(--mut);margin-top:2px;line-height:1.6}
+.note{background:#f8fbfd;border:1px dashed #cfdde9;border-radius:10px;padding:9px 12px;font-size:13.2px;line-height:1.75;color:var(--ink2)}
+.note b{color:#12556f}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.copybtn{display:inline-block;padding:8px 16px;border-radius:999px;border:1px solid #2f8fb5;background:#2f8fb5;color:#fff;font:600 13.5px/1.2 inherit;cursor:pointer}
+.copybtn.ghost{background:#fff;color:#12556f}
+.foot{color:var(--mut);font-size:11.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 2px 0}
+.qrrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px auto 8px;max-width:340px}
+.qrcell{margin:0;text-align:center;background:#fff;border:1px solid #e6eef4;border-radius:12px;padding:10px 4px 8px}
+.qrcell img{width:84px;height:84px;margin:0 auto;border-radius:6px;border:0;object-fit:contain;display:block;cursor:zoom-in}
+.qrcell figcaption{font-size:12px;color:#7a8794;margin-top:6px;white-space:nowrap}
+#qrZoom{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:10002;padding:20px}
+#qrZoom.on{display:flex}
+#qrZoom img{width:min(78vw,320px);height:min(78vw,320px);background:#fff;border-radius:8px;padding:10px;object-fit:contain}
+#qrZoom p{color:#fff;margin:14px 0 0;font-size:14px}
+.qrIds{font-size:12.5px;color:#7c8a97;text-align:center;margin:-2px 0 12px;line-height:1.9}
+.qrIds b{color:#12556f}
+.qrIds .copywx{border:1px solid #cfdde9;background:#fff;border-radius:8px;padding:3px 10px;font:inherit;cursor:pointer}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff;font-size:10px;line-height:1.45}
+  .wrap{max-width:none;padding:6mm 8mm 3mm}
+  header{background:#fff;color:#111d27;border-bottom:2px solid #111d27;padding:0 0 5px;margin:0 0 7px}
+  header p{color:#555}
+  section{border:0;padding:0;margin:0 0 6px;break-inside:avoid}
+  .qrrow{gap:3mm;margin:1.4mm 0 0}
+  .qrcell img{width:10mm;height:10mm}
+  .tool-share,.copyrow,#qrZoom{display:none!important}
+}
+</style>
+<style>.tool-share{position:fixed;right:14px;top:calc(10px + env(safe-area-inset-top));z-index:9999;
+display:inline-block;padding:7px 14px;border-radius:999px;background:#2f8fb5;color:#fff !important;
+border:1px solid #2f8fb5;font:600 13.5px/1.2 -apple-system,"PingFang SC",sans-serif;text-decoration:none;
+box-shadow:0 2px 10px rgba(47,143,181,.28)}.tool-share:active{background:#27799b}
+.share-box{position:fixed;left:16px;right:16px;bottom:24px;z-index:10001;background:#fff;border:1px solid #cfdde9;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(18,32,44,.18);font:14px/1.6 -apple-system,"PingFang SC",sans-serif}
+.share-box .sb-t{font-weight:600;margin-bottom:6px}.share-box .sb-u{font-size:12.5px;color:#12556f;word-break:break-all}.share-box .sb-h{font-size:11.5px;color:#7c8a97;margin-top:6px}
+.tool-toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:rgba(17,29,39,.92);color:#fff;padding:10px 18px;border-radius:999px;font:500 14px/1.4 -apple-system,"PingFang SC",sans-serif;z-index:10002;opacity:0;transition:opacity .2s}
+</style>
+</head>
+<body>
+<a class="tool-share" href="javascript:void(0)" aria-label="分享这个工具">分享</a>
+<script>(function(){
+var b=document.querySelector('.tool-share');if(!b)return;
+function toast(msg){var t=document.createElement('div');t.className='tool-toast';t.textContent=msg;
+document.body.appendChild(t);requestAnimationFrame(function(){t.style.opacity=1});
+setTimeout(function(){t.style.opacity=0;setTimeout(function(){t.remove()},250)},1600);}
+function box(url){var old=document.querySelector('.share-box');if(old)old.remove();
+  var d=document.createElement('div');d.className='share-box';
+  d.innerHTML='<div class="sb-t">复制这个链接发给朋友</div><div class="sb-u">'+url+'</div><div class="sb-h">长按上面链接 → 复制</div>';
+  d.addEventListener('click',function(){d.remove();});document.body.appendChild(d);}
+function copyLink(){var url=location.href, ok=false;
+  try{var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.top='-100px';
+    document.body.appendChild(ta);ta.focus();ta.select();ok=document.execCommand('copy');document.body.removeChild(ta);}catch(e){}
+  if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(url);ok=true;}catch(e){}}
+  if(ok){toast('链接已复制，去微信粘贴给朋友');}else{box(url);}}
+b.addEventListener('click',copyLink);
+})();</script>
+
+<div class="wrap">
+<header>
+  <h1>销售 3.0 对照卡 · 卖产品 → 卖方案 → 卖结果</h1>
+  <p>三代对照 ｜ 为什么越做越累 ｜ 三个能力 ｜ 三个转变 ｜ 三个动作 ｜ 面料版换说法 ｜ v1225a</p>
+</header>
+
+<section>
+  <h2>01　三 代 一 张 表</h2>
+  <div class="note"><b>1.0 产品推销</b>　我有什么，就卖你什么<br>靠：产品知识 ＋ 话术 ＋ 勤奋　｜　死于信息透明</div>
+  <div class="note" style="margin-top:6px"><b>2.0 解决方案</b>　你有什么问题，我给方案<br>靠：提问 ＋ 需求洞察 ＋ 方案设计 ＋ 关系维护　｜　死于方案同质</div>
+  <div class="note" style="margin-top:6px"><b>3.0 价值共创</b>　我帮你把生意做得更好，一起赚<br>靠：行业洞察 ＋ 资源整合 ＋ 结果交付　｜　活于不可替代</div>
+  <div class="small">分水岭是<b>主语</b>：1.0 的主语是产品，2.0 是你的问题，3.0 是你的生意。</div>
+</section>
+
+<section>
+  <h2>02　1.0 为 什 么 失 效（四 条）</h2>
+  <div class="q"><i>1</i><b>信息差没了</b>　客户搜一搜、问问 AI、刷短视频，半小时比你讲得还清楚。</div>
+  <div class="q"><i>2</i><b>决策者变了</b>　80/90 后不吃热情那一套——你越热情，他越防备。</div>
+  <div class="q"><i>3</i><b>渠道去中介化</b>　工厂直供、平台直销、直播带货，靠信息差转差价的正在被挤掉。</div>
+  <div class="q"><i>4</i><b>反感成条件反射</b>　陌生电话一响，第一句还没说完，手指已经在找挂断键。</div>
+</section>
+
+<section>
+  <h2>03　2.0 为 什 么 也 在 贬 值</h2>
+  <div class="q"><i>·</i><b>同质化</b>　所有人都在做方案，客户一天收五份，你的方案不再稀缺。</div>
+  <div class="q"><i>·</i><b>方案≠结果</b>　客户说「挺好」，然后没有然后——没碰到他最痛的那个钱的问题。</div>
+  <div class="q"><i>·</i><b>AI 把方案成本打到零</b>　以前三天，现在十分钟还更工整；做方案不再稀缺，方案本身就不值钱。</div>
+</section>
+
+<section>
+  <h2>04　3.0 的 三 个 能 力</h2>
+  <div class="q"><i>1</i><b>行业洞察力</b>（比客户更懂他的客户）<div class="small">口播：卖包装的先告诉他「品类在往小规格走，因为渠道从大卖场转到便利店」。<br>面料版：「这一季轻薄往短款、无胆走，拼色比纯色起量快；你这个门幅克重，排一床能多排几件。」</div></div>
+  <div class="q"><i>2</i><b>资源整合力</b>（不只卖货，还带增量）<div class="small">辅料、羽绒、染厂、加工厂、设计师、同行经验——你手上那份名单就是价值。</div></div>
+  <div class="q"><i>3</i><b>结果交付力</b>（从卖产品到卖结果）<div class="small">口播：「不是设备精度高，是把你良品率从 92% 提到 97%，按提升部分分成。」<br>面料版：「不是我这布便宜，是让你这批的返修、投诉、补单成本降下来。」</div></div>
+  <div class="small">「按结果分成」是最狠的一招，也是要真敢担保才提的一招——没把握别乱承诺。</div>
+</section>
+
+<section>
+  <h2>05　三 个 转 变</h2>
+  <div class="q"><i>1</i><b>卖产品 → 卖结果</b><div class="small">客户不关心你的东西多好，关心用了之后哪个数字会变好：返单率、投诉率、交期、单件成本。</div></div>
+  <div class="q"><i>2</i><b>成交一次 → 经营一生</b><div class="small">老客户终身价值是新客户 5–10 倍（口播举例，经验值）。成交只是起点——交付后继续出现，不是来推销。</div></div>
+  <div class="q"><i>3</i><b>销售员 → 行业顾问</b><div class="small">最难的一个：能讲清这个行业钱怎么赚、成本结构是什么、客户的下游在变什么。</div></div>
+</section>
+
+<section>
+  <h2>06　三 个 动 作（今 天 就 能 做）</h2>
+  <div class="q"><i>1</i><b>选一个行业，钻进去</b><div class="small">不服务所有行业，选一两个最熟的钻透：成本结构、痛点、下游变化、政策风险。</div></div>
+  <div class="q"><i>2</i><b>把产品语言翻成生意语言</b><div class="small">同一块布，换个说法，客户的理解完全不同（见 07）。</div></div>
+  <div class="q"><i>3</i><b>把服务周期拉长</b><div class="small">成交后：一周回访用得怎么样 → 一个月给一份使用建议 → 三个月带着行业新信息再拜访一次。</div></div>
+</section>
+
+<section>
+  <h2>07　产 品 语 言 → 生 意 语 言（面 料 版）</h2>
+  <div class="q"><i>·</i>「15D34F，克重 36 克，门幅 143。」<br>→ 「你这个款用它，一件能轻下来、钻绒投诉能压下去——你上一批投诉是不是都在钻绒？」</div>
+  <div class="q"><i>·</i>「门幅 143，足米。」<br>→ 「按你这个版一床能排几件、损耗几个点，我帮你算一遍。」</div>
+  <div class="q"><i>·</i>「我们厂在晋江自己染整。」<br>→ 「你翻单最怕换缸变色——同缸同批、留封样，常用色我给你备着。」</div>
+  <div class="q"><i>·</i>「检测报告都有。」<br>→ 「你要进商场还是直播？先说清按哪个标准，别等出货才发现不合格。」</div>
+  <div class="small">句式里的数字换成你自己的真实数据，别照抄口播举例。</div>
+</section>
+
+<section>
+  <h2>08　什 么 时 候 该 走 到 3.0</h2>
+  <div class="q">不是「都要」，是「都会」，只是快慢。标准化、低客单可能长期停在 2.0 甚至 1.5；<b>客单价高、决策链长、要持续服务</b>的一定会走向 3.0。</div>
+  <div class="small">轻薄羽绒面料：打样—大货—翻单周期长、换缸有风险，属于后者。</div>
+</section>
+
+<section>
+  <h2>四 句 话（背 下 来）</h2>
+  <div class="q"><i>①</i>1.0 卖产品，2.0 卖方案，3.0 卖结果。</div>
+  <div class="q"><i>②</i>1.0 死于信息透明，2.0 死于方案同质，3.0 活于不可替代。</div>
+  <div class="q"><i>③</i>三个转变：卖结果、经营一生、做行业顾问。</div>
+  <div class="q"><i>④</i>终极竞争不是话术，是<b>位置</b>——供应商位置客户防着你，顾问位置客户找你。</div>
+  <div class="copyrow" style="margin-top:12px"><button class="copybtn" id="copyAll">复制全部</button></div>
+  <div class="small">整理自抖音「大脑营行 孙老师」（2026-12-25），方法经验，非国家标准；对应章节 33.13。</div>
+</section>
+
+<div class="qrrow">
+  <figure class="qrcell"><img src="../assets/img/wechat-qr.jpg?v=3" alt="微信二维码：TT纺织 窦金龙"><figcaption>微信 · 窦金龙</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/douyin-qr.jpg?v=3" alt="抖音二维码：dv面料手记 抖音号 90405142813"><figcaption>抖音</figcaption></figure>
+  <figure class="qrcell"><img src="../assets/img/xhs-qr.jpg?v=2" alt="小红书二维码：dv面料手记"><figcaption>小红书</figcaption></figure>
+</div>
+<div class="qrIds">长按识别不了就直接搜：<b>微信 dv13588355444</b>　｜　抖音号 90405142813　｜　小红书号 dv13588355444 <button type="button" class="copywx">复制微信号</button></div>
+
+<div class="foot">
+  <span>TT纺织 · 窦金龙 · 微信 dv13588355444</span>
+  <span>dv面料手记 · 工具卡</span>
+</div>
+</div>
+<div id="qrZoom"><img id="qrZoomImg" alt="二维码"><p>长按二维码识别 · 点空白处关闭</p></div>
+<script>
+(function(){
+  if(window.__qrZoomBound) return; window.__qrZoomBound=true;
+  var z=document.getElementById('qrZoom'), zi=document.getElementById('qrZoomImg');
+  document.querySelectorAll('.qrcell img').forEach(function(im){
+    im.addEventListener('click', function(){ zi.src=im.src; z.classList.add('on'); });
+  });
+  z.addEventListener('click', function(e){ if(e.target.id!=='qrZoomImg') z.classList.remove('on'); });
+  document.querySelectorAll('.copywx').forEach(function(b){ b.addEventListener('click',function(){
+    var id='dv13588355444';
+    if(navigator.clipboard){ navigator.clipboard.writeText(id).then(function(){ b.textContent='已复制'; setTimeout(function(){b.textContent='复制微信号';},1500); }); }
+    else { b.textContent=id; }
+  });});
+})();
+(function(){
+  var b=document.getElementById('copyAll');
+  if(b) b.addEventListener('click',function(){
+    var t=document.body.innerText.replace(/\s+\n/g,'\n');
+    var ok=false;
+    try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');document.body.removeChild(ta);}catch(e){}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){},function(){});ok=true;}
+    b.textContent = ok ? '已复制' : '复制失败，长按选文字';
+    setTimeout(function(){b.textContent='复制全部';},1500);
+  });
+  var w=document.getElementById('copyWe');
+  if(w){ w.textContent='微信号 dv13588355444'; w.addEventListener('click',function(){
+    var id='dv13588355444', ok=false;
+    if(navigator.clipboard){ navigator.clipboard.writeText(id).then(function(){w.textContent='已复制';setTimeout(function(){w.textContent='微信号 dv13588355444';},1500);}); ok=true; }
+    if(!ok){ w.textContent='请记：'+id; }
+  });}
+})();
+</script>
+</body>
+</html>
