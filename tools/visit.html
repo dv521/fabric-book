@@ -102,7 +102,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1224o</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1224p</span></p>
 </header>
 
 <div id="viewList">
@@ -682,13 +682,13 @@ grant select, insert, update, delete on public.archive to anon;
 </script>
 <script>
 (function(){
-  var SG=[{k:'cls',l:'客层（单选）',multi:false,o:['少女','少淑','中淑','大淑']},
+  var SG=[{k:'cls',l:'客层（可多选）',multi:true,o:['少女','少淑','中淑','大淑']},
           {k:'flow',l:'流派（可多选）',multi:true,o:['韩系','日系','欧货轻奢','港风','国风','简约','通勤','休闲','甜美','学院','户外','运动']},
-          {k:'chan',l:'渠道（单选）',multi:false,o:['贴牌+线上（供直播客户）','贴牌代工','直播供货','电商供货','档口批发','品牌代理']}];
+          {k:'chan',l:'渠道（可多选）',multi:true,o:['贴牌+线上（供直播客户）','贴牌代工','直播供货','电商供货','档口批发','品牌代理']}];
   var BG=[{k:'cat',l:'品类（可多选）',multi:true,o:['短款','中长款','长款','羽绒马甲','轻薄款','排骨款','泡芙','面包服','无胆款','可收纳']},
           {k:'neck',l:'领型/结构（可多选）',multi:true,o:['连帽','立领','小立领','棒球领','翻领','无领','收腰','廓形','拼色','绗缝']},
           {k:'fill',l:'填充/面料（可多选）',multi:true,o:['白鸭绒90','白鸭绒95','灰鸭绒','鹅绒90','鹅绒95','15D尼龙','20D尼龙','三防','防泼水','防钻绒']},
-          {k:'mode',l:'模式（单选）',multi:false,o:['四季款','单季款','现货','期货']}];
+          {k:'mode',l:'模式（可多选）',multi:true,o:['四季款','单季款','现货','期货']}];
   var pickStyle=document.getElementById('pickStyle'), pickBiz=document.getElementById('pickBiz');
   if(!pickStyle||!pickBiz) return;
   function build(box,groups,onChange){
@@ -711,16 +711,18 @@ grant select, insert, update, delete on public.archive to anon;
   function setVal(id,v){ var el=document.getElementById(id); if(el.value!==v){ el.value=v; try{el.dispatchEvent(new Event('input',{bubbles:true}));}catch(e){} } }
   function composeStyle(){
     var sg=sel(pickStyle,'cls'), f=sel(pickStyle,'flow'), c=sel(pickStyle,'chan');
-    var out=(sg[0]||'')+(f.length?((sg[0]?'·':'')+f.join('·')):'');
-    if(c.length){ var cc=c[0]; out += (cc.indexOf('（')>=0 ? ((out?' ':'')+cc) : ('（'+cc+'）')); }
-    setVal('style',out);
+    var core=[sg.join('·'),f.join('·')].filter(function(x){return x;}).join('·');
+    var ch=c.join('、');
+    if(ch && ch.indexOf('（')>=0){ setVal('style',(core?core+' ':'')+ch); }
+    else if(ch){ setVal('style',core+'（'+ch+'）'); }
+    else setVal('style',core);
   }
   function composeBiz(){
     var parts=[];
     var cat=sel(pickBiz,'cat'); if(cat.length) parts.push(cat.join('、'));
     var nk=sel(pickBiz,'neck'); if(nk.length) parts.push(nk.join('、'));
     var fl=sel(pickBiz,'fill'); if(fl.length) parts.push(fl.join('、'));
-    var md=sel(pickBiz,'mode'); if(md.length) parts.push(md[0]);
+    var md=sel(pickBiz,'mode'); if(md.length) parts.push(md.join('、'));
     setVal('biz',parts.join(' · '));
   }
   function sync(){
