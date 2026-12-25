@@ -97,7 +97,7 @@ textarea.io{min-height:120px;font-size:12.5px}
 <div class="wrap">
 <header>
   <h1>客户电子档案库</h1>
-  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1224l</span></p>
+  <p>一户一档 · 手填后回填档案 · 可导出/导入备份 · 本机＋云端同步 <span style="opacity:.7">· v1224m</span></p>
 </header>
 
 <div id="viewList">
@@ -176,7 +176,7 @@ grant select, insert, update, delete on public.archive to anon;
     <div class="row"><label>原供应商</label><input type="text" id="oldtxt" placeholder="现在从哪家拿货（如 晋江／杭州／平湖）"></div>
     <div class="row"><label>异业（辅料/羽绒）</label><input type="text" id="other" placeholder="辅料／羽绒厂"></div>
     <div class="row"><label>相似同行</label><input type="text" id="peer" placeholder="同类档口"></div>
-    <div class="row"><label>调样情况</label><input type="text" id="sample" placeholder="手填（如 调过 2 次）"></div>
+    <div class="row" style="align-items:flex-start"><label style="padding-top:9px">调样情况</label><textarea id="sample" rows="2" placeholder="手填（如 调过 2 次）" style="flex:1 1 auto;min-width:0;padding:8px 10px;border:1px solid #cfdde9;border-radius:8px;font:inherit;font-size:14.5px;background:#fff;line-height:1.5;resize:none;overflow:hidden"></textarea></div>
     <div class="row"><label>同行朋友</label><input type="text" id="friend" placeholder="共同认识的人"></div>
     <div class="row"><label>客户户籍</label><input type="text" id="hukou" placeholder="籍贯（拉近关系用）"></div>
     <div class="row"><label>有无合作</label><input type="text" id="has" placeholder="手填（如 有合作／在谈／没有）"></div>
@@ -209,6 +209,7 @@ grant select, insert, update, delete on public.archive to anon;
       <label class="chip"><input type="radio" name="rate" value="待跟进"><span>待跟进</span></label>
       <label class="chip"><input type="radio" name="rate" value="无戏"><span>无戏</span></label>
       <label class="chip"><input type="radio" name="rate" value="有戏"><span>有戏</span></label>
+      <label class="chip"><input type="radio" name="rate" value="合作"><span>合作</span></label>
       <label class="chip"><input type="radio" name="rate" value="上升"><span>上升</span></label>
       <label class="chip"><input type="radio" name="rate" value="优质"><span>优质</span></label>
     </div>
@@ -319,7 +320,7 @@ grant select, insert, update, delete on public.archive to anon;
     h+='<tr><td class="lb">公司地址</td><td colspan="2">'+e(r.addr1)+'</td><td class="lb">档口地址</td><td colspan="3">'+e(r.addr2)+'</td></tr>';
     h+='<tr><td class="lb">风格</td><td>'+e(r.style)+'</td><td class="lb">主营</td><td>'+e(r.biz)+'</td><td class="lb">原供应商</td><td colspan="2">'+e(r.oldtxt||r.old)+'</td></tr>';
     h+='<tr><td class="lb">异业（辅料/羽绒）</td><td colspan="2">'+e(r.other)+'</td><td class="lb">相似同行</td><td colspan="3">'+e(r.peer)+'</td></tr>';
-    h+='<tr><td class="lb">调样情况</td><td colspan="2">'+e(r.sample)+(r.sampleno?('（样布 '+e(r.sampleno)+'）'):'')+'</td><td class="lb">同行朋友</td><td colspan="3">'+e(r.friend)+'</td></tr>';
+    h+='<tr><td class="lb">调样情况</td><td colspan="2">'+e(r.sample).replace(/\n/g,'<br>')+(r.sampleno?('（样布 '+e(r.sampleno)+'）'):'')+'</td><td class="lb">同行朋友</td><td colspan="3">'+e(r.friend)+'</td></tr>';
     h+='<tr><td class="lb">客户户籍</td><td colspan="2">'+e(r.hukou)+'</td><td class="lb">有无合作</td><td colspan="3">'+e(r.has)+(r.bulkno?('（大货 '+e(r.bulkno)+'）'):'')+'</td></tr>';
     h+='<tr><td class="lb">合作工作室</td><td colspan="2">'+e(r.studio)+'</td><td class="lb">客户爱好</td><td colspan="3">'+e(r.hobby2||r.hobby)+'</td></tr>';
     h+='<tr><td class="lb">体量</td><td class="lb">前年</td><td>'+e(r.v24)+'</td><td class="lb">去年</td><td>'+e(r.v25)+'</td><td class="lb">今年预计</td><td>'+e(r.v26)+'</td></tr>';
@@ -397,8 +398,8 @@ grant select, insert, update, delete on public.archive to anon;
       openPrint(a.map(function(r){return '<div class="pg">'+buildPrint(r)+'</div>';}).join(''));
     });
   }
-  function growRemark(){ var t=$('remark'); if(!t) return; t.style.height='auto'; t.style.height=Math.max(44,t.scrollHeight+2)+'px'; }
-  document.addEventListener('input', function(ev){ if(ev.target && ev.target.id==='remark') growRemark(); });
+  function growRemark(){ ['remark','sample'].forEach(function(id){ var t=$(id); if(!t) return; if(t.tagName==='TEXTAREA'){ t.style.height='auto'; t.style.height=Math.max(44,t.scrollHeight+2)+'px'; } }); }
+  document.addEventListener('input', function(ev){ if(ev.target && (ev.target.id==='remark'||ev.target.id==='sample')) growRemark(); });
   var DKEY='visit_draft_v1';
   function loadDraft(){ try{ return JSON.parse(localStorage.getItem(DKEY)||'null'); }catch(e){ return null; } }
   function clearDraft(){ try{ localStorage.removeItem(DKEY); }catch(e){} var h=$('draftHint'); if(h) h.style.display='none'; }
