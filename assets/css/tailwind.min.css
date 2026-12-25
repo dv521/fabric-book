@@ -1,16 +1,16 @@
 :root {
     color-scheme: light;
-    --bg: #eef3fb;
-    --bg-strong: #dfe7f6;
+    --bg: #f4f8fb;
+    --bg-strong: #e9f0f6;
     --surface: rgba(247, 250, 255, 0.84);
     --surface-strong: rgba(250, 252, 255, 0.96);
     --line: rgba(25, 22, 35, 0.09);
     --line-strong: rgba(25, 22, 35, 0.16);
-    --text: #191623;
-    --muted: #687389;
-    --accent: #62c2ea;
-    --accent-strong: #2f97cb;
-    --accent-soft: rgba(98, 194, 234, 0.16);
+    --text: #12202b;
+    --muted: #4a5a68;
+    --accent: #0f9aa8;
+    --accent-strong: #0b7d89;
+    --accent-soft: rgba(15, 154, 168, 0.16);
     --warm: #7b8cff;
     --shadow: 0 22px 48px rgba(25, 22, 35, 0.12);
     --radius-xl: 24px;
@@ -1834,9 +1834,9 @@ html.circle-lightbox-open {
         --line-strong: rgba(166, 189, 230, 0.28);
         --text: #eef5ff;
         --muted: #99a8c6;
-        --accent: #62c2ea;
-        --accent-strong: #8cdeff;
-        --accent-soft: rgba(98, 194, 234, 0.22);
+        --accent: #22b3c2;
+        --accent-strong: #5fd0d9;
+        --accent-soft: rgba(34, 179, 194, 0.22);
         --warm: #95a7ff;
         --shadow: 0 28px 60px rgba(0, 0, 0, 0.42);
     }
