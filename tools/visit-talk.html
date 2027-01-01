@@ -24,6 +24,10 @@ h2{font-size:13px;color:var(--mut);letter-spacing:.07em;margin:0 0 10px;font-wei
 .note b{color:#12556f}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
 @media(max-width:560px){.two{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;margin:0 0 12px}
+.tab{flex:1;padding:10px 6px;border-radius:10px;border:1px solid #cfdde9;background:#fff;color:#12556f;font:600 14px/1.2 inherit;cursor:pointer}
+.tab.on{background:#2f8fb5;border-color:#2f8fb5;color:#fff}
+.pane[hidden]{display:none}
 .copybtn{display:inline-block;padding:8px 16px;border-radius:999px;border:1px solid #2f8fb5;background:#2f8fb5;color:#fff;font:600 13.5px/1.2 inherit;cursor:pointer}
 .copybtn.ghost{background:#fff;color:#12556f}
 .foot{color:var(--mut);font-size:11.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 2px 0}
@@ -80,10 +84,15 @@ b.addEventListener('click',copyLink);
 
 <div class="wrap">
 <header>
-  <h1>陌拜话术卡 · 问出档案里的东西</h1>
-  <p>进门开场 ｜ 必问 6 句 ｜ 随口带出的软信息 ｜ 对方不想说怎么换问法 ｜ v1224a</p>
+  <h1>客户拜访话术卡 · 一次陌拜 / 三访填档</h1>
+  <p>直接谈：开场 ｜ 必问 6 句 ｜ 软信息 ｜ 换问法 　·　 三访推进：一访认人 ｜ 二访算量 ｜ 三访交心 ｜ v20270101</p>
 </header>
 
+<div class="tabs" role="tablist">
+  <button type="button" class="tab on" id="tabA" data-pane="paneA">一次陌拜</button>
+  <button type="button" class="tab" id="tabB" data-pane="paneB">三访填档</button>
+</div>
+<div class="pane" id="paneA">
 <section>
   <h2>01　开 场 30 秒</h2>
   <div class="note"><b>进门开场</b><br>「您好，柯桥面料商，主要做高端鹅绒服，厂里正好有新料子下来，带给您看看。」</div>
@@ -128,6 +137,79 @@ b.addEventListener('click',copyLink);
   <div class="q">「X 姐，今天谢谢。样布先放着比一比，我回去把 15D34F 的色卡和克重表发您。您常做的两个规格我记下了，有新色第一时间发您。」</div>
   <div class="small">不回不追；隔 1–2 天在她新视频下正常互动一句。</div>
 </section>
+</div>
+
+<div class="pane" id="paneB" hidden>
+
+<section>
+  <h2>第 一 次 · 认 人　（目标 8 格）</h2>
+  <div class="note"><b>目标 8 格</b>：客户 · 负责人 · 电话 · 公司地址 · 档口地址 · 风格 · 主营 · 下一步</div>
+  <div class="q" style="margin-top:10px"><b>开场</b></div>
+  <div class="q">「您好，柯桥面料商，主要做高端鹅绒服面料」</div>
+  <div class="q">「今天正好有新料子下来，您看看手感。」</div>
+  <div class="small">先递样，再说自己，别问「要不要看看」。</div>
+  <div class="q" style="margin-top:12px"><b>必问 3 句</b></div>
+  <div class="q"><i>1</i>「这季主打轻薄还是中长？贴牌还是自己品牌？」<div class="small">→ 风格、主营</div></div>
+  <div class="q"><i>2</i>「怎么称呼您？我记一下。」<div class="small">→ 负责人、电话</div></div>
+  <div class="q"><i>3</i>「加您个微信，稍后您把地址发我，我稍后给您安排寄出色卡。」<div class="small">→ 公司地址、档口地址</div></div>
+  <div class="q" style="margin-top:12px"><b>顺带 3 句</b>（接话里问，不算硬问题）</div>
+  <div class="q"><i>4</i>「您这风格偏韩系，还是中淑？」<div class="small">→ 风格</div></div>
+  <div class="q"><i>5</i>「主营就羽绒服，也做棉服吗？」<div class="small">→ 主营</div></div>
+  <div class="q"><i>6</i>「常做 15D 还是 20D？」<div class="small">→ 侧写主营、原供应商</div></div>
+  <div class="q" style="margin-top:12px"><b>收尾（三件事必做）</b></div>
+  <div class="q">留样（「您感觉哪款更对咱味儿，我来安排剪个小样」）＋ 加微信（「加个微信，我稍后把色卡安排寄给您」）＋ 定具体日子（「下周二我再来，带两三个新色」）<div class="small">→ 下一步</div></div>
+  <div class="q" style="margin-top:12px"><b>离店当天微信</b></div>
+  <div class="q">「X姐您好，我是刚给您留样布的他她纺织窦金龙，做轻薄羽绒面料。您后续有任何问题或调样，可随时喊我。」</div>
+</section>
+
+<section>
+  <h2>第 二 次 · 算 量　（目标 8 格）</h2>
+  <div class="note"><b>目标 8 格</b>：体量三项（前年／去年／今年预计）· 原供应商 · 有无合作 · 合作工作室 · 有无库存 · 调样情况</div>
+  <div class="q" style="margin-top:10px"><b>开场</b></div>
+  <div class="q">「上次那两块样布您感觉怎么样？今天又带了两块，一块偏挺，一块偏软，您对比下手感。」</div>
+  <div class="q" style="margin-top:12px"><b>必问 3 句</b></div>
+  <div class="q"><i>1</i>「这季大概做多少件？去年跟今年比，是涨还是掉？」<div class="small">→ 体量（前年／去年／今年预计）</div></div>
+  <div class="q"><i>2</i>「现在用的布是哪家的？合作还顺吗？」<div class="small">→ 原供应商、有无合作</div></div>
+  <div class="q"><i>3</i>「库房常备哪几个色？备多少？」<div class="small">→ 有无库存</div></div>
+  <div class="q" style="margin-top:12px"><b>顺带</b></div>
+  <div class="q"><i>4</i>「自己加工，还是长期找加工厂做？」<div class="small">→ 有无合作、合作工作室</div></div>
+  <div class="q"><i>5</i>「现在开款，在面料方面，有哪些需求，最关注的是哪方面需求？」<div class="small">→ 痛点（写进第二次拜访内容）</div></div>
+  <div class="q" style="margin-top:12px"><b>给什么</b></div>
+  <div class="q">把他上次挑的色做成小卡（一色一码）</div>
+  <div class="q" style="margin-top:12px"><b>收尾（复述＋确认）</b></div>
+  <div class="q">「我记一下：常用 2501-1，翻单在 4 月，对吧？」</div>
+  <div class="q" style="margin-top:12px"><b>离店当天微信</b></div>
+  <div class="q">「今天那两块您先比着。您常用的两个规格我记下了，明天把色卡寄您。」</div>
+</section>
+
+<section>
+  <h2>第 三 次 · 交 心　（目标 8 格）</h2>
+  <div class="note"><b>目标 8 格</b>：户籍 · 出生年月（属相）· 爱好 · 车辆 · 同行朋友 · 异业 · 备注 · 评级</div>
+  <div class="q" style="margin-top:10px"><b>开场（唯一可以问私事的时候）</b></div>
+  <div class="q">「今天不谈新色，路过坐一下。您口音不像本地的？」</div>
+  <div class="q" style="margin-top:12px"><b>挑 3 个问（不用全问）</b></div>
+  <div class="q"><i>1</i>「您老家哪的？」<div class="small">→ 客户户籍</div></div>
+  <div class="q"><i>2</i>「哪年的？属什么的？」（先自曝：「我 88 年的，属龙」）<div class="small">→ 出生年月（属相）</div></div>
+  <div class="q"><i>3</i>「周末一般喝茶还是钓鱼？」<div class="small">→ 客户爱好</div></div>
+  <div class="q"><i>4</i>「楼下那台车是您的吧？」<div class="small">→ 客户车辆</div></div>
+  <div class="q"><i>5</i>「跟 X 总他们熟不熟？」<div class="small">→ 同行朋友</div></div>
+  <div class="q"><i>6</i>「辅料、羽绒主要做 90 还是 95 绒？常用什么绒？」<div class="small">→ 异业</div></div>
+  <div class="q"><i>7</i>「您做这行几年了？」<div class="small">→ 备注</div></div>
+  <div class="q" style="margin-top:12px"><b>收尾</b></div>
+  <div class="q">给一份「常用色备货建议」或「明年排期预告」；顺口要一句转介绍：「您身边有做轻薄款的，帮我引一句就行。」<div class="small">→ 评级给「合作／上升／优质」，备注写清他关心什么</div></div>
+  <div class="q" style="margin-top:12px"><b>离店当天微信</b></div>
+  <div class="q">「您先忙，先不打扰您，后续有色卡更新和新料子下来，及时给您带过来」</div>
+</section>
+
+<section>
+  <h2>三 访 自 检（离 店 前 30 秒）</h2>
+  <div class="q">第一次：客户名 · 负责人 · 电话 · 公司地址 · 档口地址 · 风格 · 主营 · 下一步 ＝ 8 格</div>
+  <div class="q">第二次：体量三格 · 原供应商 · 有无合作 · 合作工作室 · 有无库存 · 调样情况 ＝ 8 格</div>
+  <div class="q">第三次：户籍 · 属相 · 爱好 · 车辆 · 同行朋友 · 异业 · 备注 · 评级 ＝ 8 格</div>
+  <div class="small">随口带出来、对方不想说 —— 与「一次陌拜」03、04 同一套，切过去看。</div>
+</section>
+
+</div>
 
 <section>
   <h2>两 条 铁 律</h2>
@@ -179,6 +261,12 @@ b.addEventListener('click',copyLink);
     if(navigator.clipboard){ navigator.clipboard.writeText(id).then(function(){w.textContent='已复制';setTimeout(function(){w.textContent='微信号 dv13588355444';},1500);}); ok=true; }
     if(!ok){ w.textContent='请记：'+id; }
   });}
+  var tabs=document.querySelectorAll('.tab');
+  tabs.forEach(function(t){ t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.remove('on');});
+    t.classList.add('on');
+    document.querySelectorAll('.pane').forEach(function(pn){ pn.hidden = (pn.id!==t.dataset.pane); });
+  });});
 })();
 </script>
 </body>
